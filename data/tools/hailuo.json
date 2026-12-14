@@ -144,7 +144,7 @@
       "regular": {
         "usd": 0.056
       },
-      "regular_basis": "정가 최저 $0.056/초(Ultra·768p)",
+      "regular_basis": "정가 최저(Ultra·768p)",
       "unit": "초",
       "alt_price": {
         "label": "2K",
@@ -177,7 +177,7 @@
       "regular": {
         "usd": 0.074
       },
-      "regular_basis": "Standard 정가 $14.99/월의 768p $0.074/초",
+      "regular_basis": "Standard 정가의 768p 초당 단가",
       "unit": "초",
       "conditions": "첫 달만, 이후 정가. 크레딧은 같은데 요금만 낮아지므로 플랜 카드 초당 단가에 7.99÷14.99를 곱했습니다.",
       "ends": "한시(종료일 미표기)",
