@@ -61,14 +61,40 @@
   "metrics_note": "Pro 플랜은 WAV·HDWAV 마스터가 무제한이라 '곡당 원가'가 사실상 구독료÷곡수로 계속 내려갑니다. AI 생성 음원은 유통 시 월 한도가 적용될 수 있습니다(공식 약관 문구).",
   "promos": [
     {
+      "key": "landr-year-end",
       "status": "live",
+      "urgency": 3,
+      "badge": "open",
+      "badge_text": "종료일 미표기",
+      "headline": "End of Year Sale — Studio 최대 50%(연 결제)",
+      "detail": "Studio Standard 연 $99.36($8.28/월, 정가 $20) · Pro $150($12.5/월, 정가 $25)",
       "text": "End of Year Sale — LANDR Studio 최대 50% 할인(연간 결제)",
+      "price": {
+        "usd": 8.28,
+        "pack_units": 3
+      },
+      "price_basis": "Studio Standard 연 결제 ÷ WAV 3곡/월",
+      "regular": {
+        "usd": 20.0,
+        "pack_units": 3
+      },
+      "regular_basis": "Studio Standard 월 결제 정가",
+      "unit": "곡",
+      "conditions": "연간 결제 한정. WAV는 월 3곡 한도, MP3는 무제한(곡당 원가 0원). 종료일 미표기.",
       "ends": "미표기",
       "source": "landr.com/pricing(2026-12-14 조회)"
     },
     {
+      "key": "landr-trial",
       "status": "live",
+      "urgency": 4,
+      "badge": "always",
+      "badge_text": "상시",
+      "headline": "LANDR Studio 3일 무료 체험",
+      "detail": "체험 후 자동 유료 전환 여부는 페이지에 없음",
       "text": "LANDR Studio 3일 무료 체험",
+      "price_text": "3일 무료",
+      "conditions": "체험 종료 뒤 과금 조건이 표기돼 있지 않습니다 — 카드 등록 전 확인.",
       "ends": "상시",
       "source": "동일 페이지"
     }

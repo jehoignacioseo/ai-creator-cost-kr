@@ -69,14 +69,42 @@
   "metrics_note": "크레딧 차감량은 모델·해상도·길이에 따라 달라집니다. 1080p·2K는 720p보다 2~3배 이상 차감되는 경우가 많으니 결제 전 앱에 표시되는 차감량을 확인하세요.",
   "promos": [
     {
+      "key": "higgsfield-sale",
       "status": "live",
+      "urgency": 3,
+      "badge": "open",
+      "badge_text": "종료일 미표기",
+      "headline": "상단 ‘Sale Up to −70%’ + 첫 달 할인",
+      "detail": "첫 달 Plus $47 · Ultra 3K $79 · 6K $150 · 9K $225 (정가 $59·$129·$250·$375)",
       "text": "사이트 상단 'Sale Up to -70%' + 첫 달 할인(Plus $47, Ultra 3K $79, 6K $150, 9K $225)",
+      "price": {
+        "usd": 225.0,
+        "pack_credits": 9000,
+        "unit_credits": 7
+      },
+      "price_basis": "Ultra 9K 첫 달 $225 ÷ 9,000크레딧 · Seedance 2.5 720p 7크레딧/초",
+      "regular": {
+        "usd": 375.0,
+        "pack_credits": 9000,
+        "unit_credits": 7
+      },
+      "regular_basis": "Ultra 9K 정가 $375",
+      "unit": "초",
+      "conditions": "첫 달만, 2개월째부터 정가. 구독 크레딧은 이월되지 않습니다(Ultra 6K도 같은 단가).",
       "ends": "종료일 미표기",
       "source": "higgsfield.ai/pricing, pricing.md(2026-12-14)"
     },
     {
+      "key": "higgsfield-unlimited",
       "status": "live",
+      "urgency": 4,
+      "badge": "always",
+      "badge_text": "구독 유지 기간",
+      "headline": "Seedream 5.0 Lite·Flux.2 Pro(1K) 365일 무제한",
+      "detail": "웹에서만, 구독을 유지하는 동안",
       "text": "Seedream 5.0 Lite·Flux.2 Pro(1K) 365일 무제한(웹 전용, 구독 유지 조건)",
+      "price_text": "무제한",
+      "conditions": "장당 단가가 아니라 ‘구독료 고정 + 무제한’ 조건입니다. 앱에서는 적용되지 않고 1K 해상도만.",
       "ends": "플랜 유지 기간",
       "source": "pricing.md 'Unlimited & free gens'"
     }

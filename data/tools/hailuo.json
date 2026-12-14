@@ -129,22 +129,73 @@
   "metrics_note": "크레딧 충전은 $1 = 100크레딧, 최소 $5(공식). 참고로 공식 페이지 안에서도 FAQ의 '1,000크레딧 ≈ 768P 6초 영상 40편'(초당 약 4.2크레딧)과 플랜 카드의 초당 단가($0.074)가 미세하게 어긋납니다. 이 사이트는 더 보수적인 쪽인 플랜 카드의 초당 단가를 씁니다.",
   "promos": [
     {
+      "key": "hailuo-h3",
       "status": "stated",
-      "text": "연간 플랜 56% 할인 'From just $83.88' 문구 게시",
-      "ends": "조건·종료일 미표기",
+      "urgency": 3,
+      "badge": "open",
+      "badge_text": "기간 미표기",
+      "headline": "‘Special H3 Pricing’ — 768p $0.036/초, 2K $0.061/초",
+      "detail": "공식 배너 문구. 플랜 카드의 정가 표기는 768p $0.056~, 2K $0.096~.",
+      "text": "'Special H3 Pricing: 2K from $0.061/sec; 768p from $0.036/sec' 배너 문구",
+      "price": {
+        "usd": 0.036
+      },
+      "price_basis": "768p 초당(배너 ‘from’)",
+      "regular": {
+        "usd": 0.056
+      },
+      "regular_basis": "정가 최저 $0.056/초(Ultra·768p)",
+      "unit": "초",
+      "alt_price": {
+        "label": "2K",
+        "price": {
+          "usd": 0.061
+        },
+        "regular": {
+          "usd": 0.096
+        },
+        "unit": "초"
+      },
+      "conditions": "‘from’ 단가라 가장 싼 라인 기준. 어느 플랜에 걸리는지·종료일은 미표기 — 결제 화면에서 확인.",
+      "ends": "미표기",
       "source": "hailuoai.video/pricing(2026-12-14 조회)"
     },
     {
+      "key": "hailuo-first-month",
       "status": "stated",
+      "urgency": 3,
+      "badge": "open",
+      "badge_text": "한시",
+      "headline": "첫 달 $7.99 / $24.99 / $63.99 (이후 정가)",
+      "detail": "Standard $7.99(정가 14.99) · Pro $24.99(54.99) · Master $63.99(94.99)",
       "text": "Standard 첫 달 $7.99 / Pro $24.99 / Master $63.99 (이후 정가)",
-      "ends": "한시",
+      "price": {
+        "usd": 0.074,
+        "factor": 0.5331
+      },
+      "price_basis": "Standard 768p $0.074/초 × 첫 달 비율(7.99÷14.99)",
+      "regular": {
+        "usd": 0.074
+      },
+      "regular_basis": "Standard 정가 $14.99/월의 768p $0.074/초",
+      "unit": "초",
+      "conditions": "첫 달만, 이후 정가. 크레딧은 같은데 요금만 낮아지므로 플랜 카드 초당 단가에 7.99÷14.99를 곱했습니다.",
+      "ends": "한시(종료일 미표기)",
       "source": "공식 FAQ 문구"
     },
     {
+      "key": "hailuo-annual",
       "status": "stated",
-      "text": "'Special H3 Pricing: 2K from $0.061/sec; 768p from $0.036/sec' 배너 문구",
-      "ends": "미표기",
-      "source": "페이지 내 프로모 문구"
+      "urgency": 3,
+      "badge": "open",
+      "badge_text": "기간 미표기",
+      "headline": "연간 플랜 56% 할인 — ‘From just $83.88’",
+      "detail": "$83.88이 어느 플랜·기간 합계인지 표기 없음",
+      "text": "연간 플랜 56% 할인 'From just $83.88' 문구 게시",
+      "price_text": "미확인",
+      "conditions": "대상 플랜·종료일이 페이지에 없어 초당 단가를 계산하지 않았습니다.",
+      "ends": "조건·종료일 미표기",
+      "source": "hailuoai.video/pricing(2026-12-14 조회)"
     }
   ],
   "refund": {

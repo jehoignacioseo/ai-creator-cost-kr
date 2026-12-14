@@ -316,3 +316,60 @@ html:not([data-ccy="KRW"]) .only-krw{display:none}
 .vs-info th,.vs-info td{text-align:left}
 .vs-info td.num{text-align:left}
 .vs-head + .section{padding-top:18px}
+
+/* ============================================================
+   특가 비교표 (2026-12-14 개편) — 특가 적용 초당·곡당 단가가 핵심
+   ============================================================ */
+.promo-top-line{margin:14px 0 6px;font-size:15px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.promo-top-line .ptl-val{font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--accent-2)}
+.promo-top-line .ptl-val em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--muted);margin-left:2px}
+.promo-scroll{margin-top:12px}
+table.promos{min-width:900px}
+.promos th{padding:12px 14px}
+.promos td{padding:14px}
+.promos .pn-tool{white-space:nowrap}
+.promos .pn-cat{display:block;font-size:11.5px}
+.promos .pn-price{width:1%;white-space:nowrap}
+.pk-val{display:block;font-size:20px;line-height:1.2;font-weight:800;letter-spacing:-.03em;color:var(--accent-2)}
+.pk-val em{font-style:normal;font-size:12px;font-weight:700;color:var(--muted);margin-left:2px}
+.pk-alt{display:block;margin-top:3px;font-size:12px;color:var(--muted);white-space:nowrap}
+.pk-na{display:block;font-size:15px;font-weight:800;color:var(--muted)}
+.pn-reg{white-space:nowrap}
+.pk-reg{display:block;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pk-off{display:inline-block;margin-top:5px;font-size:11.5px;font-weight:800;color:#b42318;
+  background:#fef3f2;border:1px solid #fecdca;border-radius:999px;padding:1px 8px}
+.pk-regnote{display:block;margin-top:4px;font-size:11px;color:#9ca3af;white-space:normal;max-width:15ch}
+.pn-what strong{display:block;font-size:14px;line-height:1.45}
+.pn-detail{display:block;margin-top:4px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.pn-basis{display:block;margin-top:5px;font-size:11.5px;color:#9ca3af;line-height:1.45}
+.pn-when{white-space:nowrap}
+.pn-ends{display:block;margin-top:5px;font-size:12px;color:var(--ink-2);white-space:normal;line-height:1.45}
+.pn-cond{font-size:12.5px;color:var(--ink-2);line-height:1.55;min-width:16ch}
+.tag-ending{background:#fef3f2;border-color:#fecdca;color:#b42318}
+.promos tr.pn-ending{background:#fffdfa}
+.promos tr.pn-ending .tool-link{color:#b42318}
+
+/* 모바일: 표를 카드로 (가로 스크롤 대신 한 열) */
+@media (max-width:700px){
+  .promo-top-line{gap:6px}
+  .promo-scroll{overflow:visible;border:0;box-shadow:none;background:transparent}
+  table.promos{min-width:0;display:block;width:100%}
+  .promos thead{display:none}
+  .promos tbody{display:block}
+  .promos tr{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;
+    padding:14px 16px;margin:0 0 12px;box-shadow:var(--shadow)}
+  .promos tr.pn-ending{border-color:#fecdca;background:#fffdfa}
+  .promos td{display:block;border:0;padding:0;text-align:left;white-space:normal}
+  .promos .num{text-align:left}
+  .promos td[data-l]::before{content:attr(data-l);display:block;font-size:10.5px;font-weight:700;
+    letter-spacing:.05em;color:var(--muted);margin-bottom:2px}
+  .promos td.pn-tool::before{display:none}
+  .promos td.pn-tool{font-size:15px;margin-bottom:6px}
+  .promos td.pn-price{margin:6px 0 10px;padding:10px 0;
+    border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+  .pk-val{font-size:24px}
+  .promos .pn-tool,.promos .pn-when,.promos .pn-price,.promos .pn-reg,.pk-alt{white-space:normal}
+  .pk-regnote{display:inline;max-width:none;margin-left:6px}
+  .promos td.pn-reg,.promos td.pn-what,.promos td.pn-when,.promos td.pn-cond{margin-top:9px}
+  .promos td.pn-cond{min-width:0}
+}

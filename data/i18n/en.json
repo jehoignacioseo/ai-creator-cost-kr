@@ -466,5 +466,131 @@
         "Higgsfield's affiliate terms exclude API and credit packs, so check pack pricing separately if you generate at volume."
       ]
     }
+  },
+  "promos": {
+    "dreamina-credits": {
+      "headline": "Credit packs up to −88% — ends tonight",
+      "detail": "Make 19,800 ₩80,574 (−69%) · Build 301,500 ₩604,311 (−85%) · Sprint 8.5M ₩13,429,148 (−88%)",
+      "price_basis": "Sprint 8.5M pack · 720p standard burn 37 credits/sec",
+      "regular_basis": "List credit price ₩13.43 each",
+      "alt_price_label": "Build 301,500",
+      "conditions": "Subscribers only (Basic/High tiers) and a limited number of purchases. Packs expire in 90 days, 3 months or 1 year — the per-second only holds if you burn them in time.",
+      "ends": "about 22:00 KST tonight (45-minute countdown)",
+      "badge": "Ends today",
+      "unit": "sec"
+    },
+    "dreamina-plans": {
+      "headline": "Plan sale — banner says ‘78%’, actual per plan is −42% to −75%",
+      "detail": "Ultra ₩184,210/mo (−75%) · High 17.6K ₩67,590 (−70%) · Standard ₩29,580 (−42%) · Basic ₩7,095 (−67%)",
+      "price_basis": "Ultra · Seedance 2.5 720p (29 credits/sec with subscription discount)",
+      "regular_basis": "Ultra list price ₩736,840/mo",
+      "conditions": "First payment only; the next month renews at list price. Every plan gets a different rate, so the 78% banner does not apply to all of them.",
+      "ends": "about 01:00 KST, Dec 15 (3h 45m countdown)",
+      "badge": "Ending soon",
+      "unit": "sec"
+    },
+    "elevenlabs-first-month": {
+      "headline": "Starter $1 for the first month, Creator $11",
+      "detail": "Then $6 and $22. Music, dubbing and TTS all share the same credits.",
+      "price_basis": "Starter first month $1 ÷ 30,000 credits · TTS 1,000 chars = 1,000 credits",
+      "regular_basis": "Starter list price $6/mo",
+      "alt_price_label": "3-min song",
+      "conditions": "Once per account, first payment only. The rate only holds if you spend that first month's credits inside the month (no rollover).",
+      "ends": "always on (first payment only)",
+      "badge": "Always on",
+      "unit": "1,000 chars",
+      "category": "Video · Audio"
+    },
+    "hailuo-h3": {
+      "headline": "‘Special H3 Pricing’ — 768p $0.036/sec, 2K $0.061/sec",
+      "detail": "Banner wording. The plan cards list 768p from $0.056 and 2K from $0.096.",
+      "price_basis": "768p per second (banner ‘from’)",
+      "regular_basis": "Cheapest list rate $0.056/sec (Ultra · 768p)",
+      "alt_price_label": "2K",
+      "conditions": "A ‘from’ rate, so it reflects the cheapest tier. Which plan it applies to and when it ends are not stated — confirm at checkout.",
+      "ends": "not stated",
+      "badge": "No end date",
+      "unit": "sec"
+    },
+    "hailuo-first-month": {
+      "headline": "First month $7.99 / $24.99 / $63.99 (then list)",
+      "detail": "Standard $7.99 (list 14.99) · Pro $24.99 (54.99) · Master $63.99 (94.99)",
+      "price_basis": "Standard 768p $0.074/sec × first-month ratio (7.99÷14.99)",
+      "regular_basis": "768p $0.074/sec at the Standard list price of $14.99/mo",
+      "conditions": "First month only, then list price. The credits are the same and only the price drops, so the plan card's per-second rate was multiplied by 7.99÷14.99.",
+      "ends": "limited time (no end date stated)",
+      "badge": "Limited",
+      "unit": "sec"
+    },
+    "hailuo-annual": {
+      "headline": "Annual plans 56% off — ‘From just $83.88’",
+      "detail": "The page does not say which plan or period $83.88 covers",
+      "price_text": "Not confirmed",
+      "conditions": "No plan or end date on the page, so no per-second figure was calculated.",
+      "ends": "terms and end date not stated",
+      "badge": "No end date"
+    },
+    "higgsfield-sale": {
+      "headline": "‘Sale Up to −70%’ plus a first-month discount",
+      "detail": "First month Plus $47 · Ultra 3K $79 · 6K $150 · 9K $225 (list $59 · $129 · $250 · $375)",
+      "price_basis": "Ultra 9K first month $225 ÷ 9,000 credits · Seedance 2.5 720p at 7 credits/sec",
+      "regular_basis": "Ultra 9K list price $375",
+      "conditions": "First month only, list price from month two. Subscription credits do not roll over (Ultra 6K lands at the same rate).",
+      "ends": "no end date stated",
+      "badge": "No end date",
+      "unit": "sec"
+    },
+    "higgsfield-unlimited": {
+      "headline": "Seedream 5.0 Lite and Flux.2 Pro (1K) unlimited for 365 days",
+      "detail": "Web only, for as long as the subscription is kept",
+      "price_text": "Unlimited",
+      "conditions": "Not a per-image price — a flat subscription for unlimited use. Does not apply in the app and only at 1K resolution.",
+      "ends": "while the plan is kept",
+      "badge": "While subscribed"
+    },
+    "kling-first-month": {
+      "headline": "30% off the first month on every plan · 34% off annual",
+      "detail": "Standard first month $6.99 (list 10) · Pro $25.99 (32.56) · Premier $144.99 (181.99)",
+      "price_basis": "Our measured 165–203 KRW/sec for Pro · Kling 4.0 720p, with the 30% first-month cut applied",
+      "regular_basis": "Measured at the Pro list price (₩1,650–2,030 per 10 seconds)",
+      "conditions": "One purchase per account. List price from month two — the measured per-second figure is at list price, so the 30% was applied directly.",
+      "ends": "always on (once per account)",
+      "badge": "Always on",
+      "unit": "sec"
+    },
+    "kling-dolby": {
+      "headline": "Kling 4.0 Dolby Vision early access −62% · Image 4.0 up to −67%",
+      "detail": "Model-level discounts; credits per second are not published",
+      "price_text": "Not confirmed",
+      "conditions": "No model rate or period stated — no per-second figure was calculated.",
+      "ends": "not stated",
+      "badge": "No end date"
+    },
+    "landr-year-end": {
+      "headline": "End of Year Sale — Studio up to 50% off on annual billing",
+      "detail": "Studio Standard $99.36/yr ($8.28/mo, list $20) · Pro $150 ($12.50/mo, list $25)",
+      "price_basis": "Studio Standard annual ÷ 3 WAV masters a month",
+      "regular_basis": "Studio Standard monthly list price",
+      "conditions": "Annual billing only. WAV is capped at 3 a month; MP3 is unlimited (zero cost per song). No end date stated.",
+      "ends": "not stated",
+      "badge": "No end date",
+      "unit": "song"
+    },
+    "landr-trial": {
+      "headline": "LANDR Studio 3-day free trial",
+      "detail": "Whether it converts to a paid plan automatically is not stated",
+      "price_text": "3 days free",
+      "conditions": "Billing after the trial is not described on the page — check before entering a card.",
+      "ends": "always on",
+      "badge": "Always on"
+    },
+    "runway-enterprise": {
+      "headline": "Enterprise: up to two months free if signed by Dec 31",
+      "detail": "Not available on individual plans; no amount stated",
+      "price_text": "Not confirmed",
+      "conditions": "Enterprise contracts only, so there is no standard rate card — no per-second figure was calculated.",
+      "ends": "Dec 31, 2026",
+      "badge": "Until Dec 31"
+    }
   }
 }

@@ -88,6 +88,135 @@ def fx_money(v, ccy, fx, rates, vat, decimals=None):
     return Markup(f'<span class="money" data-krw="{v}">{sign}{sym}{abs(val):,.{d}f}</span>')
 
 
+def promo_value(spec, fx, vat):
+    """특가·정가 spec → (low, high) 원화(부가세 포함) 또는 None.
+
+    spec 형식은 data/tools/*.json 의 promos[].price / .regular 참고.
+    달러로 적힌 값은 여기서 환율·부가세를 곱하므로, 환율이 바뀌면 특가 표도 따라 바뀐다.
+    """
+    if not spec:
+        return None
+    if "krw" in spec:
+        a = b = float(spec["krw"])
+    elif "krw_range" in spec:
+        a, b = (float(x) for x in spec["krw_range"])
+    elif "usd" in spec:
+        a = b = float(spec["usd"]) * fx * (1 + vat)
+    elif "usd_range" in spec:
+        a, b = (float(x) * fx * (1 + vat) for x in spec["usd_range"])
+    else:
+        return None
+    f = float(spec.get("factor") or 1.0)
+    a, b = a * f, b * f
+    if spec.get("pack_credits") and spec.get("unit_credits"):
+        k = float(spec["unit_credits"]) / float(spec["pack_credits"])
+        a, b = a * k, b * k
+    if spec.get("pack_units"):
+        n = float(spec["pack_units"]) or 1.0
+        a, b = a / n, b / n
+    return (round(a, 4), round(b, 4))
+
+
+def cell_money(vals, ccy, fx, rates, vat):
+    """(low, high) → 통화 전환 span. 범위면 두 값을 함께 그린다."""
+    if not vals:
+        return Markup("—")
+    lo, hi = vals
+    if abs(hi - lo) < 0.01:
+        return fx_money(lo, ccy, fx, rates, vat)
+    return Markup(f"{fx_money(lo, ccy, fx, rates, vat)}~{fx_money(hi, ccy, fx, rates, vat)}")
+
+
+PROMO_UNIT_EN = {"초": "sec", "곡": "song", "월": "month", "1,000자": "1,000 chars"}
+
+
+def build_promos(tools, fx, rates, vat):
+    """특가 비교표 행 — 툴 JSON 의 promos 를 표로 만들고 마감·단가 순으로 정렬한다."""
+    rows = []
+    for t in tools:
+        for p in t.get("promos", []):
+            if p.get("status") not in ("live", "stated") or p.get("skip_table"):
+                continue
+            price = promo_value(p.get("price"), fx, vat)
+            regular = promo_value(p.get("regular"), fx, vat)
+            off = round((1 - price[0] / regular[0]) * 100) if (price and regular and regular[0]) else None
+            alt = p.get("alt_price") or {}
+            rows.append({
+                "key": p.get("key") or f'{t["slug"]}-{len(rows)}',
+                "slug": t["slug"], "tool": t["name"],
+                "category_label": t.get("category_label", ""),
+                "badge_code": p.get("badge", "open"),
+                "badge_text": p.get("badge_text", ""),
+                "unit": p.get("unit") or "",
+                "unit_ko": p.get("unit") or "",
+                "price": price, "regular": regular, "alt": alt and promo_value(alt.get("price"), fx, vat),
+                "alt_label": alt.get("label", ""),
+                "alt_unit": alt.get("unit") or p.get("unit") or "",
+                "off": off,
+                "has_unit": bool(price and p.get("unit")),
+                "price_text": p.get("price_text", ""),
+                "headline": p.get("headline") or p.get("text", ""),
+                "detail": p.get("detail", ""),
+                "price_basis": p.get("price_basis", ""),
+                "regular_basis": p.get("regular_basis", ""),
+                "conditions": p.get("conditions", ""),
+                "ends": p.get("ends", ""),
+                "urgency": p.get("urgency", 3),
+                "ends_at": p.get("ends_at") or "",
+            })
+    rows.sort(key=promo_order)
+    return rows
+
+
+UNIT_RANK = {"초": 0, "곡": 1, "1,000자": 2, "월": 3}
+
+
+def promo_order(r):
+    """마감 임박 → 단가를 비교할 수 있는 행(초 → 곡 → 글자 → 월, 싼 순) → 나머지."""
+    urgent = 0 if r["urgency"] == 1 else 1
+    return (urgent,
+            r["ends_at"] if urgent == 0 else "",
+            0 if r["has_unit"] else 1,
+            UNIT_RANK.get(r["unit"], 9),
+            r["price"][0] if r["price"] else 9e9,
+            r["slug"])
+
+
+def localize_promos(rows, tools_by_slug, en):
+    """영문 행 — 숫자는 그대로 두고 문구만 바꾼다(금액은 USD 로 미리 그린다)."""
+    table = en.get("promos") or {}
+    out = []
+    for r in rows:
+        o = table.get(r["key"], {})
+        row = dict(r)
+        for field in ("headline", "detail", "price_basis", "regular_basis", "conditions", "ends", "price_text"):
+            if o.get(field):
+                row[field] = o[field]
+        if o.get("badge"):
+            row["badge_text"] = o["badge"]
+        if o.get("alt_price_label"):
+            row["alt_label"] = o["alt_price_label"]
+        if o.get("category"):
+            row["category_label"] = o["category"]
+        if r["unit"]:
+            row["unit"] = o.get("unit") or PROMO_UNIT_EN.get(r["unit"], r["unit"])
+        if r["alt_unit"]:
+            row["alt_unit"] = o.get("alt_unit") or PROMO_UNIT_EN.get(r["alt_unit"], r["alt_unit"])
+        t = tools_by_slug.get(r["slug"])
+        if t:
+            row["tool"] = t.get("display_name") or t["name"]
+            row["category_label"] = t.get("category_label", row["category_label"])
+        out.append(row)
+    return out
+
+
+def best_promo(rows):
+    """표에서 가장 싼 초당·곡당 특가 (배너·한 줄 요약용). 기간·플랜이 불명확한 문구만 있는 행은 제외."""
+    cands = [r for r in rows if r["price"] and r.get("unit_ko") in ("초", "곡")
+             and r["badge_code"] in ("ending", "live", "always")]
+    return min(cands, key=lambda r: r["price"][0]) if cands else None
+
+
 def basis_price(plan, fx, vat, basis, krw_gross=True):
     """플랜의 기준 가격(원). basis: 'month' | 'annual'.
 
@@ -429,12 +558,12 @@ def main():
     per_song = by_cost([t for t in tools if t.get("category") == "music"])
     audio = by_cost([t for t in tools if t.get("primary") and t["primary"].get("unit") != "초" and t.get("category") != "music"])
 
-    promos = []
-    for t in tools:
-        for p in t.get("promos", []):
-            if p.get("status") in ("live", "stated"):
-                promos.append({"tool": t["name"], "slug": t["slug"], **p})
-    promos.sort(key=lambda p: (p["status"] != "live", p["tool"]))
+    promos = build_promos(tools, fx, rates, vat)
+    for r in promos:
+        r["price_html"] = cell_money(r["price"], "KRW", fx, rates, vat)
+        r["regular_html"] = cell_money(r["regular"], "KRW", fx, rates, vat)
+        r["alt_html"] = cell_money(r["alt"], "KRW", fx, rates, vat)
+    promo_top = best_promo(promos)
 
     # 비교 페이지
     pairs = (load(os.path.join(DATA, "compare.json"), {}) or {}).get("pairs", [])
@@ -479,7 +608,7 @@ def main():
         "vat_pct": int(round(vat * 100)),
         "tools": tools, "per_second": per_second, "per_song": per_song, "audio": audio,
         "video": per_second + audio, "music": per_song,
-        "promos": promos, "hist": hist,
+        "promos": promos, "promo_top": promo_top, "hist": hist,
         "updated": meta.get("updated_at", today), "year": today[:4],
         "compares": compares, "compare_groups": groups,
     }
@@ -531,12 +660,17 @@ def main():
                page_path=f"compare/{c['slug']}/", ld=jsonld_compare(c, "ko", meta))
 
     # ---------- English
+    promos_en = localize_promos(promos, en_by_slug, en)
+    for r in promos_en:
+        r["price_html"] = cell_money(r["price"], "USD", fx, rates, vat)
+        r["regular_html"] = cell_money(r["regular"], "USD", fx, rates, vat)
+        r["alt_html"] = cell_money(r["alt"], "USD", fx, rates, vat)
     en_ctx = {
         "tools": en_tools,
         "per_second": [en_by_slug[t["slug"]] for t in per_second],
         "per_song": [en_by_slug[t["slug"]] for t in per_song],
         "audio": [en_by_slug[t["slug"]] for t in audio],
-        "promos": promos,
+        "promos": promos_en, "promo_top": best_promo(promos_en),
         "compares": compares_en, "compare_groups": groups_en,
     }
     base_ctx.update(en_ctx)

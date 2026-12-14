@@ -65,8 +65,17 @@
   "metrics_note": "같은 크레딧으로 Gen-4 Turbo를 쓰면 초당 원가가 절반이 됩니다. 모델 선택이 원가를 가장 크게 바꾸는 툴입니다.",
   "promos": [
     {
+      "key": "runway-enterprise",
       "status": "stated",
+      "urgency": 2,
+      "ends_at": "2026-12-31T23:59:00+09:00",
+      "badge": "live",
+      "badge_text": "12-31까지",
+      "headline": "기업(Enterprise) 2개월분 무료 — 12/31까지 체결",
+      "detail": "개인 플랜에는 해당 없음, 금액 표기 없음",
       "text": "기업(Enterprise) 계약 시 최대 2개월 사용분 무료 — 12/31까지 체결 조건",
+      "price_text": "미확인",
+      "conditions": "기업 계약 전용이라 표준 요금표가 없습니다 — 초당 단가를 계산하지 않았습니다.",
       "ends": "2026-12-31",
       "source": "runwayml.com/pricing 상단 배너"
     }

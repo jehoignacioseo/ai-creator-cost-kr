@@ -47,6 +47,73 @@
   </div>
 </section>
 
+{% if promos %}
+<section class="band" id="promo">
+  <div class="wrap">
+    <div class="band-head">
+      <h2>Deals running today</h2>
+      <p class="small">Deals are compared one way: <strong>what the same work costs you</strong>. The promo price <strong>per second or per song</strong> comes first, next to the list-price rate it replaces. Only figures confirmed on an official page or in our own account are shown; where a rate could not be confirmed it says so. The checkout amount always wins.</p>
+    </div>
+    {% if promo_top %}
+    <p class="promo-top-line">Cheapest deal right now —
+      <a href="/en/tools/{{ promo_top.slug }}/"><strong>{{ promo_top.tool }}</strong></a>
+      <span class="ptl-val">{{ promo_top.price_html }}<em>/{{ promo_top.unit }}</em></span>
+      <span class="muted small">list {{ promo_top.regular_html }}/{{ promo_top.unit }}</span></p>
+    {% endif %}
+    <div class="table-scroll promo-scroll">
+      <table class="promos">
+        <thead>
+          <tr>
+            <th>Tool</th>
+            <th class="num">Deal price</th>
+            <th class="num">vs list price</th>
+            <th>What the deal is</th>
+            <th>End / status</th>
+            <th>Key terms</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for p in promos %}
+          <tr{% if p.badge_code == 'ending' %} class="pn-ending"{% endif %}>
+            <td data-l="Tool" class="pn-tool">
+              <a class="tool-link" href="/en/tools/{{ p.slug }}/">{{ p.tool }}</a>
+              <span class="pn-cat small muted">{{ p.category_label }}</span>
+            </td>
+            <td data-l="Deal price" class="num pn-price">
+              {% if p.price %}
+              <span class="pk-val">{{ p.price_html }}<em>/{{ p.unit }}</em></span>
+              {% if p.alt %}<span class="pk-alt">{{ p.alt_label }} {{ p.alt_html }}/{{ p.alt_unit }}</span>{% endif %}
+              {% else %}
+              <span class="pk-na">{{ p.price_text or 'Not confirmed' }}</span>
+              {% endif %}
+            </td>
+            <td data-l="vs list price" class="num pn-reg">
+              {% if p.regular %}
+              <span class="pk-reg">{{ p.regular_html }}{% if p.unit %}/{{ p.unit }}{% endif %}</span>
+              {% if p.off is not none %}<span class="pk-off">−{{ p.off }}%</span>{% endif %}
+              {% if p.regular_basis %}<span class="pk-regnote">{{ p.regular_basis }}</span>{% endif %}
+              {% else %}—{% endif %}
+            </td>
+            <td data-l="What the deal is" class="pn-what">
+              <strong>{{ p.headline }}</strong>
+              {% if p.detail %}<span class="pn-detail">{{ p.detail }}</span>{% endif %}
+              {% if p.price_basis %}<span class="pn-basis">How we got it: {{ p.price_basis }}</span>{% endif %}
+            </td>
+            <td data-l="End / status" class="pn-when">
+              <span class="tag {{ 'tag-ending' if p.badge_code == 'ending' else ('tag-live' if p.badge_code == 'live' else ('tag-plain' if p.badge_code == 'always' else 'tag-mid')) }}">{{ p.badge_text }}</span>
+              <span class="pn-ends">{{ p.ends }}</span>
+            </td>
+            <td data-l="Key terms" class="pn-cond">{{ p.conditions }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Deal prices are calculated only from the amount and the credit burn a vendor publishes (no estimates). “vs list price” compares against the list rate in the same unit. End times follow each vendor's wording or countdown and may be off by minutes; always-on or undated deals can change at the next check.</p>
+  </div>
+</section>
+{% endif %}
+
 <section class="wrap section" id="video">
   <div class="sec-head">
     <h2>Video — cost per second</h2>

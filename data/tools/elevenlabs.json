@@ -89,8 +89,42 @@
   ],
   "promos": [
     {
+      "key": "elevenlabs-first-month",
       "status": "live",
+      "urgency": 4,
+      "badge": "always",
+      "badge_text": "상시",
+      "headline": "Starter 첫 달 $1, Creator 첫 달 $11",
+      "detail": "2개월째부터 Starter $6·Creator $22. 음악·더빙·TTS가 같은 크레딧을 나눠 씁니다.",
       "text": "Starter 첫 달 $1 / Creator 첫 달 $11 (1계정 1회)",
+      "price": {
+        "usd": 1.0,
+        "pack_credits": 30000,
+        "unit_credits": 1000
+      },
+      "price_basis": "Starter 첫 달 $1 ÷ 30,000크레딧 · TTS 1,000자 = 1,000크레딧",
+      "regular": {
+        "usd": 6.0,
+        "pack_credits": 30000,
+        "unit_credits": 1000
+      },
+      "regular_basis": "Starter 정가 $6/월",
+      "unit": "1,000자",
+      "alt_price": {
+        "label": "음악 3분 곡",
+        "price": {
+          "usd": 1.0,
+          "pack_credits": 30000,
+          "unit_credits": 2700
+        },
+        "regular": {
+          "usd": 6.0,
+          "pack_credits": 30000,
+          "unit_credits": 2700
+        },
+        "unit": "곡"
+      },
+      "conditions": "1계정 1회, 첫 결제만. 첫 달 크레딧을 그 달에 써야 이 단가입니다(이월 없음).",
       "ends": "상시(첫 결제 1회 한정)",
       "source": "elevenlabs.io/pricing"
     }

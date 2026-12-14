@@ -82,8 +82,15 @@
   "metrics_note": "플랜별 정확한 차감량은 생성 전에 화면에 표시됩니다(공식 FAQ). 위 값은 '분당 약 900크레딧'이라는 공식 문구를 기준으로 한 계산입니다.",
   "promos": [
     {
+      "key": "elevenlabs-first-month",
       "status": "live",
-      "text": "Starter 첫 달 $1 / Creator 첫 달 $11",
+      "urgency": 4,
+      "badge": "always",
+      "badge_text": "상시",
+      "skip_table": true,
+      "headline": "Starter 첫 달 $1, Creator 첫 달 $11",
+      "detail": "음악 전용 플랜은 없고 ElevenLabs 공통 크레딧입니다.",
+      "text": "Starter 첫 달 $1 / Creator 첫 달 $11 (1계정 1회)",
       "ends": "1계정 1회",
       "source": "elevenlabs.io/pricing"
     }

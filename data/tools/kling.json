@@ -80,14 +80,45 @@
   "metrics_note": "립싱크는 영상 생성 위에 5초당 5크레딧이 추가로 붙습니다(계정 실측). 모델별 할인(Kling 4.0 Dolby Vision 얼리액세스 62% 할인, Kling Image 4.0 최대 67% 할인)이 별도로 걸립니다.",
   "promos": [
     {
+      "key": "kling-first-month",
       "status": "live",
+      "urgency": 4,
+      "badge": "always",
+      "badge_text": "상시",
+      "headline": "월간 첫 달 30% 할인(전 플랜) · 연간 34%",
+      "detail": "Standard 첫 달 $6.99(정가 10) · Pro $25.99(32.56) · Premier $144.99(181.99)",
       "text": "월간 첫 달 30% 할인(전 플랜), 연간 결제 34% 할인",
-      "ends": "상시(계정당 첫 구매 1회)",
-      "source": "kling.ai/app/membership(2026-12-14 조회)"
+      "price": {
+        "krw_range": [
+          165.0,
+          203.0
+        ],
+        "factor": 0.7
+      },
+      "price_basis": "Pro·Kling 4.0 720p 실측 165~203원/초에 첫 달 30% 적용",
+      "regular": {
+        "krw_range": [
+          165.0,
+          203.0
+        ]
+      },
+      "regular_basis": "Pro 정가 기준 실측(10초 1,650~2,030원)",
+      "unit": "초",
+      "conditions": "계정당 첫 구매 1회. 다음 달부터 정가 — 실측 초당 단가가 정가 기준이라 30%를 그대로 곱했습니다.",
+      "ends": "상시(계정당 1회)",
+      "source": "kling.ai/app/membership(2026-12-14 조회) + 본인 계정 실측(2026-12-01)"
     },
     {
+      "key": "kling-dolby",
       "status": "live",
+      "urgency": 3,
+      "badge": "open",
+      "badge_text": "기간 미표기",
+      "headline": "Kling 4.0 Dolby Vision 얼리액세스 62% / Image 4.0 최대 67%",
+      "detail": "모델 단위 할인이라 초당 크레딧이 페이지에 없습니다",
       "text": "Kling 4.0 Dolby Vision 얼리액세스 62% 할인 / Kling Image 4.0 최대 67% 할인",
+      "price_text": "미확인",
+      "conditions": "모델별 단가·기간 미표기 — 초당 단가를 계산하지 않았습니다.",
       "ends": "미표기",
       "source": "동일 페이지 모델 혜택란"
     }

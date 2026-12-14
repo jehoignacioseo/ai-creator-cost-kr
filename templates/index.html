@@ -52,21 +52,64 @@
   <div class="wrap">
     <div class="band-head">
       <h2>오늘 열려 있는 특가·프로모</h2>
-      <p class="small">공식 페이지에서 문구를 확인한 것만 올립니다. 종료 시각은 각 사 표기 기준이며, 결제 화면에서 최종 금액을 다시 확인하세요. ‘진행 중’은 오늘 페이지에서 확인한 것, ‘문구 확인’은 문구는 있으나 기간·대상이 불명확한 것입니다.</p>
+      <p class="small">특가는 <strong>같은 작업을 얼마에 하는가</strong>로만 비교합니다. 특가가 적용된 <strong>초당·곡당 단가</strong>를 먼저 놓고, 정가 단가와 나란히 봅니다. 공식 페이지·계정에서 확인한 값만 적고, 확인되지 않은 단가는 ‘미확인’으로 둡니다. 결제 화면 금액이 항상 우선입니다.</p>
     </div>
-    <div class="promo-grid">
-      {% for p in promos[:8] %}
-      <article class="promo {{ 'live' if p.status == 'live' else 'stated' }}">
-        <div class="promo-top">
-          <span class="tag {{ 'tag-live' if p.status == 'live' else 'tag-mid' }}">{{ '진행 중' if p.status == 'live' else '문구 확인' }}</span>
-          <a class="promo-tool" href="/tools/{{ p.slug }}/">{{ p.tool }}</a>
-        </div>
-        <p class="promo-text">{{ p.text }}</p>
-        <p class="promo-end small">종료 <strong>{{ p.ends }}</strong></p>
-      </article>
-      {% endfor %}
+    {% if promo_top %}
+    <p class="promo-top-line">지금 가장 싼 특가 단가 —
+      <a href="/tools/{{ promo_top.slug }}/"><strong>{{ promo_top.tool }}</strong></a>
+      <span class="ptl-val">{{ promo_top.price_html }}<em>/{{ promo_top.unit }}</em></span>
+      <span class="muted small">정가 {{ promo_top.regular_html }}/{{ promo_top.unit }}</span></p>
+    {% endif %}
+    <div class="table-scroll promo-scroll">
+      <table class="promos">
+        <thead>
+          <tr>
+            <th>툴</th>
+            <th class="num">특가 적용 단가</th>
+            <th class="num">정가 대비</th>
+            <th>특가 내용</th>
+            <th>마감·상태</th>
+            <th>핵심 조건</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for p in promos %}
+          <tr{% if p.badge_code == 'ending' %} class="pn-ending"{% endif %}>
+            <td data-l="툴" class="pn-tool">
+              <a class="tool-link" href="/tools/{{ p.slug }}/">{{ p.tool }}</a>
+              <span class="pn-cat small muted">{{ p.category_label }}</span>
+            </td>
+            <td data-l="특가 적용 단가" class="num pn-price">
+              {% if p.price %}
+              <span class="pk-val">{{ p.price_html }}<em>/{{ p.unit }}</em></span>
+              {% if p.alt %}<span class="pk-alt">{{ p.alt_label }} {{ p.alt_html }}/{{ p.alt_unit }}</span>{% endif %}
+              {% else %}
+              <span class="pk-na">{{ p.price_text or '미확인' }}</span>
+              {% endif %}
+            </td>
+            <td data-l="정가 대비" class="num pn-reg">
+              {% if p.regular %}
+              <span class="pk-reg">{{ p.regular_html }}{% if p.unit %}/{{ p.unit }}{% endif %}</span>
+              {% if p.off is not none %}<span class="pk-off">−{{ p.off }}%</span>{% endif %}
+              {% if p.regular_basis %}<span class="pk-regnote">{{ p.regular_basis }}</span>{% endif %}
+              {% else %}—{% endif %}
+            </td>
+            <td data-l="특가 내용" class="pn-what">
+              <strong>{{ p.headline }}</strong>
+              {% if p.detail %}<span class="pn-detail">{{ p.detail }}</span>{% endif %}
+              {% if p.price_basis %}<span class="pn-basis">단가 계산: {{ p.price_basis }}</span>{% endif %}
+            </td>
+            <td data-l="마감·상태" class="pn-when">
+              <span class="tag {{ 'tag-ending' if p.badge_code == 'ending' else ('tag-live' if p.badge_code == 'live' else ('tag-plain' if p.badge_code == 'always' else 'tag-mid')) }}">{{ p.badge_text }}</span>
+              <span class="pn-ends">{{ p.ends }}</span>
+            </td>
+            <td data-l="핵심 조건" class="pn-cond">{{ p.conditions }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
     </div>
-    {% if promos|length > 8 %}<p class="small muted" style="margin-top:10px">외 {{ promos|length - 8 }}건은 각 툴 페이지의 ‘특가·프로모션’에 정리해 두었습니다.</p>{% endif %}
+    <p class="note">특가 단가는 각 사가 표기한 금액과 크레딧 차감량으로만 계산했습니다(추정 없음). ‘정가 대비’는 같은 단위의 정가 단가와 비교한 값입니다. 종료 시각은 각 사 표기·카운트다운 기준이라 몇 분 차이가 날 수 있고, 상시·기간 미표기 특가는 다음 확인 때 바뀔 수 있습니다.</p>
   </div>
 </section>
 {% endif %}
