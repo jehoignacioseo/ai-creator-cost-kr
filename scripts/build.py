@@ -81,7 +81,7 @@ def fx_money(v, ccy, fx, rates, vat, decimals=None):
         return Markup(f'<span class="money" data-krw="{v}">{won(v, decimals)}원</span>')
     net = v / (1 + vat)
     val = (net / fx) * (rates.get(ccy) or 1)
-    d = 0 if abs(val) >= 1000 else (2 if abs(val) >= 1 else 3)
+    d = 0 if abs(val) >= 100 else (2 if abs(val) >= 1 else 3)
     sym = {"USD": "$", "EUR": "\u20ac", "JPY": "\u00a5", "CNY": "CN\u00a5"}[ccy]
     sign = "-" if val < 0 else ""
     return Markup(f'<span class="money" data-krw="{v}">{sign}{sym}{abs(val):,.{d}f}</span>')
@@ -229,7 +229,7 @@ def build_tool(tool, fx, vat):
 
 # ---------------------------------------------------------------- 비교 페이지
 
-def build_compare(pair, tools_by_slug, lang="ko"):
+def build_compare(pair, tools_by_slug, lang="ko", fx=None, vat=0.0):
     sides = []
     for key in ("a", "b"):
         spec = pair[key]
@@ -256,7 +256,8 @@ def build_compare(pair, tools_by_slug, lang="ko"):
             if am:
                 aval = [c["best"] for c in am["cells"] if c["best"]]
                 if aval:
-                    alt = {"label": spec["alt"]["label"], "cost": min(aval)}
+                    alt = {"label": spec["alt"]["label"] if lang == "ko" else spec["alt"].get("label_en", spec["alt"]["label"]),
+                           "cost": min(aval)}
 
         free = None
         for p in tool["plans_computed"]:
@@ -337,7 +338,7 @@ def build_compare(pair, tools_by_slug, lang="ko"):
         "scenarios": scenarios, "budget": budget,
         "title": f'{a["short"]} vs {b["short"]}',
         "mini": (f'{won(a["best"]["best"])}원 vs {won(b["best"]["best"])}원/{unit}' if lang == "ko"
-                 else f'{won(a["best"]["best"])} KRW vs {won(b["best"]["best"])} KRW/{uw}'),
+                 else f'${a["best"]["best"] / (1 + vat) / (fx or 1):,.3f} vs ${b["best"]["best"] / (1 + vat) / (fx or 1):,.3f}/{uw}'),
         "meta_description": (
             (f'{a["short"]}와 {b["short"]}의 {unit}당 원가를 {today_str} 기준으로 비교했습니다. '
              f'{winner["short"]}가 {won(diff)}원(약 {ratio}배) 쌉니다. 플랜·환불·해지 조건까지 한 표에.') if lang == "ko" else
@@ -435,8 +436,8 @@ def main():
     en_tools = [localize_tool(t, en) for t in tools]
     en_by_slug = {t["slug"]: t for t in en_tools}
 
-    compares = [c for c in (build_compare(p, ko_by_slug, "ko") for p in pairs) if c]
-    compares_en = [c for c in (build_compare(p, en_by_slug, "en") for p in pairs) if c]
+    compares = [c for c in (build_compare(p, ko_by_slug, "ko", fx, vat) for p in pairs) if c]
+    compares_en = [c for c in (build_compare(p, en_by_slug, "en", fx, vat) for p in pairs) if c]
     for c in compares_en:
         o = (en.get("compares") or {}).get(c["slug"], {})
         if o.get("headline"):
@@ -679,7 +680,7 @@ APP_JS = r"""// ---------- 통화 전환 ----------
     var net = krw / (1 + CFG.vat);            // 한국 부가세 제외 = 각 사 표시가
     var usd = net / CFG.usd_krw;
     var v = usd * (CFG.rates[ccy] || 1);
-    var d = Math.abs(v) >= 1000 ? 0 : (Math.abs(v) >= 1 ? 2 : 3);
+    var d = Math.abs(v) >= 100 ? 0 : (Math.abs(v) >= 1 ? 2 : 3);
     return { text: (v < 0 ? '-' : '') + SYM[ccy] + num(Math.abs(v), d) };
   }
 

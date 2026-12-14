@@ -13,7 +13,7 @@
     var net = krw / (1 + CFG.vat);            // 한국 부가세 제외 = 각 사 표시가
     var usd = net / CFG.usd_krw;
     var v = usd * (CFG.rates[ccy] || 1);
-    var d = Math.abs(v) >= 1000 ? 0 : (Math.abs(v) >= 1 ? 2 : 3);
+    var d = Math.abs(v) >= 100 ? 0 : (Math.abs(v) >= 1 ? 2 : 3);
     return { text: (v < 0 ? '-' : '') + SYM[ccy] + num(Math.abs(v), d) };
   }
 

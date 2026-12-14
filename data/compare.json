@@ -10,7 +10,8 @@
         "note": "같은 모델(Seedance 2.5) 720p 기준. 힉스필드 초당 7크레딧은 본인 계정 실측값입니다.",
         "alt": {
           "metric": "sd25_720",
-          "label": "Seedance 2.5 720p"
+          "label": "Seedance 2.5 720p",
+          "label_en": "Seedance 2.5 720p"
         },
         "note_en": "Based on the same model (Seedance 2.5) at 720p. Higgsfield's 7 credits per second is measured on a real account."
       },
@@ -21,7 +22,8 @@
         "note": "같은 모델(Seedance 2.5) 720p 기준. 고급 구독 할인 29크레딧/초, 일반은 37크레딧/초입니다.",
         "alt": {
           "metric": "sd25_720",
-          "label": "일반 크레딧(구독 할인 없음)"
+          "label": "일반 크레딧(구독 할인 없음)",
+          "label_en": "Standard credits (no subscription discount)"
         },
         "note_en": "Same model (Seedance 2.5) at 720p. 29 credits/sec with the subscription discount, 37 without."
       },
@@ -59,7 +61,8 @@
         "note": "Ray3.2 720p 기준. 공식 'Cost Per Video Generation' 표(720p 100크레딧/5초)를 초로 나눈 값입니다.",
         "alt": {
           "metric": "ray32_1080",
-          "label": "Ray3.2 1080p"
+          "label": "Ray3.2 1080p",
+          "label_en": "Ray3.2 1080p"
         },
         "note_en": "Ray3.2 720p, derived from the official 'Cost Per Video Generation' table (100 credits per 5 seconds)."
       },
@@ -70,7 +73,8 @@
         "note": "H3 768p 기준. 크레딧 환산 없이 공식 플랜 카드의 초당 달러를 그대로 환산했습니다.",
         "alt": {
           "metric": "2K",
-          "label": "H3 2K"
+          "label": "H3 2K",
+          "label_en": "H3 2K"
         },
         "note_en": "H3 768p, converted from the dollars-per-second printed on the plan card."
       },
@@ -107,7 +111,8 @@
         "note": "Kling 4.0 720p, 10초 생성 실측 1,650~2,030원을 초로 나눈 값입니다(Pro 플랜 기준).",
         "alt": {
           "metric": "lipsync",
-          "label": "립싱크 추가"
+          "label": "립싱크 추가",
+          "label_en": "Lipsync add-on"
         },
         "note_en": "Kling 4.0 720p measured on the Pro plan (1,650-2,030 KRW for a 10-second clip)."
       },
@@ -118,7 +123,8 @@
         "note": "Gen-4.5 기준. 공식 플랜 카드의 '625크레딧 = 52초'에서 역산했습니다.",
         "alt": {
           "metric": "gen4turbo",
-          "label": "Gen-4 Turbo"
+          "label": "Gen-4 Turbo",
+          "label_en": "Gen-4 Turbo"
         },
         "note_en": "Gen-4.5, derived from the plan card ('625 credits = 52 seconds')."
       },
@@ -163,7 +169,8 @@
         "note": "3분 곡 기준(분당 900크레딧 × 3분 = 2,700크레딧). 1분짜리 BGM이면 900크레딧입니다.",
         "alt": {
           "metric": "min",
-          "label": "음악 1분(짧은 BGM)"
+          "label": "음악 1분(짧은 BGM)",
+          "label_en": "Music per minute (short BGM)"
         },
         "note_en": "A three-minute song (900 credits per minute x 3). A one-minute bed costs 900 credits."
       },
@@ -200,7 +207,8 @@
         "note": "Seedance 2.5 720p 고급 구독 할인 기준(29크레딧/초).",
         "alt": {
           "metric": "sd25_1080_sub",
-          "label": "Seedance 2.5 1080p"
+          "label": "Seedance 2.5 1080p",
+          "label_en": "Seedance 2.5 1080p"
         },
         "note_en": "Seedance 2.5 720p with the subscription discount (29 credits/sec)."
       },
@@ -211,7 +219,8 @@
         "note": "Kling 4.0 720p Pro 플랜 실측 기준(10초 1,650~2,030원).",
         "alt": {
           "metric": "k40_720",
-          "label": "Kling 4.0 720p"
+          "label": "Kling 4.0 720p",
+          "label_en": "Kling 4.0 720p"
         },
         "note_en": "Kling 4.0 720p measured on the Pro plan (1,650-2,030 KRW for 10 seconds)."
       },
@@ -248,7 +257,8 @@
         "note": "Ray3.2 720p 기준(공식 생성 단가표 역산).",
         "alt": {
           "metric": "ray32_1080",
-          "label": "Ray3.2 1080p"
+          "label": "Ray3.2 1080p",
+          "label_en": "Ray3.2 1080p"
         },
         "note_en": "Ray3.2 720p, derived from the official generation cost table."
       },
@@ -259,7 +269,8 @@
         "note": "Gen-4.5 기준(625크레딧 = 52초).",
         "alt": {
           "metric": "gen4turbo",
-          "label": "Gen-4 Turbo"
+          "label": "Gen-4 Turbo",
+          "label_en": "Gen-4 Turbo"
         },
         "note_en": "Gen-4.5, derived from '625 credits = 52 seconds'."
       },
