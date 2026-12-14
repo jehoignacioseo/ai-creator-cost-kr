@@ -81,7 +81,7 @@ def fx_money(v, ccy, fx, rates, vat, decimals=None):
         return Markup(f'<span class="money" data-krw="{v}">{won(v, decimals)}원</span>')
     net = v / (1 + vat)
     val = (net / fx) * (rates.get(ccy) or 1)
-    d = 0 if abs(val) >= 100 else (1 if abs(val) >= 10 else (2 if abs(val) >= 1 else 3))
+    d = 0 if abs(val) >= 1000 else (2 if abs(val) >= 1 else 3)
     sym = {"USD": "$", "EUR": "\u20ac", "JPY": "\u00a5", "CNY": "CN\u00a5"}[ccy]
     sign = "-" if val < 0 else ""
     return Markup(f'<span class="money" data-krw="{v}">{sign}{sym}{abs(val):,.{d}f}</span>')
@@ -319,8 +319,8 @@ def build_compare(pair, tools_by_slug, lang="ko"):
     budget = None
     if pair.get("budget_krw"):
         budget = {"krw": pair["budget_krw"],
-                  "a": f'{pair["budget_krw"] / a["best"]["best"]:,.0f} {uw}',
-                  "b": f'{pair["budget_krw"] / b["best"]["best"]:,.0f} {uw}'}
+                  "a": f'{pair["budget_krw"] / a["best"]["best"]:,.0f}' + (f' {uw}' if lang == "en" else unit),
+                  "b": f'{pair["budget_krw"] / b["best"]["best"]:,.0f}' + (f' {uw}' if lang == "en" else unit)}
 
     headline = pair.get("headline") if lang == "ko" else pair.get("headline_en", pair.get("headline"))
     editorial = pair.get("editorial", []) if lang == "ko" else pair.get("editorial_en", pair.get("editorial", []))
@@ -679,7 +679,7 @@ APP_JS = r"""// ---------- 통화 전환 ----------
     var net = krw / (1 + CFG.vat);            // 한국 부가세 제외 = 각 사 표시가
     var usd = net / CFG.usd_krw;
     var v = usd * (CFG.rates[ccy] || 1);
-    var d = Math.abs(v) >= 100 ? 0 : (Math.abs(v) >= 10 ? 1 : (Math.abs(v) >= 1 ? 2 : 3));
+    var d = Math.abs(v) >= 1000 ? 0 : (Math.abs(v) >= 1 ? 2 : 3);
     return { text: (v < 0 ? '-' : '') + SYM[ccy] + num(Math.abs(v), d) };
   }
 
