@@ -93,7 +93,7 @@
       "status": "live",
       "urgency": 4,
       "badge": "always",
-      "badge_text": "상시",
+      "badge_text": "첫 달 한정",
       "headline": "Starter 첫 달 $1, Creator 첫 달 $11",
       "detail": "2개월째부터 Starter $6·Creator $22. 음악·더빙·TTS가 같은 크레딧을 나눠 씁니다.",
       "text": "Starter 첫 달 $1 / Creator 첫 달 $11 (1계정 1회)",
@@ -125,8 +125,9 @@
         "unit": "곡"
       },
       "conditions": "1계정 1회, 첫 결제만. 첫 달 크레딧을 그 달에 써야 이 단가입니다(이월 없음).",
-      "ends": "첫 결제 1회 한정",
-      "source": "elevenlabs.io/pricing"
+      "ends": "2026-12-29까지 · 1계정 1회",
+      "source": "elevenlabs.io/pricing (2026-12-15 확인 — 배너 ‘First month for $1 … Ends December 29’)",
+      "ends_at": "2026-12-29T23:59:00+09:00"
     }
   ],
   "refund": {
