@@ -393,6 +393,7 @@ def localize_tool(tool, en):
     t["faq"] = o.get("faq", [])
     t["summary"] = o.get("summary", "")
     t["affiliate_en"] = o.get("affiliate_en", "")
+    t["affiliate_program_en"] = o.get("affiliate_program_en", tool.get("affiliate", {}).get("program", ""))
     t["sources_en"] = [
         ("Credit burn and KRW charge measured on our own paid account (2026-12-03, 2026-12-12)"
          if sr.startswith("본인 계정") else sr)

@@ -32,7 +32,8 @@
           "a": "Yes — Seedance 2.0/2.5, Kling 4.0, Veo 3.1 and MiniMax H3 all draw from the same credit balance, but each model burns a different number of credits per second."
         }
       ],
-      "affiliate_en": "10% rising to 25% by tier (Bronze under $2,500, up to Diamond at $100k+), 12 months, renewals and upgrades included, API and credit packs excluded."
+      "affiliate_en": "10% rising to 25% by tier (Bronze under $2,500, up to Diamond at $100k+), 12 months, renewals and upgrades included, API and credit packs excluded.",
+      "affiliate_program_en": "Public Affiliate Program"
     },
     "dreamina": {
       "name": "Dreamina (Seedance)",
@@ -75,7 +76,8 @@
           "a": "At volume, yes. The Build pack (301,500 credits for ₩604,311) brings 720p down to about ₩58/sec if you use it within three months. Unused credits expire."
         }
       ],
-      "affiliate_en": "BytePlus Affiliates via Impact — up to 50%, uncapped, invitation only, one-time (no recurring)."
+      "affiliate_en": "BytePlus Affiliates via Impact — up to 50%, uncapped, invitation only, one-time (no recurring).",
+      "affiliate_program_en": "BytePlus Affiliates (Impact)"
     },
     "luma": {
       "name": "Luma (Dream Machine)",
@@ -113,7 +115,8 @@
           "a": "720p burns 20 credits per second, 1080p burns 80 — four times more, so the same plan produces a quarter of the seconds."
         }
       ],
-      "affiliate_en": "22% for the first year through PartnerStack (rate verified by third parties; not printed on the official page)."
+      "affiliate_en": "22% for the first year through PartnerStack (rate verified by third parties; not printed on the official page).",
+      "affiliate_program_en": "PartnerStack"
     },
     "hailuo": {
       "name": "Hailuo AI (MiniMax)",
@@ -149,7 +152,8 @@
           "a": "No. Hailuo publishes dollars per second by model and resolution; we only apply the exchange rate and VAT."
         }
       ],
-      "affiliate_en": "10%–30% in-house, no cap; $10 minimum, transactions locked 27 days and paid 30 days after month end."
+      "affiliate_en": "10%–30% in-house, no cap; $10 minimum, transactions locked 27 days and paid 30 days after month end.",
+      "affiliate_program_en": "In-house affiliate program"
     },
     "kling": {
       "name": "Kling AI",
@@ -184,7 +188,8 @@
           "a": "Cancellation is possible any time, but credit treatment after cancellation and the refund policy are not published (not confirmed)."
         }
       ],
-      "affiliate_en": "Rate not published (network records show 6–17.5%); 30–42 day cookie."
+      "affiliate_en": "Rate not published (network records show 6–17.5%); 30–42 day cookie.",
+      "affiliate_program_en": "Kling AI Affiliate (Impact/BlueAff, etc.)"
     },
     "runway": {
       "name": "Runway",
@@ -219,7 +224,8 @@
           "a": "You keep access until the end of the current billing period; no refund or credit is issued for the remaining time."
         }
       ],
-      "affiliate_en": "Runway Rewards — $15 flat per new paid subscriber plus view-based rewards; 3-month pilot, channel review."
+      "affiliate_en": "Runway Rewards — $15 flat per new paid subscriber plus view-based rewards; 3-month pilot, channel review.",
+      "affiliate_program_en": "Runway Rewards"
     },
     "suno": {
       "name": "Suno",
@@ -253,7 +259,8 @@
           "a": "Yes — Pro allows 20 downloads a month and Premier 60. Extra credits do not bypass the download cap."
         }
       ],
-      "affiliate_en": "No public affiliate program."
+      "affiliate_en": "No public affiliate program.",
+      "affiliate_program_en": "No public program"
     },
     "elevenlabs": {
       "name": "ElevenLabs",
@@ -289,7 +296,8 @@
           "a": "Starter is $1 for the first month and Creator $11, once per account. From the second month the regular $6 and $22 apply."
         }
       ],
-      "affiliate_en": "22% for 12 months on Starter, Creator, Pro and Scale; 11% on Business; enterprise excluded."
+      "affiliate_en": "22% for 12 months on Starter, Creator, Pro and Scale; 11% on Business; enterprise excluded.",
+      "affiliate_program_en": "Creator Affiliate (PartnerStack)"
     },
     "elevenlabs-music": {
       "name": "ElevenLabs Music",
@@ -324,7 +332,8 @@
           "a": "No. Free is non-commercial; commercial use starts at Starter."
         }
       ],
-      "affiliate_en": "22% for 12 months on Starter, Creator, Pro and Scale; 11% on Business; enterprise excluded."
+      "affiliate_en": "22% for 12 months on Starter, Creator, Pro and Scale; 11% on Business; enterprise excluded.",
+      "affiliate_program_en": "Creator Affiliate (PartnerStack)"
     },
     "landr": {
       "name": "LANDR",
@@ -359,7 +368,8 @@
           "a": "Switching from another plan to Studio refunds the old balance within days. No general refund policy is published (not confirmed)."
         }
       ],
-      "affiliate_en": "$15 flat per successful referral (not recurring), 20% discount for the referred buyer."
+      "affiliate_en": "$15 flat per successful referral (not recurring), 20% discount for the referred buyer.",
+      "affiliate_program_en": "Referral Program"
     }
   },
   "compares": {

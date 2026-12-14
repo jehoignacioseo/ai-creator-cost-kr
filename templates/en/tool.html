@@ -107,7 +107,7 @@
   </div>
   <div>
     <h2>Affiliate program</h2>
-    <p><strong>{{ tool.affiliate.program }}</strong>{% if tool.affiliate_en %} — {{ tool.affiliate_en }}{% endif %}</p>
+    <p><strong>{{ tool.affiliate_program_en or tool.affiliate.program }}</strong>{% if tool.affiliate_en %} — {{ tool.affiliate_en }}{% endif %}</p>
     <p class="small">Rates follow the vendor's published terms; confirm in your dashboard after applying. This site has no affiliate links connected yet.</p>
   </div>
 </section>
