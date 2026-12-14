@@ -45,6 +45,17 @@ def html_to_text(raw):
     return re.sub(r"\s+", " ", s)
 
 
+MONEY_RE = re.compile(r"(?:\$|₩|USD ?)\s?[0-9][0-9,.]*|[0-9][0-9,]{2,}\s?(?:credits|크레딧)")
+
+
+def price_signature(text):
+    """가격·크레딧 숫자만 모아 서명을 만든다 — 페이지 장식(해시값·광고문구)이 바뀌어도
+    가격이 그대로면 '변경 없음'으로 남기기 위해서."""
+    tokens = sorted({m.group(0).replace(" ", "") for m in MONEY_RE.finditer(text)})
+    sig = hashlib.sha256("|".join(tokens).encode()).hexdigest()[:16]
+    return sig, tokens[:400]
+
+
 def load(path, default=None):
     try:
         with open(path, encoding="utf-8") as f:
@@ -96,6 +107,9 @@ def check_tool(tool):
         raw_text = raw.decode("utf-8", "ignore")
         out["sha256"] = hashlib.sha256(raw).hexdigest()[:16]
         out["bytes"] = len(raw)
+        sig, tokens = price_signature(text + " " + raw_text)
+        out["price_sig"] = sig
+        out["price_tokens"] = tokens
         keywords = cfg.get("keywords") or []
         # 가격 문자열이 스크립트 안(JSON)에 들어 있는 페이지가 있어 원문도 함께 본다
         hits = [k for k in keywords if k in text or k in raw_text]
@@ -132,8 +146,12 @@ def main():
         res = check_tool(t)
         if prev and prev.get("tools", {}).get(slug):
             before = prev["tools"][slug]
-            if before.get("sha256") and res.get("sha256") and before["sha256"] != res["sha256"]:
-                res["page_changed"] = True
+            if before.get("price_sig") and res.get("price_sig") and before["price_sig"] != res["price_sig"]:
+                res["price_changed"] = True
+                before_tokens = set(before.get("price_tokens") or [])
+                after_tokens = set(res.get("price_tokens") or [])
+                res["price_added"] = sorted(after_tokens - before_tokens)[:20]
+                res["price_removed"] = sorted(before_tokens - after_tokens)[:20]
                 changed.append(slug)
             elif before.get("keywords_found") != res.get("keywords_found"):
                 res["keyword_changed"] = True

@@ -72,12 +72,12 @@
     }
   ],
   "refund": {
-    "auto_renew": "예",
-    "cancel_how": "언제든 취소 가능('Try today, cancel anytime')",
-    "after_cancel": "미확인",
+    "auto_renew": "예 — 기간 만료 전 해지하지 않으면 자동 갱신",
+    "cancel_how": "언제든 취소 가능('Try today, cancel anytime'), 계정에서 구독 해지",
+    "after_cancel": "현재 결제 기간까지 사용. 남은 기간에 대한 환불·크레딧 지급 없음",
     "credit_rollover": "Max 플랜만 1개월 이월",
-    "refund_policy": "미확인 — 가격 페이지에 환불 규정 문구 없음",
-    "source": "runwayml.com/pricing(2026-12-14 조회)"
+    "refund_policy": "환불 불가 — 'all fees for the Services are non-refundable ... not entitled to receive any refund or credits for the time remaining'. 가격 인하·프로모션에 따른 소급 환불도 없음",
+    "source": "runwayml.com/terms-of-use(2026-12-14 조회)"
   },
   "affiliate": {
     "program": "Runway Rewards",
