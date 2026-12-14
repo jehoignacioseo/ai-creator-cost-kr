@@ -46,8 +46,8 @@
 <section class="wrap section">
   <h2>At a glance</h2>
   <div class="table-scroll">
-    <table class="vs">
-      <thead><tr><th>Item</th><th class="num">{{ c.a.short }}</th><th class="num">{{ c.b.short }}</th></tr></thead>
+    <table class="vs vs-info">
+      <thead><tr><th>Item</th><th>{{ c.a.short }}</th><th>{{ c.b.short }}</th></tr></thead>
       <tbody>
         <tr><td class="strong">Setting</td><td>{{ c.a.metric.display_label|default(c.a.metric.label) }}</td><td>{{ c.b.metric.display_label|default(c.b.metric.label) }}</td></tr>
         <tr><td class="strong">Per {{ c.unit|uw }}</td><td class="num strong">{{ c.a.best.best|money_usd }}</td><td class="num strong">{{ c.b.best.best|money_usd }}</td></tr>

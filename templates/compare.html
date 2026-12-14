@@ -50,9 +50,9 @@
   <h2>한눈에 비교</h2>
   <p class="small"><span class="only-krw">숫자는 모두 부가세 {{ vat_pct }}%를 더한 원화 참고가입니다. ‘가장 싼 조합’은 그 툴에서 그 설정을 가장 싸게 쓸 수 있는 플랜입니다.</span><span class="only-fx">금액은 한국 부가세 {{ vat_pct }}%를 뺀 각 사 표시가를 선택한 통화로 환산한 값입니다. ‘가장 싼 조합’은 그 설정을 가장 싸게 쓸 수 있는 플랜입니다.</span></p>
   <div class="table-scroll">
-    <table class="vs">
+    <table class="vs vs-info">
       <thead>
-        <tr><th>항목</th><th class="num">{{ c.a.short }}</th><th class="num">{{ c.b.short }}</th></tr>
+        <tr><th>항목</th><th>{{ c.a.short }}</th><th>{{ c.b.short }}</th></tr>
       </thead>
       <tbody>
         <tr><td class="strong">기준 설정</td><td>{{ c.a.metric.label }}</td><td>{{ c.b.metric.label }}</td></tr>

@@ -310,3 +310,9 @@ html[data-ccy="KRW"] .only-fx{display:none}
 html:not([data-ccy="KRW"]) .only-krw{display:none}
 .hero-facts .hero-answer strong{white-space:nowrap}
 .hero-facts .hero-answer strong em{white-space:nowrap}
+
+/* 비교 페이지: 한눈에 비교 표는 라벨·값 모두 왼쪽 정렬로 읽기 쉽게 */
+.vs-info th:first-child,.vs-info td:first-child{width:26%;white-space:nowrap}
+.vs-info th,.vs-info td{text-align:left}
+.vs-info td.num{text-align:left}
+.vs-head + .section{padding-top:18px}
