@@ -1,0 +1,98 @@
+{
+  "slug": "runway",
+  "name": "Runway",
+  "category": "video",
+  "category_label": "영상",
+  "tagline": "Gen-4.5 중심의 영상 생성 + Pro 이상 4K 업스케일 무제한",
+  "provider": "Runway AI",
+  "official_url": "https://runwayml.com",
+  "pricing_url": "https://runwayml.com/pricing",
+  "verified_at": "2026-12-14",
+  "currency_native": "USD",
+  "billing_notes": "플랜 카드에 '625 크레딧 = Gen-4.5 52초'처럼 생성 가능 초수를 직접 적어 둡니다. 아래 크레딧/초는 그 표기에서 역산한 값입니다.",
+  "plans": [
+    {
+      "name": "Free",
+      "billing": "월간",
+      "usd_month": 0.0,
+      "credits_month": 125,
+      "notes": "1회성 125 크레딧, 워터마크",
+      "usd_year_total": null
+    },
+    {
+      "name": "Standard",
+      "billing": "월간",
+      "usd_month": 15.0,
+      "usd_year_total": 144.0,
+      "credits_month": 625,
+      "notes": "625크레딧 = Gen-4.5 52초 / Gen-4 Turbo 104초"
+    },
+    {
+      "name": "Pro",
+      "billing": "월간",
+      "usd_month": 35.0,
+      "usd_year_total": 336.0,
+      "credits_month": 2250,
+      "notes": "2,250크레딧 = Gen-4.5 187초. 4K 업스케일 무제한, 크레딧 충전 가능"
+    },
+    {
+      "name": "Max",
+      "billing": "월간",
+      "usd_month": 95.0,
+      "usd_year_total": 912.0,
+      "credits_month": 9500,
+      "notes": "9,500크레딧 = Gen-4.5 791초. 크레딧 1개월 이월, 프로젝트 10개"
+    }
+  ],
+  "metrics": [
+    {
+      "key": "gen45",
+      "label": "Gen-4.5 1초",
+      "unit": "초",
+      "model": "Gen-4.5",
+      "credits_per_unit": 12,
+      "source": "공식 플랜 카드: 625크레딧 = 52초"
+    },
+    {
+      "key": "gen4turbo",
+      "label": "Gen-4 Turbo 1초",
+      "unit": "초",
+      "model": "Gen-4 Turbo",
+      "credits_per_unit": 6,
+      "source": "공식 플랜 카드: 625크레딧 = 104초"
+    }
+  ],
+  "metrics_note": "같은 크레딧으로 Gen-4 Turbo를 쓰면 초당 원가가 절반이 됩니다. 모델 선택이 원가를 가장 크게 바꾸는 툴입니다.",
+  "promos": [
+    {
+      "status": "stated",
+      "text": "기업(Enterprise) 계약 시 최대 2개월 사용분 무료 — 12/31까지 체결 조건",
+      "ends": "2026-12-31",
+      "source": "runwayml.com/pricing 상단 배너"
+    }
+  ],
+  "refund": {
+    "auto_renew": "예",
+    "cancel_how": "언제든 취소 가능('Try today, cancel anytime')",
+    "after_cancel": "미확인",
+    "credit_rollover": "Max 플랜만 1개월 이월",
+    "refund_policy": "미확인 — 가격 페이지에 환불 규정 문구 없음",
+    "source": "runwayml.com/pricing(2026-12-14 조회)"
+  },
+  "affiliate": {
+    "program": "Runway Rewards",
+    "rate": "신규 유료 구독자 1명당 $15 정액(반복 아님) + 조회수 보상",
+    "terms": "코드 기반, 크리에이터 채널 심사, 3개월 파일럿",
+    "source": "runway.com/rewards"
+  },
+  "check": {
+    "url": "https://runwayml.com/pricing",
+    "keywords": [
+      "2250 credits",
+      "Gen-4.5"
+    ]
+  },
+  "sources": [
+    "https://runwayml.com/pricing"
+  ]
+}

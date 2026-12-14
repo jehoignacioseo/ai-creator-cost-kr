@@ -1,0 +1,108 @@
+{
+  "slug": "kling",
+  "name": "Kling AI",
+  "category": "video",
+  "category_label": "영상",
+  "tagline": "콰이쇼우의 영상 생성 — 플랜이 올라갈수록 100크레딧당 단가가 $1.06 → $0.72로 내려감",
+  "provider": "Kuaishou",
+  "official_url": "https://kling.ai",
+  "pricing_url": "https://kling.ai/app/membership",
+  "verified_at": "2026-12-14",
+  "currency_native": "USD",
+  "billing_notes": "멤버십 페이지에서 월간/연간(34% 할인) 토글로 확인. 표의 '월 결제'는 첫 달 특가가 아닌 이후 정상 월 요금입니다.",
+  "plans": [
+    {
+      "name": "Standard",
+      "billing": "월간",
+      "usd_month": 10.0,
+      "usd_year_total": 79.2,
+      "credits_month": 660,
+      "credits_usd_per_100": 1.06,
+      "first_month_usd": 6.99,
+      "notes": "월간 첫 달 30% 할인 $6.99. 연간 결제 시 100크레딧당 $1.00"
+    },
+    {
+      "name": "Pro",
+      "billing": "월간",
+      "usd_month": 32.56,
+      "usd_year_total": 293.04,
+      "credits_month": 3000,
+      "credits_usd_per_100": 0.87,
+      "first_month_usd": 25.99,
+      "notes": "표기: $37 → 30% 할인 첫 달 $25.99, 이후 $32.56/월"
+    },
+    {
+      "name": "Premier",
+      "billing": "월간",
+      "usd_month": 181.99,
+      "usd_year_total": 1639.99,
+      "credits_month": 18000,
+      "credits_usd_per_100": 0.81,
+      "first_month_usd": 144.99,
+      "notes": "표기: $207 → 첫 달 $144.99, 이후 $181.99/월. 8K/18K/28K/38K 슬라이더"
+    },
+    {
+      "name": "Ultra+",
+      "billing": "월간",
+      "usd_month": 544.99,
+      "usd_year_total": 4902.99,
+      "credits_month": 57000,
+      "credits_usd_per_100": 0.76,
+      "first_month_usd": 432.99,
+      "notes": "표기: $619 → 첫 달 $432.99, 이후 $544.99/월. 연간 결제 시 100크레딧당 $0.72"
+    }
+  ],
+  "metrics": [
+    {
+      "key": "k40_720",
+      "label": "Kling 4.0 720p 10초 클립",
+      "unit": "초",
+      "unit_divisor": 10,
+      "model": "Kling 4.0",
+      "krw_measured": {
+        "low": 1650,
+        "high": 2030,
+        "per": "10초",
+        "basis": "본인 계정 실측(2026-12-01, Pro 월간 $32.56~37 기준)",
+        "plan": "Pro"
+      },
+      "source": "본인 계정 실측 — 10초 생성에 1,650~2,030원"
+    }
+  ],
+  "metrics_note": "립싱크는 5초당 5크레딧 추가(계정 실측). 모델별 할인(Kling 4.0 Dolby Vision 얼리액세스 62% 할인, Kling Image 4.0 최대 67% 할인)이 별도로 걸립니다.",
+  "promos": [
+    {
+      "status": "live",
+      "text": "월간 첫 달 30% 할인(전 플랜), 연간 결제 34% 할인",
+      "ends": "상시(계정당 첫 구매 1회)",
+      "source": "kling.ai/app/membership(2026-12-14 조회)"
+    },
+    {
+      "status": "live",
+      "text": "Kling 4.0 Dolby Vision 얼리액세스 62% 할인 / Kling Image 4.0 최대 67% 할인",
+      "ends": "미표기",
+      "source": "동일 페이지 모델 혜택란"
+    }
+  ],
+  "refund": {
+    "auto_renew": "예(월간 구독 자동 갱신)",
+    "cancel_how": "월간 구독은 언제든 취소 가능 — FAQ 'How do I turn off auto-renewal or cancel my Subscription?'",
+    "after_cancel": "미확인 — FAQ 항목은 있으나 상세 문구는 접힘 상태",
+    "credit_rollover": "미확인",
+    "refund_policy": "미확인 — 공식 페이지에 환불 규정 문구 없음",
+    "source": "kling.ai/app/membership(2026-12-14 조회)"
+  },
+  "affiliate": {
+    "program": "Kling AI Affiliate (Impact/BlueAff 등)",
+    "rate": "공식 페이지 요율 미공개, 네트워크 기록 6~17.5%",
+    "terms": "30~42일 쿠키",
+    "source": "kling.ai/app/commission-share"
+  },
+  "check": {
+    "url": "https://kling.ai/app/membership",
+    "keywords": []
+  },
+  "sources": [
+    "https://kling.ai/app/membership"
+  ]
+}

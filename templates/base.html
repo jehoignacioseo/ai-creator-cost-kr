@@ -1,0 +1,66 @@
+{% set base = meta.site_url.rstrip('/') %}
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ meta.site_name }}{% endblock %}</title>
+<meta name="description" content="{% block description %}{{ meta.site_tagline }}{% endblock %}">
+<link rel="canonical" href="{{ base }}{{ '/' + (page_path or '') }}">
+<meta property="og:title" content="{% block og_title %}{{ self.title() }}{% endblock %}">
+<meta property="og:description" content="{% block og_desc %}{{ self.description() }}{% endblock %}">
+<meta property="og:type" content="website">
+<meta name="robots" content="index,follow">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'%3E₩%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="/">
+      <span class="brand-mark">₩</span>
+      <span class="brand-txt"><strong>{{ meta.site_name }}</strong><small>AI 영상·음악 원가 비교</small></span>
+    </a>
+    <nav class="nav">
+      <a href="/#video">영상 원가</a>
+      <a href="/#music">음악 원가</a>
+      <a href="/#tools">툴 10개</a>
+      <a href="/refunds/">환불·해지</a>
+      <a href="/about/">기준</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <strong>{{ meta.site_name }}</strong>
+      <p class="small">{{ meta.owner_note }}</p>
+      <p class="small">기준일 {{ today }} · 환율 1 USD = {{ fx|won(2) }}원 · 부가세 {{ vat_pct }}% 가산 참고가</p>
+    </div>
+    <div>
+      <strong>안내</strong>
+      <ul class="small plain">
+        <li><a href="/about/">계산 기준과 한계</a></li>
+        <li><a href="/refunds/">환불·해지 조건 비교</a></li>
+        <li><a href="{{ base }}/sitemap.xml">사이트맵</a></li>
+      </ul>
+    </div>
+    <div>
+      <strong>경제적 이해관계</strong>
+      <p class="small">{{ meta.disclosure }}</p>
+    </div>
+  </div>
+  <div class="wrap foot-bottom small">
+    <span>© {{ year }} {{ meta.site_name }}</span>
+    <span>가격은 각 사 공식 페이지에서 확인한 값이며, 실제 결제 금액은 카드·세금·지역에 따라 달라질 수 있습니다. 투자·구매 판단의 최종 책임은 이용자에게 있습니다.</span>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

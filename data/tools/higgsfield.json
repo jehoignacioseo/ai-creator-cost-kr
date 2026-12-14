@@ -1,0 +1,109 @@
+{
+  "slug": "higgsfield",
+  "name": "Higgsfield",
+  "category": "video",
+  "category_label": "영상",
+  "tagline": "Seedance·Kling 등 여러 영상 모델을 한 구독에 묶고, 일부 모델은 1년 무제한",
+  "provider": "Higgsfield, Inc.",
+  "official_url": "https://higgsfield.ai",
+  "pricing_url": "https://higgsfield.ai/pricing",
+  "verified_at": "2026-12-14",
+  "currency_native": "USD",
+  "billing_notes": "공식 가격 페이지가 기계판독용 Markdown(pricing.md, Last updated 2026-12-14)을 함께 제공합니다. 이 페이지의 값은 그 문서를 그대로 옮겼습니다. 구독 크레딧은 이월되지 않습니다.",
+  "plans": [
+    {
+      "name": "Starter",
+      "billing": "월간",
+      "usd_month": 19.0,
+      "usd_year_total": 228.0,
+      "credits_month": 270,
+      "notes": "Seedance 2.0 Fast·Mini 접근, 무료 생성 제공"
+    },
+    {
+      "name": "Plus",
+      "billing": "월간",
+      "usd_month": 59.0,
+      "usd_year_total": 360.0,
+      "credits_month": 1200,
+      "first_month_usd": 47.0,
+      "notes": "연간 결제 시 월 $30(리스트 $59)"
+    },
+    {
+      "name": "Ultra 3K",
+      "billing": "월간",
+      "usd_month": 129.0,
+      "usd_year_total": 540.0,
+      "credits_month": 3000,
+      "first_month_usd": 79.0,
+      "notes": "연간 결제 시 월 $45 — 가장 많이 쓰이는 라인"
+    },
+    {
+      "name": "Ultra 6K",
+      "billing": "월간",
+      "usd_month": 250.0,
+      "usd_year_total": 960.0,
+      "credits_month": 6000,
+      "first_month_usd": 150.0,
+      "notes": "연간 결제 시 월 $80"
+    },
+    {
+      "name": "Ultra 9K",
+      "billing": "월간",
+      "usd_month": 375.0,
+      "usd_year_total": 1380.0,
+      "credits_month": 9000,
+      "first_month_usd": 225.0,
+      "notes": "연간 결제 시 월 $115"
+    }
+  ],
+  "metrics": [
+    {
+      "key": "sd25_720",
+      "label": "Seedance 2.5 720p 1초",
+      "unit": "초",
+      "model": "Seedance 2.5",
+      "credits_per_unit": 7,
+      "source": "본인 계정 실측(2026-12-03): 720P 초당 7크레딧"
+    }
+  ],
+  "metrics_note": "크레딧 차감량은 모델·해상도·길이에 따라 달라집니다. 1080p·2K는 720p보다 2~3배 이상 차감되는 경우가 많으니 결제 전 앱에 표시되는 차감량을 확인하세요.",
+  "promos": [
+    {
+      "status": "live",
+      "text": "사이트 상단 'Sale Up to -70%' + 첫 달 할인(Plus $47, Ultra 3K $79, 6K $150, 9K $225)",
+      "ends": "종료일 미표기",
+      "source": "higgsfield.ai/pricing, pricing.md(2026-12-14)"
+    },
+    {
+      "status": "live",
+      "text": "Seedream 5.0 Lite·Flux.2 Pro(1K) 365일 무제한(웹 전용, 구독 유지 조건)",
+      "ends": "플랜 유지 기간",
+      "source": "pricing.md 'Unlimited & free gens'"
+    }
+  ],
+  "refund": {
+    "auto_renew": "예",
+    "cancel_how": "계정 설정에서 언제든 해지 — 현재 결제 기간 끝까지 유지",
+    "after_cancel": "남은 구독 크레딧은 이월되지 않고 월말 소멸, 365일 무제한은 구독 종료 즉시 중단",
+    "credit_rollover": "구독 크레딧 이월 없음. 크레딧 충전(1회성)은 별도",
+    "refund_policy": "미확인 — 공식 가격 문서에 환불 규정 문구 없음",
+    "source": "higgsfield.ai/pricing.md FAQ(2026-12-14 조회)"
+  },
+  "affiliate": {
+    "program": "Public Affiliate Program",
+    "rate": "10%→25% 구간(누적 추천매출 Bronze<$2,500 10% / Silver 12% / Gold 15% / Platinum 20% / Diamond $100k+ 25%)",
+    "terms": "12개월, 갱신·업그레이드 포함, API·크레딧팩 제외",
+    "source": "higgsfield.ai/affiliate/terms-of-use-agreement (Exhibit A, 2026-11-13)"
+  },
+  "check": {
+    "url": "https://higgsfield.ai/pricing.md",
+    "keywords": [
+      "Ultra",
+      "credits per month"
+    ]
+  },
+  "sources": [
+    "https://higgsfield.ai/pricing",
+    "https://higgsfield.ai/pricing.md"
+  ]
+}

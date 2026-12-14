@@ -1,0 +1,161 @@
+{
+  "date": "2026-12-14",
+  "generated_at": "2026-12-14T19:59:02+09:00",
+  "fx": {
+    "usd_krw": 1325.3125,
+    "source": "open.er-api.com",
+    "fetched_at": "Mon, 14 Dec 2026 00:02:31 +0000",
+    "live": true
+  },
+  "changed_tools": [],
+  "tools": {
+    "dreamina": {
+      "url": "https://dreamina.capcut.com/ai-tool/home",
+      "checked_at": "2026-12-14T19:58:58+09:00",
+      "http": 200,
+      "sha256": "e2e4997d895a4075",
+      "bytes": 1012516,
+      "keywords_expected": [],
+      "keywords_found": [],
+      "status": "ok",
+      "no_keyword_check": true
+    },
+    "elevenlabs-music": {
+      "url": "https://elevenlabs.io/pricing",
+      "checked_at": "2026-12-14T19:59:00+09:00",
+      "http": 200,
+      "sha256": "7fe01856955e781a",
+      "bytes": 691446,
+      "keywords_expected": [
+        "900 per minute",
+        "121,000"
+      ],
+      "keywords_found": [
+        "900 per minute",
+        "121,000"
+      ],
+      "status": "ok"
+    },
+    "elevenlabs": {
+      "url": "https://elevenlabs.io/pricing",
+      "checked_at": "2026-12-14T19:59:00+09:00",
+      "http": 200,
+      "sha256": "7fe01856955e781a",
+      "bytes": 691446,
+      "keywords_expected": [
+        "121,000",
+        "$22"
+      ],
+      "keywords_found": [
+        "121,000",
+        "$22"
+      ],
+      "status": "ok"
+    },
+    "hailuo": {
+      "url": "https://hailuoai.video/pricing",
+      "checked_at": "2026-12-14T19:59:00+09:00",
+      "http": 200,
+      "sha256": "3bbf43e23fada2a9",
+      "bytes": 754896,
+      "keywords_expected": [
+        "$0.047",
+        "$0.081"
+      ],
+      "keywords_found": [
+        "$0.047",
+        "$0.081"
+      ],
+      "status": "ok"
+    },
+    "higgsfield": {
+      "url": "https://higgsfield.ai/pricing.md",
+      "checked_at": "2026-12-14T19:59:01+09:00",
+      "http": 200,
+      "sha256": "ebd8664183bc481c",
+      "bytes": 28996,
+      "keywords_expected": [
+        "Ultra",
+        "credits per month"
+      ],
+      "keywords_found": [
+        "Ultra",
+        "credits per month"
+      ],
+      "status": "ok"
+    },
+    "kling": {
+      "url": "https://kling.ai/app/membership",
+      "checked_at": "2026-12-14T19:59:01+09:00",
+      "http": 200,
+      "sha256": "9a3eb6c40692da02",
+      "bytes": 143530,
+      "keywords_expected": [],
+      "keywords_found": [],
+      "status": "ok",
+      "no_keyword_check": true
+    },
+    "landr": {
+      "url": "https://www.landr.com/pricing/",
+      "checked_at": "2026-12-14T19:59:02+09:00",
+      "http": 200,
+      "sha256": "7746fa6b1c68f69c",
+      "bytes": 53658,
+      "keywords_expected": [
+        "Mastering"
+      ],
+      "keywords_found": [
+        "Mastering"
+      ],
+      "status": "ok"
+    },
+    "luma": {
+      "url": "https://lumalabs.ai/pricing",
+      "checked_at": "2026-12-14T19:59:02+09:00",
+      "http": 200,
+      "sha256": "9ad8c428a7b89f21",
+      "bytes": 768829,
+      "keywords_expected": [
+        "10,000 credits",
+        "$300 billed yearly"
+      ],
+      "keywords_found": [
+        "10,000 credits",
+        "$300 billed yearly"
+      ],
+      "status": "ok"
+    },
+    "runway": {
+      "url": "https://runwayml.com/pricing",
+      "checked_at": "2026-12-14T19:59:02+09:00",
+      "http": 200,
+      "sha256": "33d5ffae4974c6b9",
+      "bytes": 1339464,
+      "keywords_expected": [
+        "2250 credits",
+        "Gen-4.5"
+      ],
+      "keywords_found": [
+        "2250 credits",
+        "Gen-4.5"
+      ],
+      "status": "ok"
+    },
+    "suno": {
+      "url": "https://suno.com/pricing",
+      "checked_at": "2026-12-14T19:59:02+09:00",
+      "http": 200,
+      "sha256": "1a3e90e8a24bb9f9",
+      "bytes": 437508,
+      "keywords_expected": [
+        "2,500 song credits",
+        "$96/year"
+      ],
+      "keywords_found": [
+        "2,500 song credits",
+        "$96/year"
+      ],
+      "status": "ok"
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "slug": "landr",
+  "name": "LANDR",
+  "category": "music",
+  "category_label": "음악",
+  "tagline": "AI 마스터링 + 음원 유통 + 플러그인을 한 구독에 — 곡당 마스터 원가로 비교",
+  "provider": "LANDR Audio",
+  "official_url": "https://www.landr.com",
+  "pricing_url": "https://www.landr.com/pricing/",
+  "verified_at": "2026-12-14",
+  "currency_native": "USD",
+  "billing_notes": "LANDR Studio 기준. 연말 세일로 연간 결제가 크게 할인되어 표에 월 결제/연 결제(월환산)를 나눠 적었습니다.",
+  "plans": [
+    {
+      "name": "Studio Essentials",
+      "billing": "월간",
+      "usd_month": 13.0,
+      "usd_month_annual": 8.25,
+      "usd_year_total": 99.0,
+      "credits_month": 100,
+      "notes": "MP3 마스터 무제한, 아티스트 1명 유통, 샘플 100크레딧. 연간 '4개월 무료'"
+    },
+    {
+      "name": "Studio Standard",
+      "billing": "월간",
+      "usd_month": 20.0,
+      "usd_month_annual": 8.28,
+      "usd_year_total": 99.36,
+      "credits_month": 150,
+      "wav_masters_month": 3,
+      "notes": "MP3 무제한 + WAV 월 3곡, 아티스트 3명. 연말 세일 31% 할인 표기"
+    },
+    {
+      "name": "Studio Pro",
+      "billing": "월간",
+      "usd_month": 25.0,
+      "usd_month_annual": 12.5,
+      "usd_year_total": 150.0,
+      "credits_month": 200,
+      "notes": "WAV·HDWAV 무제한, 아티스트 5명, 마스터링 플러그인 PRO. 연말 세일 50% 할인 표기"
+    }
+  ],
+  "metrics": [
+    {
+      "key": "wav",
+      "label": "WAV 마스터 1곡",
+      "unit": "곡",
+      "model": "LANDR Mastering",
+      "masters_per_month_key": "wav_masters_month",
+      "source": "Studio Standard: 월 WAV 3곡 한도 → 곡당 원가 계산"
+    },
+    {
+      "key": "mp3",
+      "label": "MP3 마스터 1곡",
+      "unit": "곡",
+      "model": "LANDR Mastering",
+      "unlimited": true,
+      "source": "전 플랜 MP3 마스터 무제한 → 곡당 원가 0원(구독료 고정)"
+    }
+  ],
+  "metrics_note": "Pro 플랜은 WAV·HDWAV 마스터가 무제한이라 '곡당 원가'가 사실상 구독료÷곡수로 계속 내려갑니다. AI 생성 음원은 유통 시 월 한도가 적용될 수 있습니다(공식 약관 문구).",
+  "promos": [
+    {
+      "status": "live",
+      "text": "End of Year Sale — LANDR Studio 최대 50% 할인(연간 결제)",
+      "ends": "미표기",
+      "source": "landr.com/pricing(2026-12-14 조회)"
+    },
+    {
+      "status": "live",
+      "text": "LANDR Studio 3일 무료 체험",
+      "ends": "상시",
+      "source": "동일 페이지"
+    }
+  ],
+  "refund": {
+    "auto_renew": "예 — 기본 자동 갱신",
+    "cancel_how": "계정 설정에서 월간·연간 모두 해지 가능",
+    "after_cancel": "해지 시 적립한 마스터링·샘플 크레딧과 Studio 기능 사용권 상실",
+    "credit_rollover": "미사용 크레딧은 다음 달로 이월(구독 유지 중)",
+    "refund_policy": "다른 플랜에서 Studio로 전환하면 기존 플랜 잔액을 며칠 내 환불. 그 외 일반 환불 규정은 미확인",
+    "source": "landr.com/pricing FAQ(2026-12-14 조회)"
+  },
+  "affiliate": {
+    "program": "Referral Program",
+    "rate": "$15 정액/성공 추천(반복 아님), 추천인에게 20% 할인 제공",
+    "terms": "PayPal, 30~60일",
+    "source": "landr.com/referral-program"
+  },
+  "check": {
+    "url": "https://www.landr.com/pricing/",
+    "keywords": [
+      "Mastering"
+    ]
+  },
+  "sources": [
+    "https://www.landr.com/pricing/"
+  ]
+}

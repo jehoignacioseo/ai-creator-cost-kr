@@ -1,0 +1,42 @@
+{
+  "slug": "suno",
+  "name": "Suno",
+  "category": "music",
+  "category_label": "음악",
+  "tagline": "보컬·가사까지 만드는 노래 생성 — 한 번 생성에 10크레딧, 곡 2개",
+  "provider": "Suno",
+  "official_url": "https://suno.com",
+  "pricing_url": "https://suno.com/pricing",
+  "verified_at": "2026-12-14",
+  "currency_native": "USD",
+  "billing_notes": "모델 v6·v6-wild·v6-mini. 생성 1회 = 10크레딧 = 2곡(곡당 5크레딧). 무료 플랜은 상업적 사용 불가.",
+  "plans": [
+    {"name": "Free", "billing": "월간", "usd_month": 0.0, "credits_month": 1500, "notes": "하루 50크레딧(월 1,500 상당), 상업적 사용 불가, 다운로드 없음"},
+    {"name": "Pro", "billing": "월간", "usd_month": 10.0, "usd_year_total": 96.0, "credits_month": 2500, "downloads_month": 20, "notes": "월 다운로드 20곡, 상업적 사용 가능, 스템 분리 2종"},
+    {"name": "Premier", "billing": "월간", "usd_month": 30.0, "usd_year_total": 288.0, "credits_month": 10000, "downloads_month": 60, "notes": "Suno Studio 포함, 다운로드 60곡"},
+    {"name": "Platinum", "billing": "월간", "usd_month": 120.0, "usd_year_total": 1200.0, "credits_month": 15000, "downloads_month": 120, "notes": "비주얼 크레딧 20,000 별도 포함(영상·이미지용)"}
+  ],
+  "metrics": [
+    {"key": "song", "label": "1곡 (생성 1회 = 2곡)", "unit": "곡", "model": "v6", "credits_per_unit": 5, "source": "Suno 공식 FAQ·가격 페이지: 50크레딧 ≈ 10곡, Pro 2,500크레딧 ≈ 500곡"}
+  ],
+  "metrics_note": "곡당 5크레딧은 '생성된 곡 2개를 모두 셌을 때' 기준입니다. 실제로는 2곡 중 1곡만 다운로드하므로 다운로드 한도(Pro 20곡/월)가 먼저 걸리는 경우가 많습니다.",
+  "promos": [
+    {"status": "none", "text": "진행 중인 특가 없음 — 연간 결제 시 최대 20% 절약(Pro $96/년, Premier $288/년, Platinum $1,200/년)", "ends": "-", "source": "suno.com/pricing(2026-12-14 조회)"}
+  ],
+  "refund": {
+    "auto_renew": "예 — 'Paid plans auto-renew'",
+    "cancel_how": "언제든 해지 가능('Cancel anytime')",
+    "after_cancel": "미확인 — 해지 후 잔여 크레딧 처리 문구는 약관 확인 필요",
+    "credit_rollover": "구독 크레딧 이월 없음(월 단위 소멸), 추가 구매 크레딧은 유효기간 없음(단, 활성 구독 필요)",
+    "refund_policy": "미확인 — 가격 페이지에 환불 규정 없음, 세금은 결제 시 계산",
+    "source": "suno.com/pricing(2026-12-14 조회)"
+  },
+  "affiliate": {
+    "program": "없음",
+    "rate": "-",
+    "terms": "suno.com/affiliate 404, 공개 제휴 프로그램 없음",
+    "source": "자체 확인(2026-12-14)"
+  },
+  "check": {"url": "https://suno.com/pricing", "keywords": ["2,500 song credits", "$96/year"]},
+  "sources": ["https://suno.com/pricing"]
+}

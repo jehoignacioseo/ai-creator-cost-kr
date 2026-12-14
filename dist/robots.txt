@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ai-creator-cost-kr.pages.dev/sitemap.xml

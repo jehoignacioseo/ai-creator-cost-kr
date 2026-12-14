@@ -1,0 +1,45 @@
+{
+  "slug": "luma",
+  "name": "Luma (Dream Machine)",
+  "category": "video",
+  "category_label": "영상",
+  "tagline": "Ray3.2 등 자체 모델 중심의 영상 생성 — 크레딧당 단가가 낮은 편",
+  "provider": "Luma AI",
+  "official_url": "https://lumalabs.ai",
+  "pricing_url": "https://lumalabs.ai/pricing",
+  "verified_at": "2026-12-14",
+  "currency_native": "USD",
+  "billing_notes": "연간 결제 시 최대 20% 절약. 크레딧 차감량은 공식 가격 페이지의 'Cost Per Video Generation' 표에 모델·해상도별로 공개되어 있습니다.",
+  "plans": [
+    {"name": "Plus", "billing": "월간", "usd_month": 30.0, "usd_year_total": 300.0, "credits_month": 10000, "notes": "게스트 협업자 편집 허용, 상업적 사용"},
+    {"name": "Pro", "billing": "월간", "usd_month": 90.0, "usd_year_total": 900.0, "credits_month": 40000, "notes": "Luma 에이전트 사용량 4배"},
+    {"name": "Ultra", "billing": "월간", "usd_month": 300.0, "usd_year_total": 3000.0, "credits_month": 150000, "notes": "Luma 에이전트 사용량 15배"}
+  ],
+  "metrics": [
+    {"key": "ray32_720", "label": "Ray3.2 720p 1초", "unit": "초", "model": "Ray3.2 Text/Image-to-Video", "credits_per_unit": 20, "source": "공식 Cost Per Video Generation 표: 720p 100크레딧/5초"},
+    {"key": "ray32_1080", "label": "Ray3.2 1080p 1초", "unit": "초", "model": "Ray3.2 Text/Image-to-Video", "credits_per_unit": 80, "source": "공식 표: 1080p 400크레딧/5초"},
+    {"key": "ray32_540", "label": "Ray3.2 540p 1초", "unit": "초", "model": "Ray3.2 Text/Image-to-Video", "credits_per_unit": 10, "source": "공식 표: 540p 50크레딧/5초"},
+    {"key": "v2v_720", "label": "Video-to-Video 720p 1초", "unit": "초", "model": "Ray3.2 Video-to-Video", "credits_per_unit": 72, "source": "공식 표: 72크레딧/초"},
+    {"key": "reframe_720", "label": "Reframe 720p 1초", "unit": "초", "model": "Reframe(SDR)", "credits_per_unit": 40, "source": "공식 표: 40크레딧/초"}
+  ],
+  "metrics_note": "HDR은 2배, HDR+EXR은 3배, 키프레임 미사용 시 +30크레딧이 붙습니다(공식 표).",
+  "promos": [
+    {"status": "none", "text": "진행 중인 특가 문구 없음(연간 결제 할인만)", "ends": "-", "source": "lumalabs.ai/pricing(2026-12-14 조회)"}
+  ],
+  "refund": {
+    "auto_renew": "미확인 — 가격 페이지에 갱신·해지 문구 없음",
+    "cancel_how": "미확인(계정 설정 추정) — 공식 문서 확인 필요",
+    "after_cancel": "미확인",
+    "credit_rollover": "미확인",
+    "refund_policy": "미확인 — 가격 페이지에 환불·해지 규정 문구 없음",
+    "source": "lumalabs.ai/pricing(2026-12-14 조회) — 해지·환불 조항은 약관(your terms)에서 확인해야 합니다"
+  },
+  "affiliate": {
+    "program": "PartnerStack",
+    "rate": "22% (제3자 검증: zplatform.ai 2026-11-09, 공식 페이지엔 요율 미표시)",
+    "terms": "첫 1년, 크레딧 충전 포함 여부 문구·계약 충돌 있음",
+    "source": "lumalabs.ai/affiliate → PartnerStack"
+  },
+  "check": {"url": "https://lumalabs.ai/pricing", "keywords": ["10,000 credits", "$300 billed yearly"]},
+  "sources": ["https://lumalabs.ai/pricing"]
+}

@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% set page_path = "" %}
+{% block title %}{{ meta.site_name }} — AI 영상·음악 툴 1초당·1곡당 원가 비교({{ today }}){% endblock %}
+{% block description %}{{ meta.site_tagline }}. 오늘 환율 {{ fx|won(2) }}원, 부가세 포함 실결제 참고가로 비교합니다.{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">한국 크리에이터용 · {{ today }} 기준</p>
+    <h1>이번 달 카드값으로 계산한<br>AI 영상·음악 툴 <em>1초·1곡 원가</em></h1>
+    <p class="lead">달러 요금제를 원화로 바꾸고 부가세 {{ vat_pct }}%를 더한 <strong>실결제 참고가</strong>입니다.
+      크레딧이 몇 개인지가 아니라, <strong>1초를 만드는 데 몇 원</strong>이 드는지를 봅니다.</p>
+    <ul class="hero-facts">
+      <li><span>오늘 환율</span><strong>1 USD = {{ fx|won(2) }}원</strong></li>
+      <li><span>부가세</span><strong>{{ vat_pct }}% 포함</strong></li>
+      <li><span>비교 툴</span><strong>{{ tools|length }}개</strong></li>
+      <li><span>최저 영상 단가</span><strong>{% if per_second and per_second[0].cheapest %}{{ won(per_second[0].cheapest.cost) }}원/초{% endif %}</strong></li>
+    </ul>
+  </div>
+</section>
+
+{% if promos %}
+<section class="band" id="promo">
+  <div class="wrap">
+    <div class="band-head">
+      <h2>오늘 열려 있는 특가·프로모</h2>
+      <p class="small">공식 페이지에서 문구를 확인한 것만 올립니다. 종료 시각은 각 사 표기 기준이며, 결제 화면에서 최종 금액을 다시 확인하세요. ‘진행 중’은 오늘 페이지에서 확인한 것, ‘문구 확인’은 문구는 있으나 기간·대상이 불명확한 것입니다.</p>
+    </div>
+    <div class="promo-grid">
+      {% for p in promos[:8] %}
+      <article class="promo {{ 'live' if p.status == 'live' else 'stated' }}">
+        <div class="promo-top">
+          <span class="tag {{ 'tag-live' if p.status == 'live' else 'tag-mid' }}">{{ '진행 중' if p.status == 'live' else '문구 확인' }}</span>
+          <a class="promo-tool" href="/tools/{{ p.slug }}/">{{ p.tool }}</a>
+        </div>
+        <p class="promo-text">{{ p.text }}</p>
+        <p class="promo-end small">종료 <strong>{{ p.ends }}</strong></p>
+      </article>
+      {% endfor %}
+    </div>
+    {% if promos|length > 8 %}<p class="small muted" style="margin-top:10px">외 {{ promos|length - 8 }}건은 각 툴 페이지의 ‘특가·프로모션’에 정리해 두었습니다.</p>{% endif %}
+  </div>
+</section>
+{% endif %}
+
+<section class="wrap section" id="video">
+  <div class="sec-head">
+    <h2>영상 1초당 원가 순위</h2>
+    <p class="small">각 툴에서 <strong>가장 싼 플랜 × 대표 설정</strong> 기준입니다. 표의 값은 ‘월 결제’와 ‘연 결제’ 중 싼 쪽이고, 어느 쪽인지 옆에 적었습니다. 모델·해상도가 서로 다르므로 순위는 “가격 신호”로만 보세요. 머리글을 누르면 정렬됩니다.</p>
+  </div>
+  <div class="table-scroll">
+    <table class="rank" data-sortable>
+      <thead>
+        <tr>
+          <th>#</th><th>툴</th><th>플랜</th><th>결제</th><th>기준 설정</th>
+          <th class="num">원/초<br><small>부가세 포함</small></th>
+          <th class="num">원/초<br><small>부가세 별도</small></th>
+          <th>10초 클립</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for t in per_second %}
+        {% set c = t.cheapest %}
+        <tr>
+          <td class="rank-no">{{ loop.index }}</td>
+          <td><a class="tool-link" href="/tools/{{ t.slug }}/">{{ t.name }}</a></td>
+          <td>{{ c.plan if c else '—' }}</td>
+          <td class="small muted">{{ c.basis if c else '—' }}</td>
+          <td class="small">{{ c.label if c else '—' }}</td>
+          <td class="num strong" data-v="{{ c.cost if c else '' }}">{{ won(c.cost) if c else '—' }}</td>
+          <td class="num muted" data-v="{{ (c.cost / (1 + vat)) if c else '' }}">{{ won(c.cost / (1 + vat)) if c else '—' }}</td>
+          <td class="num small muted">{% if c %}{{ won(c.cost * 10) }}원{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="note">※ 드리미나는 원화 결제라 환율을 곱하지 않고, 원화 결제액을 그대로 씁니다. Kling·드리미나·Higgsfield의 초당 크레딧은 <strong>실제 계정에서 생성해 확인한 차감량</strong>입니다(추정 아님). Luma·Runway·Hailuo는 각 사가 공식 페이지에 공개한 크레딧/초 또는 초당 달러를 그대로 환산했습니다. 이 순위는 <strong>정기 구독</strong>만 비교합니다 — 드리미나처럼 대량 크레딧 충전(빌드 301,500크레딧 · ₩604,311)이 훨씬 싼 툴은 툴 페이지에 충전 단가를 따로 적었습니다(720p 58원/초).</p>
+</section>
+
+{% if audio %}
+<section class="wrap section" id="audio">
+  <div class="sec-head">
+    <h2>음성·더빙 원가</h2>
+    <p class="small">영상에 목소리를 입히는 작업은 ‘초’가 아니라 글자·분 단위로 과금됩니다.</p>
+  </div>
+  <div class="table-scroll">
+    <table class="rank" data-sortable>
+      <thead><tr><th>툴</th><th>플랜</th><th>결제</th><th>기준</th><th class="num">원/단위<br><small>부가세 포함</small></th><th class="num">단위</th></tr></thead>
+      <tbody>
+      {% for t in audio %}
+        {% set c = t.cheapest %}
+        <tr>
+          <td><a class="tool-link" href="/tools/{{ t.slug }}/">{{ t.name }}</a></td>
+          <td>{{ c.plan if c else '—' }}</td>
+          <td class="small muted">{{ c.basis if c else '—' }}</td>
+          <td class="small">{{ c.label if c else '—' }}</td>
+          <td class="num strong" data-v="{{ c.cost if c else '' }}">{{ won(c.cost) if c else '—' }}</td>
+          <td class="num small muted">{{ c.unit if c else '' }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+
+<section class="wrap section" id="music">
+  <div class="sec-head">
+    <h2>음악 1곡당 원가</h2>
+    <p class="small">생성형 음악은 “곡 1개”, 마스터링은 “마스터 1곡” 기준으로 맞췄습니다. Suno의 5크레딧은 2곡 생성 중 1곡 기준입니다.</p>
+  </div>
+  <div class="table-scroll">
+    <table class="rank" data-sortable>
+      <thead>
+        <tr><th>#</th><th>툴</th><th>플랜</th><th>결제</th><th>기준</th>
+        <th class="num">원/곡<br><small>부가세 포함</small></th><th>비고</th></tr>
+      </thead>
+      <tbody>
+      {% for t in per_song %}
+        {% set c = t.cheapest %}
+        <tr>
+          <td class="rank-no">{{ loop.index }}</td>
+          <td><a class="tool-link" href="/tools/{{ t.slug }}/">{{ t.name }}</a></td>
+          <td>{{ c.plan if c else '—' }}</td>
+          <td class="small muted">{{ c.basis if c else '—' }}</td>
+          <td class="small">{{ c.label if c else '—' }}</td>
+          <td class="num strong" data-v="{{ c.cost if c else '' }}">{{ won(c.cost) if c else '—' }}</td>
+          <td class="small muted">
+            {% if t.slug == 'suno' %}Pro 다운로드 한도 20곡/월
+            {% elif t.slug == 'landr' %}WAV 마스터 한도 기준 · MP3는 무제한
+            {% else %}ElevenLabs 전체 크레딧 공유{% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrap section" id="tools">
+  <div class="sec-head">
+    <h2>툴 {{ tools|length }}개 한눈에</h2>
+    <p class="small">카드를 누르면 플랜별 원가표·환불 조건·공식 링크가 나옵니다.</p>
+  </div>
+  <div class="card-grid">
+    {% for t in tools %}
+    <a class="card" href="/tools/{{ t.slug }}/">
+      <div class="card-top">
+        <span class="tag {{ 'tag-video' if t.category == 'video' else 'tag-music' }}">{{ t.category_label }}</span>
+        <span class="small muted">{{ t.plans_computed|length }}개 플랜</span>
+      </div>
+      <h3>{{ t.name }}</h3>
+      <p class="card-desc">{{ t.tagline }}</p>
+      <div class="card-foot">
+        {% if t.cheapest %}
+        <span class="price">{{ won(t.cheapest.cost) }}원<small>/{{ t.cheapest.unit }}</small></span>
+        <span class="small muted">{{ t.cheapest.plan }}</span>
+        {% endif %}
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="callout">
+    <h2>이 표를 읽는 세 가지 규칙</h2>
+    <ol>
+      <li><strong>크레딧 개수는 비교 대상이 아닙니다.</strong> 같은 3,000크레딧이라도 1초에 7개를 쓰는 툴과 20개를 쓰는 툴은 원가가 3배 차이 납니다.</li>
+      <li><strong>부가세를 빼고 비교하면 실제 카드값과 어긋납니다.</strong> 해외 SaaS 결제에는 부가세 10%가 붙는 경우가 많아 두 값을 같이 적었습니다.</li>
+      <li><strong>첫 달 특가는 다음 달에 사라집니다.</strong> 표의 ‘월 결제’는 특가가 끝난 정상 요금이고, 첫 달 금액은 각 툴 페이지에 따로 적었습니다.</li>
+    </ol>
+  </div>
+</section>
+{% endblock %}

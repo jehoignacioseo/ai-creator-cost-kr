@@ -1,0 +1,45 @@
+{
+  "slug": "elevenlabs-music",
+  "name": "ElevenLabs Music",
+  "category": "music",
+  "category_label": "음악",
+  "tagline": "ElevenLabs 크레딧으로 음악까지 — 1분에 약 900크레딧, 단가가 가장 낮은 축",
+  "provider": "ElevenLabs",
+  "official_url": "https://elevenlabs.io/music",
+  "pricing_url": "https://elevenlabs.io/pricing",
+  "verified_at": "2026-12-14",
+  "currency_native": "USD",
+  "billing_notes": "ElevenLabs는 음악 전용 플랜이 없습니다. 아래 요금제는 ElevenLabs 전체 크레딧 플랜이고, 음악·더빙·TTS가 같은 크레딧을 나눠 씁니다.",
+  "plans": [
+    {"name": "Free", "billing": "월간", "usd_month": 0.0, "credits_month": 10000, "notes": "비상업적 사용"},
+    {"name": "Starter", "billing": "월간", "usd_month": 6.0, "usd_year_total": 60.0, "credits_month": 30000, "first_month_usd": 1.0, "notes": "첫 달 $1"},
+    {"name": "Creator", "billing": "월간", "usd_month": 22.0, "usd_year_total": 220.0, "credits_month": 121000, "first_month_usd": 11.0, "notes": "첫 달 $11 — 음악만 쓴다면 가장 무난한 라인"},
+    {"name": "Pro", "billing": "월간", "usd_month": 99.0, "usd_year_total": 990.0, "credits_month": 600000, "notes": "월 약 11시간 분량"},
+    {"name": "Scale", "billing": "월간", "usd_month": 299.0, "usd_year_total": 2990.0, "credits_month": 1800000, "notes": "월 약 33시간 분량"},
+    {"name": "Business", "billing": "월간", "usd_month": 990.0, "usd_year_total": 9900.0, "credits_month": 6000000, "notes": "월 약 111시간 분량"}
+  ],
+  "metrics": [
+    {"key": "min", "label": "음악 1분", "unit": "분", "model": "Eleven Music", "credits_per_unit": 900, "source": "공식 가격 페이지 FAQ: 'Eleven Music uses about 900 per minute'"},
+    {"key": "song3m", "label": "3분 곡 1곡", "unit": "곡", "model": "Eleven Music", "credits_per_unit": 2700, "source": "분당 900크레딧 × 3분 가정"}
+  ],
+  "metrics_note": "플랜별 정확한 차감량은 생성 전에 화면에 표시됩니다(공식 FAQ). 위 값은 '분당 약 900크레딧'이라는 공식 문구를 기준으로 한 계산입니다.",
+  "promos": [
+    {"status": "live", "text": "Starter 첫 달 $1 / Creator 첫 달 $11", "ends": "1계정 1회", "source": "elevenlabs.io/pricing"}
+  ],
+  "refund": {
+    "auto_renew": "예",
+    "cancel_how": "구독 페이지에서 언제든 해지",
+    "after_cancel": "결제 주기 끝까지 사용 후 Free 전환, 남은 유료 크레딧 소멸",
+    "credit_rollover": "유료 플랜 미사용 크레딧 최대 2개월 이월(잔액 상한 3배)",
+    "refund_policy": "미확인 — 가격 페이지에 환불 규정 문구 없음",
+    "source": "elevenlabs.io/pricing FAQ(2026-12-14 조회)"
+  },
+  "affiliate": {
+    "program": "Creator Affiliate (PartnerStack)",
+    "rate": "22% (Starter·Creator·Pro·Scale), 11% (Business)",
+    "terms": "첫 12개월, 기업 계약 제외",
+    "source": "elevenlabs.io/affiliates-terms (2026-06-10 개정)"
+  },
+  "check": {"url": "https://elevenlabs.io/pricing", "keywords": ["900 per minute", "121,000"]},
+  "sources": ["https://elevenlabs.io/pricing"]
+}

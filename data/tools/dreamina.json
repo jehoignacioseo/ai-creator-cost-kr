@@ -1,0 +1,127 @@
+{
+  "slug": "dreamina",
+  "name": "Dreamina (Seedance)",
+  "category": "video",
+  "category_label": "영상",
+  "tagline": "씨댄스(바이트댄스) 공식 영상·이미지 생성 — 한국 원화 결제, 크레딧 특가가 잦은 툴",
+  "provider": "ByteDance / CapCut",
+  "official_url": "https://dreamina.capcut.com",
+  "pricing_url": "https://dreamina.capcut.com/ai-tool/home",
+  "verified_at": "2026-12-14",
+  "currency_native": "KRW",
+  "billing_notes": "한국 계정은 원화로 결제되고, 아래 금액은 실제 승인된 금액(부가세 포함)입니다. 크레딧 유효기간이 상품마다 달라(90일·3개월·1년) '월 구독'과 '크레딧 충전'을 같은 줄에 놓고 비교하면 안 됩니다.",
+  "plans": [
+    {
+      "name": "플레이 (1,080크레딧)",
+      "billing": "90일 충전",
+      "krw_total": 8057,
+      "credits_total": 1080,
+      "notes": "구독자용 특가 라인, 최대 3회 구매(2026-12-03 실측)",
+      "one_off": true
+    },
+    {
+      "name": "메이크 (19,800크레딧)",
+      "billing": "90일 충전",
+      "krw_total": 80574,
+      "credits_total": 19800,
+      "notes": "고급 구독자 특가 라인(2026-12-12 실측)",
+      "one_off": true
+    },
+    {
+      "name": "고급 8.6K",
+      "billing": "월간 구독",
+      "krw_month": 112000,
+      "krw_first_month": 31785,
+      "credits_month": 8645,
+      "notes": "표시 첫 달 ₩33,600·실제 승인 ₩31,785(2026-12-03), 둘째 달부터 ₩112,000. Seedance 2.5 720p 7일 무제한 포함"
+    },
+    {
+      "name": "빌드 (301,500크레딧)",
+      "billing": "3개월 충전",
+      "krw_total": 604311,
+      "credits_total": 301500,
+      "notes": "2026-12-12 결제. 유효기간 3개월(2027-03-12 만료 예정)",
+      "one_off": true
+    },
+    {
+      "name": "스케일 (2,025,000크레딧)",
+      "billing": "1년 충전",
+      "krw_total": 3357287,
+      "credits_total": 2025000,
+      "notes": "2026-12-12 특가 라인",
+      "one_off": true
+    }
+  ],
+  "metrics": [
+    {
+      "key": "sd25_720_sub",
+      "label": "Seedance 2.5 720p 1초 (고급 구독 할인)",
+      "unit": "초",
+      "model": "Seedance 2.5",
+      "credits_per_unit": 29,
+      "source": "본인 계정 실측(2026-12-12): 720P 초당 29크레딧(5초 145)"
+    },
+    {
+      "key": "sd25_720",
+      "label": "Seedance 2.5 720p 1초 (일반)",
+      "unit": "초",
+      "model": "Seedance 2.5",
+      "credits_per_unit": 37,
+      "source": "본인 계정 실측(2026-12-03): 720P 초당 37크레딧(5초 185)"
+    },
+    {
+      "key": "sd25_1080_sub",
+      "label": "Seedance 2.5 1080p 1초 (고급 구독 할인)",
+      "unit": "초",
+      "model": "Seedance 2.5",
+      "credits_per_unit": 67,
+      "source": "본인 계정 실측(2026-12-12): 1080P 초당 67크레딧(5초 335)"
+    },
+    {
+      "key": "sd25_1080",
+      "label": "Seedance 2.5 1080p 1초 (일반)",
+      "unit": "초",
+      "model": "Seedance 2.5",
+      "credits_per_unit": 91,
+      "source": "본인 계정 실측(2026-12-03): 1080P 초당 91크레딧(5초 455)"
+    }
+  ],
+  "metrics_note": "고급 구독 할인(29/67크레딧)은 고급 플랜 유지 중에만 적용됩니다. 구독을 끄면 일반 차감(37/91)으로 돌아갑니다. 대량 충전 팩(빌드 301,500크레딧 · ₩604,311 · 3개월)을 쓰면 같은 720p가 58원/초까지 내려갑니다.",
+  "promos": [
+    {
+      "status": "live",
+      "text": "플랜 78% 할인 (기본 ₩7,095/월·표준 ₩29,580·고급 17.6K ₩67,590·Ultra ₩184,210)",
+      "ends": "2026-12-15 01:00경",
+      "source": "앱 상단 배너 카운트다운 실측(2026-12-14 19:51)"
+    },
+    {
+      "status": "live",
+      "text": "크레딧 최대 88% 주간 특가",
+      "ends": "2026-12-14 22:00경",
+      "source": "본인 계정 실측(2026-12-12 안내 기준)"
+    }
+  ],
+  "refund": {
+    "auto_renew": "예(월 구독 자동 갱신)",
+    "cancel_how": "약정 없음 — 자동 갱신만 끄면 됨(본인 계정 확인, 2026-12-03)",
+    "after_cancel": "구독 종료 후 고급 할인 차감(29/67) → 일반 차감(37/91)으로 전환. 남은 크레딧은 유효기간까지 사용",
+    "credit_rollover": "충전 크레딧은 유효기간(90일/3개월/1년)까지 사용, 구독 크레딧은 월 단위",
+    "refund_policy": "미확인 — 공식 환불 규정 문서 확인 필요",
+    "source": "본인 계정 실측(2026-12-03) + dreamina.capcut.com"
+  },
+  "affiliate": {
+    "program": "BytePlus Affiliates (Impact)",
+    "rate": "최대 50%, 상한 없음, 초대 전용",
+    "terms": "1회성(반복 아님)",
+    "source": "byteplus.com/en/activity/affiliates"
+  },
+  "check": {
+    "url": "https://dreamina.capcut.com/ai-tool/home",
+    "keywords": []
+  },
+  "sources": [
+    "https://dreamina.capcut.com/ai-tool/home",
+    "본인 계정 크레딧 차감 실측(2026-12-03, 2026-12-12)"
+  ],
+  "krw_vat_included": true
+}

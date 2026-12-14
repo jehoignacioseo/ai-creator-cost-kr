@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% set page_path = "about/" %}
+{% block title %}계산 기준과 한계 — {{ meta.site_name }}{% endblock %}
+{% block description %}환율·부가세·크레딧 환산 방식과 데이터 출처, 갱신 주기, 이 사이트가 보장하지 않는 것을 정리했습니다.{% endblock %}
+
+{% block content %}
+<section class="wrap tool-head">
+  <div>
+    <div class="head-tags"><span class="tag tag-plain">기준일 {{ today }}</span></div>
+    <h1>계산 기준과 한계</h1>
+    <p class="lead">숫자가 어떻게 나왔는지, 어디까지 믿을 수 있는지를 먼저 적습니다.</p>
+  </div>
+</section>
+
+<section class="wrap section prose">
+  <h2>계산식</h2>
+  <ol>
+    <li>각 툴의 <strong>공식 요금 페이지</strong>에서 플랜 가격과 월 크레딧을 읽습니다.</li>
+    <li>달러 가격에 <strong>오늘 환율</strong>(1 USD = {{ fx|won(2) }}원)을 곱합니다. 원화로 결제되는 툴(드리미나 등)은 원화 결제액을 그대로 씁니다.</li>
+    <li><strong>부가세 {{ vat_pct }}%</strong>를 더해 ‘실결제 참고가’를 만듭니다. 해외 사업자 결제에는 부가세가 붙는 경우가 많지만, 사업자 과세 특례·카드 해외결제 수수료에 따라 실제 청구액은 조금 달라집니다.</li>
+    <li>크레딧 단가 = 플랜 가격 ÷ 월 크레딧. 단위 원가 = 크레딧 단가 × <strong>1초(또는 1곡)에 실제로 차감되는 크레딧</strong>.</li>
+    <li>공식 페이지가 <strong>초당 달러</strong>를 직접 표기하는 툴(Hailuo)은 크레딧을 거치지 않고 그 값을 환산합니다.</li>
+  </ol>
+
+  <h2>‘1초에 몇 크레딧’은 어디서 왔나</h2>
+  <p>툴마다 공개 수준이 다릅니다. 이 사이트는 공개 자료를 추정으로 메우지 않고, 근거의 종류를 밝힙니다.</p>
+  <ul>
+    <li><strong>공식 공개</strong> — Luma(모델·해상도별 크레딧 표), Runway(플랜 카드의 생성 가능 초수), Hailuo(플랜 카드의 초당 달러), ElevenLabs(FAQ의 글자·분당 크레딧), Suno(FAQ의 생성당 10크레딧).</li>
+    <li><strong>실측</strong> — Higgsfield·Dreamina·Kling은 실제 계정에서 생성해 차감량과 원화 결제액을 확인했습니다(2026-12-03, 12-12). 실측값에는 날짜와 플랜을 함께 적었습니다.</li>
+    <li><strong>미확인</strong> — 공개 자료가 없는 항목은 숫자를 만들지 않고 ‘—’로 둡니다.</li>
+  </ul>
+
+  <h2>갱신 주기</h2>
+  <p>매일 06:00(KST) 자동 수집이 돌아갑니다. 환율은 무료 오픈 API(open.er-api.com)에서, 각 툴의 상태는 공식 가격 페이지 응답과 가격 키워드로 확인합니다. 페이지가 바뀌면 이력에 ‘변경 감지’로 남고, 사람이 확인해 데이터를 고칩니다.</p>
+
+  <h2>이 사이트가 보장하지 않는 것</h2>
+  <ul>
+    <li>가격·크레딧 차감량은 예고 없이 바뀝니다. 결제 화면의 금액이 항상 우선입니다.</li>
+    <li>서로 다른 모델의 ‘1초’는 같은 품질이 아닙니다. 순위는 가격 신호일 뿐 품질 순위가 아닙니다.</li>
+    <li>프로모션은 문구가 남아 있어도 대상·기간이 끝났을 수 있습니다. ‘문구 확인’으로 표시한 항목은 결제 전 앱에서 확인하세요.</li>
+    <li>환불·해지 조항은 공식 약관이 우선입니다. 각 툴 페이지의 출처 링크를 함께 보세요.</li>
+  </ul>
+
+  <h2>경제적 이해관계</h2>
+  <p>{{ meta.disclosure }}</p>
+
+  <h2>데이터 이력</h2>
+  <p>환율과 페이지 상태 스냅샷은 저장소의 <code>data/history/</code>에 날짜별로 쌓입니다. {% if hist %}<span class="small muted">최근 스냅샷: {{ hist.date }} · 1 USD = {{ hist.fx.usd_krw|won(2) }}원 · 변경 감지 {{ hist.changed_tools|length }}건</span>{% endif %}</p>
+</section>
+{% endblock %}
