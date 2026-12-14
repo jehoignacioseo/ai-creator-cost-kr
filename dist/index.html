@@ -172,9 +172,9 @@
       <thead>
         <tr>
           <th>#</th><th>툴</th><th>플랜</th><th>결제</th><th>기준 설정</th>
-          <th class="num">원/초<br><small>부가세 포함</small></th>
-          <th class="num">원/초<br><small>부가세 별도</small></th>
-          <th class="num">입문 플랜<br><small>원/초</small></th>
+          <th class="num">1초당<br><small class="only-krw">부가세 포함</small><small class="only-fx">부가세 별도</small></th>
+          <th class="num only-krw">1초당<br><small>부가세 별도</small></th>
+          <th class="num">입문 플랜<br><small>/초</small></th>
         </tr>
       </thead>
       <tbody>
@@ -185,7 +185,7 @@
           <td class="small muted">연</td>
           <td class="small">Ray3.2 720p 1초</td>
           <td class="num strong" data-v="48.59479166666667"><span class="money" data-krw="48.59479166666667">48.6원</span></td>
-          <td class="num muted" data-v="44.177083333333336"><span class="money" data-krw="44.177083333333336">44.2원</span></td>
+          <td class="num muted only-krw" data-v="44.177083333333336"><span class="money" data-krw="44.177083333333336">44.2원</span></td>
           <td class="num small" data-v="72.8921875"><span class="money" data-krw="72.8921875">72.9원</span><br><small class="muted">Plus·연</small></td>
         </tr>
         <tr>
@@ -195,7 +195,7 @@
           <td class="small muted">연</td>
           <td class="small">H3 768p 1초</td>
           <td class="num strong" data-v="68.51865625"><span class="money" data-krw="68.51865625">68.5원</span></td>
-          <td class="num muted" data-v="62.2896875"><span class="money" data-krw="62.2896875">62.3원</span></td>
+          <td class="num muted only-krw" data-v="62.2896875"><span class="money" data-krw="62.2896875">62.3원</span></td>
           <td class="num small" data-v="86.01278125"><span class="money" data-krw="86.01278125">86.0원</span><br><small class="muted">Standard·연</small></td>
         </tr>
         <tr>
@@ -205,7 +205,7 @@
           <td class="small muted">연</td>
           <td class="small">Seedance 2.5 720p 1초</td>
           <td class="num strong" data-v="130.39602430555556"><span class="money" data-krw="130.39602430555556">130원</span></td>
-          <td class="num muted" data-v="118.54184027777777"><span class="money" data-krw="118.54184027777777">119원</span></td>
+          <td class="num muted only-krw" data-v="118.54184027777777"><span class="money" data-krw="118.54184027777777">119원</span></td>
           <td class="num small" data-v="718.1230324074074"><span class="money" data-krw="718.1230324074074">718원</span><br><small class="muted">Starter·월</small></td>
         </tr>
         <tr>
@@ -215,7 +215,7 @@
           <td class="small muted">연</td>
           <td class="small">Gen-4.5 1초</td>
           <td class="num strong" data-v="139.953"><span class="money" data-krw="139.953">140원</span></td>
-          <td class="num muted" data-v="127.22999999999999"><span class="money" data-krw="127.22999999999999">127원</span></td>
+          <td class="num muted only-krw" data-v="127.22999999999999"><span class="money" data-krw="127.22999999999999">127원</span></td>
           <td class="num small" data-v="335.8872"><span class="money" data-krw="335.8872">336원</span><br><small class="muted">Standard·연</small></td>
         </tr>
         <tr>
@@ -225,7 +225,7 @@
           <td class="small muted">월</td>
           <td class="small">Kling 4.0 720p 1초 (10초 클립 기준)</td>
           <td class="num strong" data-v="184.0"><span class="money" data-krw="184.0">184원</span></td>
-          <td class="num muted" data-v="167.27272727272725"><span class="money" data-krw="167.27272727272725">167원</span></td>
+          <td class="num muted only-krw" data-v="167.27272727272725"><span class="money" data-krw="167.27272727272725">167원</span></td>
           <td class="num small" data-v="184.0"><span class="money" data-krw="184.0">184원</span><br><small class="muted">Pro·월</small></td>
         </tr>
         <tr>
@@ -235,7 +235,7 @@
           <td class="small muted">월</td>
           <td class="small">Seedance 2.5 720p 1초 (고급 구독 할인)</td>
           <td class="num strong" data-v="375.7085020242915"><span class="money" data-krw="375.7085020242915">376원</span></td>
-          <td class="num muted" data-v="341.55318365844676"><span class="money" data-krw="341.55318365844676">342원</span></td>
+          <td class="num muted only-krw" data-v="341.55318365844676"><span class="money" data-krw="341.55318365844676">342원</span></td>
           <td class="num small" data-v="375.7085020242915"><span class="money" data-krw="375.7085020242915">376원</span><br><small class="muted">고급 8.6K·월</small></td>
         </tr>
       </tbody>
@@ -251,7 +251,7 @@
   </div>
   <div class="table-scroll">
     <table class="rank" data-sortable>
-      <thead><tr><th>툴</th><th>플랜</th><th>결제</th><th>기준</th><th class="num">원/단위<br><small>부가세 포함</small></th><th class="num">단위</th></tr></thead>
+      <thead><tr><th>툴</th><th>플랜</th><th>결제</th><th>기준</th><th class="num">1단위당<br><small class="only-krw">부가세 포함</small><small class="only-fx">부가세 별도</small></th><th class="num">단위</th></tr></thead>
       <tbody>
         <tr>
           <td><a class="tool-link" href="/tools/elevenlabs/">ElevenLabs</a></td>
@@ -275,7 +275,7 @@
     <table class="rank" data-sortable>
       <thead>
         <tr><th>#</th><th>툴</th><th>플랜</th><th>결제</th><th>기준</th>
-        <th class="num">원/곡<br><small>부가세 포함</small></th><th class="num">입문 플랜<br><small>원/곡</small></th><th>비고</th></tr>
+        <th class="num">1곡당<br><small class="only-krw">부가세 포함</small><small class="only-fx">부가세 별도</small></th><th class="num">입문 플랜<br><small>/곡</small></th><th>비고</th></tr>
       </thead>
       <tbody>
         <tr>

@@ -56,7 +56,7 @@
       </thead>
       <tbody>
         <tr><td class="strong">기준 설정</td><td>{{ c.a.metric.label }}</td><td>{{ c.b.metric.label }}</td></tr>
-        <tr><td class="strong">원/{{ c.unit }}</td>
+        <tr><td class="strong">{{ c.unit }}당</td>
           <td class="num strong">{{ money(c.a.best.best) }}</td>
           <td class="num strong">{{ money(c.b.best.best) }}</td></tr>
         <tr><td class="strong">가장 싼 조합</td>
@@ -65,7 +65,7 @@
         <tr><td class="strong">그 플랜의 월 요금</td>
           <td class="num" data-v="{{ c.a.best.plan_obj.month_krw or '' }}">{{ money(c.a.best.plan_obj.month_krw or c.a.best.plan_obj.krw_total) }}{% if c.a.best.plan_obj.krw_total %} <small class="muted">1회</small>{% endif %}</td>
           <td class="num" data-v="{{ c.b.best.plan_obj.month_krw or '' }}">{{ money(c.b.best.plan_obj.month_krw or c.b.best.plan_obj.krw_total) }}{% if c.b.best.plan_obj.krw_total %} <small class="muted">1회</small>{% endif %}</td></tr>
-        <tr><td class="strong">입문 플랜 원/{{ c.unit }}</td>
+        <tr><td class="strong">입문 플랜 /{{ c.unit }}</td>
           <td class="num">{% if c.a.entry %}{{ money(c.a.entry.best) }} <small class="muted">{{ c.a.entry.plan }}</small>{% else %}—{% endif %}</td>
           <td class="num">{% if c.b.entry %}{{ money(c.b.entry.best) }} <small class="muted">{{ c.b.entry.plan }}</small>{% else %}—{% endif %}</td></tr>
         {% if c.a.alt or c.b.alt %}
@@ -125,7 +125,7 @@
     <h2><a href="/tools/{{ c.a.tool.slug }}/">{{ c.a.tool.name }}</a> 요금제</h2>
     <div class="table-scroll">
       <table class="plans">
-        <thead><tr><th>플랜</th><th class="num">월 결제</th><th class="num">크레딧</th><th class="num">원/{{ c.unit }}</th></tr></thead>
+        <thead><tr><th>플랜</th><th class="num">월 결제</th><th class="num">크레딧</th><th class="num">/{{ c.unit }}</th></tr></thead>
         <tbody>
         {% for cell in c.a.cells %}
           <tr>
@@ -143,7 +143,7 @@
     <h2><a href="/tools/{{ c.b.tool.slug }}/">{{ c.b.tool.name }}</a> 요금제</h2>
     <div class="table-scroll">
       <table class="plans">
-        <thead><tr><th>플랜</th><th class="num">월 결제</th><th class="num">크레딧</th><th class="num">원/{{ c.unit }}</th></tr></thead>
+        <thead><tr><th>플랜</th><th class="num">월 결제</th><th class="num">크레딧</th><th class="num">/{{ c.unit }}</th></tr></thead>
         <tbody>
         {% for cell in c.b.cells %}
           <tr>

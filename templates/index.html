@@ -81,9 +81,9 @@
       <thead>
         <tr>
           <th>#</th><th>툴</th><th>플랜</th><th>결제</th><th>기준 설정</th>
-          <th class="num">원/초<br><small>부가세 포함</small></th>
-          <th class="num">원/초<br><small>부가세 별도</small></th>
-          <th class="num">입문 플랜<br><small>원/초</small></th>
+          <th class="num">1초당<br><small class="only-krw">부가세 포함</small><small class="only-fx">부가세 별도</small></th>
+          <th class="num only-krw">1초당<br><small>부가세 별도</small></th>
+          <th class="num">입문 플랜<br><small>/초</small></th>
         </tr>
       </thead>
       <tbody>
@@ -96,7 +96,7 @@
           <td class="small muted">{{ c.basis if c else '—' }}</td>
           <td class="small">{{ c.label if c else '—' }}</td>
           <td class="num strong" data-v="{{ c.cost if c else '' }}">{{ money(c.cost) if c else '—' }}</td>
-          <td class="num muted" data-v="{{ (c.cost / (1 + vat)) if c else '' }}">{{ money(c.cost / (1 + vat)) if c else '—' }}</td>
+          <td class="num muted only-krw" data-v="{{ (c.cost / (1 + vat)) if c else '' }}">{{ money(c.cost / (1 + vat)) if c else '—' }}</td>
           <td class="num small" data-v="{{ t.entry.cost if t.entry else '' }}">{% if t.entry %}{{ money(t.entry.cost) }}<br><small class="muted">{{ t.entry.plan }}·{{ t.entry.basis }}</small>{% endif %}</td>
         </tr>
       {% endfor %}
@@ -114,7 +114,7 @@
   </div>
   <div class="table-scroll">
     <table class="rank" data-sortable>
-      <thead><tr><th>툴</th><th>플랜</th><th>결제</th><th>기준</th><th class="num">원/단위<br><small>부가세 포함</small></th><th class="num">단위</th></tr></thead>
+      <thead><tr><th>툴</th><th>플랜</th><th>결제</th><th>기준</th><th class="num">1단위당<br><small class="only-krw">부가세 포함</small><small class="only-fx">부가세 별도</small></th><th class="num">단위</th></tr></thead>
       <tbody>
       {% for t in audio %}
         {% set c = t.cheapest %}
@@ -142,7 +142,7 @@
     <table class="rank" data-sortable>
       <thead>
         <tr><th>#</th><th>툴</th><th>플랜</th><th>결제</th><th>기준</th>
-        <th class="num">원/곡<br><small>부가세 포함</small></th><th class="num">입문 플랜<br><small>원/곡</small></th><th>비고</th></tr>
+        <th class="num">1곡당<br><small class="only-krw">부가세 포함</small><small class="only-fx">부가세 별도</small></th><th class="num">입문 플랜<br><small>/곡</small></th><th>비고</th></tr>
       </thead>
       <tbody>
       {% for t in per_song %}

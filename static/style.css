@@ -304,3 +304,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .kf-value{font-size:32px}
   .verdict-line strong{font-size:21px}
 }
+
+/* 통화에 따라 부가세 표기·보조 열을 바꾼다 */
+html[data-ccy="KRW"] .only-fx{display:none}
+html:not([data-ccy="KRW"]) .only-krw{display:none}
+.hero-answer strong{white-space:nowrap}
+.hero-answer strong em{white-space:nowrap}
