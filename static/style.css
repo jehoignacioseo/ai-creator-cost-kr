@@ -369,6 +369,7 @@ table.promos{min-width:900px}
   .promos td.pn-price{margin:6px 0 10px;padding:10px 0;
     border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
   .pk-val{font-size:24px}
+  .promos .pn-price{width:auto}          /* 카드에서는 1% 폭 해제 — 라벨이 한 글자씩 끊기지 않게 */
   .promos .pn-tool,.promos .pn-when,.promos .pn-price,.promos .pn-reg,.pk-alt{white-space:normal}
   .pk-regnote{display:inline;max-width:none;margin-left:6px}
   .promos td.pn-reg,.promos td.pn-what,.promos td.pn-when,.promos td.pn-cond{margin-top:9px}
