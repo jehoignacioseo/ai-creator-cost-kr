@@ -12,6 +12,7 @@
     USD·EUR·JPY·CNY 로 바꾼다(다른 통화는 부가세 제외 = 각 사 달러 표시가 기준).
 """
 import datetime as dt
+import hashlib
 import json
 import os
 import shutil
@@ -464,7 +465,11 @@ def main():
         if items:
             groups_en.append({"label": label, "desc": desc, "cards": items})
 
+    with open(os.path.join(STATIC, "style.css"), "rb") as f:
+        asset_v = hashlib.sha256(f.read()).hexdigest()[:8]
+
     base_ctx = {
+        "asset_v": asset_v,
         "meta": meta, "today": today, "fx": fx, "vat": vat, "rates": rates,
         "vat_pct": int(round(vat * 100)),
         "tools": tools, "per_second": per_second, "per_song": per_song, "audio": audio,
