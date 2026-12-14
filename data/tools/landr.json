@@ -66,7 +66,7 @@
       "urgency": 3,
       "badge": "open",
       "badge_text": "종료일 미표기",
-      "headline": "End of Year Sale — Studio 최대 50%(연 결제)",
+      "headline": "End of Year Sale — Studio 연 결제 할인(배너 ‘최대 50%’)",
       "detail": "Studio Standard 연 $99.36($8.28/월, 정가 $20) · Pro $150($12.5/월, 정가 $25)",
       "text": "End of Year Sale — LANDR Studio 최대 50% 할인(연간 결제)",
       "price": {
@@ -80,8 +80,8 @@
       },
       "regular_basis": "Studio Standard 월 결제 정가",
       "unit": "곡",
-      "conditions": "연간 결제 한정. WAV는 월 3곡 한도, MP3는 무제한(곡당 원가 0원). 종료일 미표기.",
-      "ends": "미표기",
+      "conditions": "연간 결제 한정. 배너는 ‘최대 50%’지만 플랜별로 다릅니다(Standard −59%, Pro −50%). WAV는 월 3곡 한도, MP3 무제한(곡당 원가 0원). 종료일 미표기.",
+      "ends": "",
       "source": "landr.com/pricing(2026-12-14 조회)"
     },
     {
@@ -95,7 +95,7 @@
       "text": "LANDR Studio 3일 무료 체험",
       "price_text": "3일 무료",
       "conditions": "체험 종료 뒤 과금 조건이 표기돼 있지 않습니다 — 카드 등록 전 확인.",
-      "ends": "상시",
+      "ends": "",
       "source": "동일 페이지"
     }
   ],

@@ -101,7 +101,7 @@
             </td>
             <td data-l="마감·상태" class="pn-when">
               <span class="tag {{ 'tag-ending' if p.badge_code == 'ending' else ('tag-live' if p.badge_code == 'live' else ('tag-plain' if p.badge_code == 'always' else 'tag-mid')) }}">{{ p.badge_text }}</span>
-              <span class="pn-ends">{{ p.ends }}</span>
+              {% if p.ends %}<span class="pn-ends">{{ p.ends }}</span>{% endif %}
             </td>
             <td data-l="핵심 조건" class="pn-cond">{{ p.conditions }}</td>
           </tr>

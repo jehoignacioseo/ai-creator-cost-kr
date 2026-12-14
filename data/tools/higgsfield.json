@@ -91,7 +91,7 @@
       "regular_basis": "Ultra 9K 정가 $375",
       "unit": "초",
       "conditions": "첫 달만, 2개월째부터 정가. 구독 크레딧은 이월되지 않습니다(Ultra 6K도 같은 단가).",
-      "ends": "종료일 미표기",
+      "ends": "",
       "source": "higgsfield.ai/pricing, pricing.md(2026-12-14)"
     },
     {
@@ -105,7 +105,7 @@
       "text": "Seedream 5.0 Lite·Flux.2 Pro(1K) 365일 무제한(웹 전용, 구독 유지 조건)",
       "price_text": "무제한",
       "conditions": "장당 단가가 아니라 ‘구독료 고정 + 무제한’ 조건입니다. 앱에서는 적용되지 않고 1K 해상도만.",
-      "ends": "플랜 유지 기간",
+      "ends": "",
       "source": "pricing.md 'Unlimited & free gens'"
     }
   ],

@@ -157,7 +157,7 @@
         "unit": "초"
       },
       "conditions": "‘from’ 단가라 가장 싼 라인 기준. 어느 플랜에 걸리는지·종료일은 미표기 — 결제 화면에서 확인.",
-      "ends": "미표기",
+      "ends": "",
       "source": "hailuoai.video/pricing(2026-12-14 조회)"
     },
     {
@@ -194,7 +194,7 @@
       "text": "연간 플랜 56% 할인 'From just $83.88' 문구 게시",
       "price_text": "미확인",
       "conditions": "대상 플랜·종료일이 페이지에 없어 초당 단가를 계산하지 않았습니다.",
-      "ends": "조건·종료일 미표기",
+      "ends": "",
       "source": "hailuoai.video/pricing(2026-12-14 조회)"
     }
   ],

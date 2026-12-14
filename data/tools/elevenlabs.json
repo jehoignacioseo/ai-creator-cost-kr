@@ -125,7 +125,7 @@
         "unit": "곡"
       },
       "conditions": "1계정 1회, 첫 결제만. 첫 달 크레딧을 그 달에 써야 이 단가입니다(이월 없음).",
-      "ends": "상시(첫 결제 1회 한정)",
+      "ends": "첫 결제 1회 한정",
       "source": "elevenlabs.io/pricing"
     }
   ],
