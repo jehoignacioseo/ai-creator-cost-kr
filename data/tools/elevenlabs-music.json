@@ -11,20 +11,82 @@
   "currency_native": "USD",
   "billing_notes": "ElevenLabs는 음악 전용 플랜이 없습니다. 아래 요금제는 ElevenLabs 전체 크레딧 플랜이고, 음악·더빙·TTS가 같은 크레딧을 나눠 씁니다.",
   "plans": [
-    {"name": "Free", "billing": "월간", "usd_month": 0.0, "credits_month": 10000, "notes": "비상업적 사용"},
-    {"name": "Starter", "billing": "월간", "usd_month": 6.0, "usd_year_total": 60.0, "credits_month": 30000, "first_month_usd": 1.0, "notes": "첫 달 $1"},
-    {"name": "Creator", "billing": "월간", "usd_month": 22.0, "usd_year_total": 220.0, "credits_month": 121000, "first_month_usd": 11.0, "notes": "첫 달 $11 — 음악만 쓴다면 가장 무난한 라인"},
-    {"name": "Pro", "billing": "월간", "usd_month": 99.0, "usd_year_total": 990.0, "credits_month": 600000, "notes": "월 약 11시간 분량"},
-    {"name": "Scale", "billing": "월간", "usd_month": 299.0, "usd_year_total": 2990.0, "credits_month": 1800000, "notes": "월 약 33시간 분량"},
-    {"name": "Business", "billing": "월간", "usd_month": 990.0, "usd_year_total": 9900.0, "credits_month": 6000000, "notes": "월 약 111시간 분량"}
+    {
+      "name": "Free",
+      "billing": "월간",
+      "usd_month": 0.0,
+      "credits_month": 10000,
+      "notes": "비상업적 사용"
+    },
+    {
+      "name": "Starter",
+      "billing": "월간",
+      "usd_month": 6.0,
+      "usd_year_total": 60.0,
+      "credits_month": 30000,
+      "first_month_usd": 1.0,
+      "notes": "첫 달 $1"
+    },
+    {
+      "name": "Creator",
+      "billing": "월간",
+      "usd_month": 22.0,
+      "usd_year_total": 220.0,
+      "credits_month": 121000,
+      "first_month_usd": 11.0,
+      "notes": "첫 달 $11 — 음악만 쓴다면 가장 무난한 라인"
+    },
+    {
+      "name": "Pro",
+      "billing": "월간",
+      "usd_month": 99.0,
+      "usd_year_total": 990.0,
+      "credits_month": 600000,
+      "notes": "월 약 11시간 분량"
+    },
+    {
+      "name": "Scale",
+      "billing": "월간",
+      "usd_month": 299.0,
+      "usd_year_total": 2990.0,
+      "credits_month": 1800000,
+      "notes": "월 약 33시간 분량"
+    },
+    {
+      "name": "Business",
+      "billing": "월간",
+      "usd_month": 990.0,
+      "usd_year_total": 9900.0,
+      "credits_month": 6000000,
+      "notes": "월 약 111시간 분량"
+    }
   ],
   "metrics": [
-    {"key": "min", "label": "음악 1분", "unit": "분", "model": "Eleven Music", "credits_per_unit": 900, "source": "공식 가격 페이지 FAQ: 'Eleven Music uses about 900 per minute'"},
-    {"key": "song3m", "label": "3분 곡 1곡", "unit": "곡", "model": "Eleven Music", "credits_per_unit": 2700, "source": "분당 900크레딧 × 3분 가정"}
+    {
+      "key": "min",
+      "label": "음악 1분",
+      "unit": "분",
+      "model": "Eleven Music",
+      "credits_per_unit": 900,
+      "source": "공식 가격 페이지 FAQ: 'Eleven Music uses about 900 per minute'"
+    },
+    {
+      "key": "song3m",
+      "label": "3분 곡 1곡",
+      "unit": "곡",
+      "model": "Eleven Music",
+      "credits_per_unit": 2700,
+      "source": "분당 900크레딧 × 3분 가정"
+    }
   ],
   "metrics_note": "플랜별 정확한 차감량은 생성 전에 화면에 표시됩니다(공식 FAQ). 위 값은 '분당 약 900크레딧'이라는 공식 문구를 기준으로 한 계산입니다.",
   "promos": [
-    {"status": "live", "text": "Starter 첫 달 $1 / Creator 첫 달 $11", "ends": "1계정 1회", "source": "elevenlabs.io/pricing"}
+    {
+      "status": "live",
+      "text": "Starter 첫 달 $1 / Creator 첫 달 $11",
+      "ends": "1계정 1회",
+      "source": "elevenlabs.io/pricing"
+    }
   ],
   "refund": {
     "auto_renew": "예",
@@ -40,6 +102,46 @@
     "terms": "첫 12개월, 기업 계약 제외",
     "source": "elevenlabs.io/affiliates-terms (2026-06-10 개정)"
   },
-  "check": {"url": "https://elevenlabs.io/pricing", "keywords": ["900 per minute", "121,000"]},
-  "sources": ["https://elevenlabs.io/pricing"]
+  "check": {
+    "url": "https://elevenlabs.io/pricing",
+    "keywords": [
+      "900 per minute",
+      "121,000"
+    ]
+  },
+  "sources": [
+    "https://elevenlabs.io/pricing"
+  ],
+  "facts": {
+    "free": {
+      "v": "Free 플랜은 월 10,000크레딧(음악 약 11분)이지만 비상업적 사용만 됩니다.",
+      "s": "elevenlabs.io/pricing (2026-12-14)"
+    },
+    "watermark": {
+      "v": "미확인 — 음악 결과물의 워터마크 문구를 확인하지 못했습니다.",
+      "s": "elevenlabs.io/pricing"
+    },
+    "commercial": {
+      "v": "Starter부터 ‘Music commercial use’가 포함됩니다. Free는 비상업용입니다.",
+      "s": "elevenlabs.io/pricing 플랜 카드"
+    },
+    "resolution": {
+      "v": "음악은 1분에 약 900크레딧입니다. 3분 곡은 2,700크레딧, Creator(121,000크레딧)면 약 44분 분량입니다.",
+      "s": "elevenlabs.io/pricing FAQ"
+    }
+  },
+  "faq": [
+    {
+      "q": "ElevenLabs에 음악 전용 플랜이 있나요?",
+      "a": "없습니다. 전체 크레딧 플랜을 쓰고, 음악·더빙·TTS가 같은 크레딧을 나눠 씁니다."
+    },
+    {
+      "q": "짧은 BGM만 만들면 단가가 내려가나요?",
+      "a": "네. 요금은 분당 약 900크레딧이라, 1분짜리면 3분 곡의 3분의 1 값입니다. 표의 ‘음악 1분’ 행을 보세요."
+    },
+    {
+      "q": "무료로 만든 음악을 유튜브에 올려도 되나요?",
+      "a": "수익화가 붙으면 안 됩니다. Free 플랜은 비상업적 사용만 허용되고, 상업적 사용은 Starter부터입니다."
+    }
+  ]
 }

@@ -1,0 +1,148 @@
+{% extends "en/base.html" %}
+{% block title %}{{ c.a.alias or c.a.tool.display_name }} vs {{ c.b.alias or c.b.tool.display_name }} — cost per {{ c.unit|uw }} ({{ today }}){% endblock %}
+{% block description %}{{ c.meta_description }}{% endblock %}
+{% block head_extra %}
+<script type="application/ld+json">{{ ld | tojson }}</script>
+{% endblock %}
+
+{% block content %}
+<nav class="crumb wrap small"><a href="/en/">Home</a> <span>/</span> <a href="/en/compare/">Head-to-head</a> <span>/</span> {{ c.a.short }} vs {{ c.b.short }}</nav>
+
+<section class="wrap tool-head vs-head">
+  <div>
+    <div class="head-tags">
+      <span class="tag {{ 'tag-video' if c.category == 'video' else 'tag-music' }}">{{ c.category_label }}</span>
+      <span class="tag tag-plain">Updated {{ today }}</span>
+      {% if c.same_model %}<span class="tag tag-plain">Same model · {{ c.same_model }}</span>{% endif %}
+    </div>
+    <h1>{{ c.a.alias or c.a.tool.display_name }} vs {{ c.b.alias or c.b.tool.display_name }}</h1>
+    <p class="lead">{{ c.headline }}</p>
+    <p class="small muted">{{ c.a.tool.display_name }} ({{ c.a.tool.provider }}) · {{ c.b.tool.display_name }} ({{ c.b.tool.provider }}) — list prices, VAT excluded</p>
+  </div>
+  <aside class="keyfact">
+    {% if c.verdict %}
+    <p class="kf-label">{{ c.verdict.winner.alias or c.verdict.winner.tool.display_name }} is cheaper</p>
+    <p class="kf-value">{{ c.verdict.winner_cost|money_usd }}<small>/{{ c.unit|uw }}</small></p>
+    <p class="small">{{ c.verdict.winner.best.plan }} · {{ c.verdict.winner.best.basis }} billing</p>
+    <p class="small muted">≈ {{ c.verdict.ratio }}× cheaper than {{ c.verdict.loser.alias or c.verdict.loser.tool.display_name }} ({{ c.verdict.loser_cost|money_usd }}/{{ c.unit|uw }})</p>
+    {% endif %}
+  </aside>
+</section>
+
+{% if c.verdict %}
+<section class="wrap section">
+  <div class="verdict">
+    <p class="verdict-line">
+      {{ c.a.short }} <strong>{{ c.a.best.best|money_usd }}/{{ c.unit|uw }}</strong>
+      <span class="vs">vs</span>
+      {{ c.b.short }} <strong>{{ c.b.best.best|money_usd }}/{{ c.unit|uw }}</strong>
+    </p>
+    <p class="small">Cheapest recurring-plan combination. Difference: {{ c.verdict.diff|money_usd }} per {{ c.unit|uw }}, about {{ c.verdict.ratio }}× in favour of {{ c.verdict.winner.short }}.</p>
+    {% if c.verdict.pack_note %}<p class="small muted">{{ c.verdict.pack_note }}</p>{% endif %}
+  </div>
+</section>
+{% endif %}
+
+<section class="wrap section">
+  <h2>At a glance</h2>
+  <div class="table-scroll">
+    <table class="vs">
+      <thead><tr><th>Item</th><th class="num">{{ c.a.short }}</th><th class="num">{{ c.b.short }}</th></tr></thead>
+      <tbody>
+        <tr><td class="strong">Setting</td><td>{{ c.a.metric.display_label|default(c.a.metric.label) }}</td><td>{{ c.b.metric.display_label|default(c.b.metric.label) }}</td></tr>
+        <tr><td class="strong">Per {{ c.unit|uw }}</td><td class="num strong">{{ c.a.best.best|money_usd }}</td><td class="num strong">{{ c.b.best.best|money_usd }}</td></tr>
+        <tr><td class="strong">Cheapest combination</td><td>{{ c.a.best.plan }} · {{ c.a.best.basis }}</td><td>{{ c.b.best.plan }} · {{ c.b.best.basis }}</td></tr>
+        <tr><td class="strong">That plan per month</td>
+          <td class="num">{{ c.a.best.plan_obj.month_krw|money_usd if c.a.best.plan_obj.month_krw else (c.a.best.plan_obj.krw_total|money_usd if c.a.best.plan_obj.krw_total else '—') }}</td>
+          <td class="num">{{ c.b.best.plan_obj.month_krw|money_usd if c.b.best.plan_obj.month_krw else (c.b.best.plan_obj.krw_total|money_usd if c.b.best.plan_obj.krw_total else '—') }}</td></tr>
+        <tr><td class="strong">Entry plan per {{ c.unit|uw }}</td>
+          <td class="num">{% if c.a.entry %}{{ c.a.entry.best|money_usd }} <small class="muted">{{ c.a.entry.plan }}</small>{% else %}—{% endif %}</td>
+          <td class="num">{% if c.b.entry %}{{ c.b.entry.best|money_usd }} <small class="muted">{{ c.b.entry.plan }}</small>{% else %}—{% endif %}</td></tr>
+        {% if c.a.alt or c.b.alt %}
+        <tr><td class="strong">Other setting</td>
+          <td>{% if c.a.alt %}{{ c.a.alt.label }} <strong>{{ c.a.alt.cost|money_usd }}</strong>{% else %}—{% endif %}</td>
+          <td>{% if c.b.alt %}{{ c.b.alt.label }} <strong>{{ c.b.alt.cost|money_usd }}</strong>{% else %}—{% endif %}</td></tr>
+        {% endif %}
+        <tr><td class="strong">Billing currency</td>
+          <td>{{ 'Local currency (KRW) — no FX exposure' if c.a.tool.currency_native == 'KRW' else 'USD — FX and card fees apply' }}</td>
+          <td>{{ 'Local currency (KRW) — no FX exposure' if c.b.tool.currency_native == 'KRW' else 'USD — FX and card fees apply' }}</td></tr>
+        <tr><td class="strong">Free plan</td><td>{{ c.a.free or 'None' }}</td><td>{{ c.b.free or 'None' }}</td></tr>
+        <tr><td class="strong">Credit rollover</td><td>{{ c.a.tool.credit_rollover_en or '—' }}</td><td>{{ c.b.tool.credit_rollover_en or '—' }}</td></tr>
+        <tr><td class="strong">Refund</td><td>{{ c.a.tool.refund_en or '—' }}</td><td>{{ c.b.tool.refund_en or '—' }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">{% for s in [c.a, c.b] %}{{ s.tool.display_name }} — {{ s.note }} {% endfor %}Full plan tables: <a href="/en/tools/{{ c.a.tool.slug }}/">{{ c.a.tool.display_name }}</a> · <a href="/en/tools/{{ c.b.tool.slug }}/">{{ c.b.tool.display_name }}</a>.</p>
+</section>
+
+<section class="wrap section">
+  <h2>What it costs to make</h2>
+  <p class="small">Calculated on the cheapest combination. Failed generations still burn credits, so real spend is higher.</p>
+  <div class="table-scroll">
+    <table class="vs">
+      <thead><tr><th>Output</th><th class="num">{{ c.a.short }}</th><th class="num">{{ c.b.short }}</th><th class="num">Difference</th></tr></thead>
+      <tbody>
+      {% for r in c.scenarios %}
+        <tr><td class="strong">{{ r.label }}</td>
+          <td class="num" data-v="{{ r.a }}">{{ r.a|money_usd }}</td>
+          <td class="num" data-v="{{ r.b }}">{{ r.b|money_usd }}</td>
+          <td class="num" data-v="{{ r.diff }}">{% if r.diff > 0 %}+{% endif %}{{ r.diff|money_usd }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if c.budget %}<p class="note">On a {{ c.budget.krw|money_usd }} monthly budget: {{ c.a.short }} about {{ c.budget.a }}, {{ c.b.short }} about {{ c.budget.b }} (assuming the top plan where the cheapest rate lives).</p>{% endif %}
+</section>
+
+<section class="wrap section two-col">
+  <div>
+    <h2><a href="/en/tools/{{ c.a.tool.slug }}/">{{ c.a.tool.display_name }}</a> plans</h2>
+    <div class="table-scroll">
+      <table class="plans">
+        <thead><tr><th>Plan</th><th class="num">Monthly</th><th class="num">Credits</th><th class="num">Per {{ c.unit|uw }}</th></tr></thead>
+        <tbody>
+        {% for cell in c.a.cells %}
+          <tr><td class="strong">{{ cell.plan_obj.display_name }}</td>
+            <td class="num">{% if cell.plan_obj.month_krw %}{{ cell.plan_obj.month_krw|money_usd }}{% elif cell.plan_obj.krw_total %}<span class="small">one-off {{ cell.plan_obj.krw_total|money_usd }}</span>{% else %}—{% endif %}</td>
+            <td class="num small">{% if cell.plan_obj.credits_month %}{{ '{:,}'.format(cell.plan_obj.credits_month) }}{% elif cell.plan_obj.credits_total %}{{ '{:,}'.format(cell.plan_obj.credits_total) }}{% else %}—{% endif %}</td>
+            <td class="num">{% if cell.best %}{{ cell.best|money_usd }} <small class="muted">{{ cell.basis }}</small>{% else %}—{% endif %}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div>
+    <h2><a href="/en/tools/{{ c.b.tool.slug }}/">{{ c.b.tool.display_name }}</a> plans</h2>
+    <div class="table-scroll">
+      <table class="plans">
+        <thead><tr><th>Plan</th><th class="num">Monthly</th><th class="num">Credits</th><th class="num">Per {{ c.unit|uw }}</th></tr></thead>
+        <tbody>
+        {% for cell in c.b.cells %}
+          <tr><td class="strong">{{ cell.plan_obj.display_name }}</td>
+            <td class="num">{% if cell.plan_obj.month_krw %}{{ cell.plan_obj.month_krw|money_usd }}{% elif cell.plan_obj.krw_total %}<span class="small">one-off {{ cell.plan_obj.krw_total|money_usd }}</span>{% else %}—{% endif %}</td>
+            <td class="num small">{% if cell.plan_obj.credits_month %}{{ '{:,}'.format(cell.plan_obj.credits_month) }}{% elif cell.plan_obj.credits_total %}{{ '{:,}'.format(cell.plan_obj.credits_total) }}{% else %}—{% endif %}</td>
+            <td class="num">{% if cell.best %}{{ cell.best|money_usd }} <small class="muted">{{ cell.basis }}</small>{% else %}—{% endif %}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2>How to choose</h2>
+  <ul class="list plain">
+    {% for line in c.editorial %}<li>{{ line }}</li>{% endfor %}
+  </ul>
+  <p class="note">Prices are point-in-time and checkout wins. Comparisons across different models are a price signal only.</p>
+</section>
+
+{% if c.related %}
+<section class="wrap section">
+  <h2>More comparisons</h2>
+  <ul class="list plain">
+    {% for r in c.related %}<li><a href="/en/compare/{{ r.slug }}/">{{ r.title }}</a> <span class="small muted">— {{ r.mini }}</span></li>{% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}

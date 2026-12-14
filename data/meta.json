@@ -1,16 +1,22 @@
 {
   "site_name": "AI 크리에이터 원가표",
   "site_tagline": "한국 크리에이터를 위한 AI 영상·음악 툴의 1초당·1곡당 원가 비교",
-  "site_url": "https://ai-creator-cost-kr.pages.dev",
+  "site_url": "https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev",
   "owner_note": "국내 크리에이터가 실제로 결제하는 금액(부가세 포함 참고가)으로 환산해 비교합니다.",
   "fx": {
     "usd_krw": 1325.3125,
     "source": "open.er-api.com",
     "fetched_at": "Mon, 14 Dec 2026 00:02:31 +0000",
-    "fallback": 1325.312547
+    "fallback": 1325.312547,
+    "rates": {
+      "USD": 1.0,
+      "EUR": 0.9269,
+      "JPY": 161.4003,
+      "CNY": 6.688
+    }
   },
   "vat_rate": 0.1,
   "base_model_note": "영상은 '1초', 음악은 '1곡(또는 1분)' 기준으로 환산했습니다. 모델·해상도·플랜에 따라 실제 차감량이 달라지므로 각 툴 페이지의 기준 설정을 함께 보세요.",
-  "updated_at": "2026-12-14T20:03:00+09:00",
+  "updated_at": "2026-12-14T20:32:28+09:00",
   "disclosure": "이 사이트는 제휴(어필리에이트) 수익으로 운영될 예정입니다. 현재 연결된 제휴 링크는 없으며, 링크가 붙는 경우 해당 툴 페이지와 표에 표시합니다. 가격·환율은 조회 시점 기준이고 실제 결제 금액은 카드 청구서·세금·지역에 따라 달라질 수 있습니다."
 }

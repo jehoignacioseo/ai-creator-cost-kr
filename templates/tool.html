@@ -1,7 +1,9 @@
 {% extends "base.html" %}
-{% set page_path = 'tools/' + tool.slug + '/' %}
 {% block title %}{{ tool.name }} 요금·단위 원가 — {{ meta.site_name }}{% endblock %}
-{% block description %}{{ tool.name }} 플랜별 원화 환산표, {{ tool.primary.label if tool.primary }} 기준 원가, 특가, 환불·해지 조건. {{ today }} 기준.{% endblock %}
+{% block description %}{{ tool.name }} 플랜별 원화 환산표, {{ tool.primary.label if tool.primary }} 기준 원가, 무료 플랜·워터마크·상업적 이용, 특가, 환불·해지 조건. {{ today }} 기준.{% endblock %}
+{% block head_extra %}
+<script type="application/ld+json">{{ ld | tojson }}</script>
+{% endblock %}
 
 {% block content %}
 <nav class="crumb wrap small"><a href="/">홈</a> <span>/</span> <a href="/#{{ tool.category }}">{{ tool.category_label }}</a> <span>/</span> {{ tool.name }}</nav>
@@ -20,12 +22,36 @@
   <aside class="keyfact">
     {% if tool.cheapest %}
     <p class="kf-label">가장 싼 조합</p>
-    <p class="kf-value">{{ won(tool.cheapest.cost) }}<small>원/{{ tool.cheapest.unit }}</small></p>
+    <p class="kf-value">{{ money(tool.cheapest.cost) }}<small>/{{ tool.cheapest.unit }}</small></p>
     <p class="small">{{ tool.cheapest.plan }} · {{ tool.cheapest.label }} ({{ tool.cheapest.basis }} 결제)</p>
-    <p class="small muted">부가세 {{ vat_pct }}% 포함 · 환율 {{ fx|won(2) }}원</p>
+    <p class="small muted">부가세 {{ vat_pct }}% 포함 · 1 USD = {{ fx|won(2) }}원</p>
     {% endif %}
   </aside>
 </section>
+
+{% if tool.facts %}
+<section class="wrap section">
+  <h2>실무 체크 — 무료·워터마크·상업적 이용</h2>
+  <p class="small">툴을 고를 때 가격 다음으로 많이 확인하는 항목입니다. 공식 페이지에서 확인한 것만 적고, 확인되지 않은 항목은 ‘미확인’으로 표시합니다.</p>
+  <div class="table-scroll">
+    <table class="facts">
+      <tbody>
+        {% for label, key in [('무료 플랜·무료 크레딧','free'), ('워터마크','watermark'), ('상업적 이용','commercial'), ('출력 해상도','resolution')] %}
+        {% if tool.facts.get(key) %}
+        <tr>
+          <th>{{ label }}</th>
+          <td>{{ tool.facts[key].v }}<br><small class="muted">출처: {{ tool.facts[key].s }}</small></td>
+        </tr>
+        {% endif %}
+        {% endfor %}
+        {% for f in tool.facts.get('extra', []) %}
+        <tr><th>{{ f.k }}</th><td>{{ f.v }}<br><small class="muted">출처: {{ f.s }}</small></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
 
 <section class="wrap section">
   <h2>요금제</h2>
@@ -48,11 +74,11 @@
         <tr>
           <td class="strong">{{ p.name }}</td>
           <td class="small">{{ p.billing }}</td>
-          <td class="num" data-v="{{ p.month_krw or p.krw_total or '' }}">{% if p.month_krw %}{{ won(p.month_krw) }}{% elif p.krw_total %}<span class="small">1회 ₩{{ won(p.krw_total) }}</span>{% else %}—{% endif %}</td>
-          <td class="num" data-v="{{ p.month_annual_krw or '' }}">{{ won(p.month_annual_krw) if p.month_annual_krw else '—' }}</td>
-          <td class="num" data-v="{{ p.first_month_krw or '' }}">{{ won(p.first_month_krw) if p.first_month_krw else '—' }}</td>
+          <td class="num" data-v="{{ p.month_krw or p.krw_total or '' }}">{% if p.month_krw %}{{ money(p.month_krw) }}{% elif p.krw_total %}<span class="small">1회 {{ money(p.krw_total) }}</span>{% else %}—{% endif %}</td>
+          <td class="num" data-v="{{ p.month_annual_krw or '' }}">{{ money(p.month_annual_krw) if p.month_annual_krw else '—' }}</td>
+          <td class="num" data-v="{{ p.first_month_krw or '' }}">{{ money(p.first_month_krw) if p.first_month_krw else '—' }}</td>
           <td class="num" data-v="{{ p.credits_month or p.credits_total or '' }}">{{ '{:,}'.format(p.credits_month or p.credits_total) if (p.credits_month or p.credits_total) else '—' }}</td>
-          {% if tool.uses_credits %}<td class="num muted" data-v="{{ p.krw_per_credit or '' }}">{{ won(p.krw_per_credit, 2) if p.krw_per_credit else '—' }}</td>{% endif %}
+          {% if tool.uses_credits %}<td class="num muted" data-v="{{ p.krw_per_credit or '' }}">{{ money(p.krw_per_credit, 2) if p.krw_per_credit else '—' }}</td>{% endif %}
           <td class="small muted">{{ p.notes or '' }}</td>
         </tr>
       {% endfor %}
@@ -64,7 +90,7 @@
 
 <section class="wrap section">
   <h2>단위당 원가 — {{ tool.primary.label if tool.primary }}</h2>
-  <p class="small">부가세 {{ vat_pct }}% 포함, 환율 {{ fx|won(2) }}원. 회색 칸은 그 설정을 쓸 수 없거나 공개 단가가 없는 경우입니다.</p>
+  <p class="small">부가세 {{ vat_pct }}% 포함, 1 USD = {{ fx|won(2) }}원. 회색 칸은 그 설정을 쓸 수 없거나 공개 단가가 없는 경우입니다.</p>
   <div class="table-scroll">
     <table class="units" data-sortable>
       <thead>
@@ -80,8 +106,8 @@
           {% for c in m.cells %}
           <td class="num {{ 'muted' if not c.best }}" data-v="{{ c.best or '' }}">
             {% if c.best %}
-              <strong>{{ won(c.best) }}</strong> <small class="muted">{{ c.basis }}</small>
-              {% if c.month and c.annual and (c.month != c.annual) %}<br><small class="muted">월 {{ won(c.month) }} · 연 {{ won(c.annual) }}</small>{% endif %}
+              <strong>{{ money(c.best) }}</strong> <small class="muted">{{ c.basis }}</small>
+              {% if c.month and c.annual and (c.month != c.annual) %}<br><small class="muted">월 {{ money(c.month) }} · 연 {{ money(c.annual) }}</small>{% endif %}
             {% else %}—{% endif %}
           </td>
           {% endfor %}
@@ -121,6 +147,29 @@
   </div>
 </section>
 
+{% if tool.faq %}
+<section class="wrap section">
+  <h2>{{ tool.name }} 자주 묻는 질문</h2>
+  <div class="faq">
+    {% for f in tool.faq %}
+    <details{{ ' open' if loop.first }}>
+      <summary>{{ f.q }}</summary>
+      <p>{{ f.a }}</p>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if related %}
+<section class="wrap section">
+  <h2>{{ tool.name }} 비교</h2>
+  <ul class="list plain">
+    {% for r in related %}<li><a href="/compare/{{ r.slug }}/">{{ r.a.alias or r.a.tool.name }} vs {{ r.b.alias or r.b.tool.name }}</a> <span class="small muted">— {{ r.headline }}</span></li>{% endfor %}
+  </ul>
+</section>
+{% endif %}
+
 <section class="wrap section">
   <h2>제휴(어필리에이트) 프로그램</h2>
   <div class="affiliate">
@@ -134,7 +183,7 @@
   <h2>검증·출처</h2>
   <ul class="list plain small">
     {% for s in tool.sources %}<li>{{ s }}</li>{% endfor %}
-    <li>기준일 {{ tool.verified_at }} · 환율 {{ fx|won(2) }}원({{ meta.fx.source }}) · 부가세 {{ vat_pct }}% 가산</li>
+    <li>기준일 {{ tool.verified_at }} · 1 USD = {{ fx|won(2) }}원({{ meta.fx.source }}) · 부가세 {{ vat_pct }}% 가산</li>
   </ul>
   <p class="note">가격은 조회 시점 기준입니다. 표와 실제 결제 화면이 다르면 결제 화면이 우선이며, 그 차이는 다음 수집에서 반영됩니다.</p>
 </section>

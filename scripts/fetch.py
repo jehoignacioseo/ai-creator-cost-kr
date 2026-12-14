@@ -77,21 +77,37 @@ def previous_history(today):
     return load(os.path.join(HISTORY_DIR, files[-1] + ".json")) if files else None
 
 
+CURRENCIES = ("USD", "EUR", "JPY", "CNY")
+
+
 def get_fx(meta, prev):
-    """(rate, source, as_of, ok)"""
+    """({"usd_krw", "rates", "source", "as_of", "live"}) — USD 1개 기준.
+
+    rates 는 USD 1 = ? 통화 (KRW·EUR·JPY·CNY). 사이트의 통화 선택 버튼이 이 값을 쓴다.
+    """
     try:
         status, raw = http_get("https://open.er-api.com/v6/latest/USD", timeout=15)
         j = json.loads(raw.decode("utf-8"))
-        rate = float(j["rates"]["KRW"])
+        rates_all = j["rates"]
+        rate = float(rates_all["KRW"])
         if rate <= 0:
             raise ValueError("bad rate")
-        return round(rate, 4), "open.er-api.com", j.get("time_last_update_utc"), True
+        rates = {"USD": 1.0}
+        for c in CURRENCIES:
+            v = rates_all.get(c)
+            if v:
+                rates[c] = round(float(v), 4)
+        return {"usd_krw": round(rate, 4), "rates": rates, "source": "open.er-api.com",
+                "as_of": j.get("time_last_update_utc"), "live": True}
     except Exception as e:  # noqa: BLE001 - 네트워크·파싱 어떤 실패도 폴백
         print(f"[warn] 환율 조회 실패: {e}")
     if prev and prev.get("fx", {}).get("usd_krw"):
-        return prev["fx"]["usd_krw"], "어제 스냅샷(폴백)", prev["fx"].get("fetched_at"), False
-    fallback = meta.get("fx", {}).get("fallback")
-    return fallback, "meta 고정값(폴백)", None, False
+        pf = prev["fx"]
+        return {"usd_krw": pf["usd_krw"], "rates": pf.get("rates") or meta.get("fx", {}).get("rates") or {},
+                "source": "어제 스냅샷(폴백)", "as_of": pf.get("fetched_at"), "live": False}
+    mf = meta.get("fx", {})
+    return {"usd_krw": mf.get("fallback"), "rates": mf.get("rates") or {},
+            "source": "meta 고정값(폴백)", "as_of": None, "live": False}
 
 
 def check_tool(tool):
@@ -133,7 +149,8 @@ def main():
     meta = load(os.path.join(DATA, "meta.json"), {})
     today = now_kst().date().isoformat()
     prev = previous_history(today)
-    rate, src, as_of, fx_ok = get_fx(meta, prev)
+    fx = get_fx(meta, prev)
+    rate, src, as_of, fx_ok = fx["usd_krw"], fx["source"], fx["as_of"], fx["live"]
 
     tool_files = sorted(f for f in os.listdir(TOOLS_DIR) if f.endswith(".json"))
     tools = [load(os.path.join(TOOLS_DIR, f)) for f in tool_files]
@@ -164,7 +181,8 @@ def main():
     snapshot = {
         "date": today,
         "generated_at": now_kst().isoformat(timespec="seconds"),
-        "fx": {"usd_krw": rate, "source": src, "fetched_at": as_of, "live": fx_ok},
+        "fx": {"usd_krw": rate, "rates": fx.get("rates") or {}, "source": src,
+               "fetched_at": as_of, "live": fx_ok},
         "changed_tools": sorted(set(changed)),
         "tools": results,
     }
@@ -172,6 +190,8 @@ def main():
 
     meta.setdefault("fx", {})
     meta["fx"]["usd_krw"] = rate
+    if fx.get("rates"):
+        meta["fx"]["rates"] = fx["rates"]
     meta["fx"]["source"] = src
     meta["fx"]["fetched_at"] = as_of or meta["fx"].get("fetched_at")
     meta["updated_at"] = now_kst().isoformat(timespec="seconds")

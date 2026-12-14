@@ -1,0 +1,50 @@
+{% extends "en/base.html" %}
+{% block title %}How these prices are calculated — method &amp; limits{% endblock %}
+{% block description %}The formula behind every per-second and per-song figure: official plan prices, daily FX, Korean VAT, measured credit burn rates, and what this site does not guarantee.{% endblock %}
+
+{% block content %}
+<nav class="crumb wrap small"><a href="/en/">Home</a> <span>/</span> Method</nav>
+
+<section class="wrap tool-head">
+  <div>
+    <div class="head-tags"><span class="tag tag-plain">Updated {{ today }}</span></div>
+    <h1>How these prices are calculated</h1>
+    <p class="lead">Where the numbers come from, and what they cannot tell you.</p>
+  </div>
+</section>
+
+<section class="wrap section prose">
+  <h2>The formula</h2>
+  <ol>
+    <li>Read plan price and monthly credits from each vendor's <strong>official pricing page</strong>.</li>
+    <li>Convert dollar prices at <strong>today's rate</strong> (1 USD = {{ fx|won(2) }} KRW). Tools billed in won (Dreamina) use the approved KRW amount as-is.</li>
+    <li>Add <strong>{{ vat_pct }}% Korean VAT</strong> for the KRW figures — the amount a Korean card is charged. USD, EUR, JPY and CNY figures show the vendor's list price without that VAT.</li>
+    <li>Cost per credit = plan price ÷ monthly credits. Cost per unit = cost per credit × <strong>credits actually burned per second (or per song)</strong>.</li>
+    <li>Where a vendor publishes <strong>dollars per second</strong> (Hailuo), that figure is used directly without credit arithmetic.</li>
+  </ol>
+
+  <h2>Where the credit burn rates come from</h2>
+  <ul>
+    <li><strong>Published</strong> — Luma (per model and resolution), Runway (seconds per plan card), Hailuo (dollars per second), ElevenLabs (credits per character/minute), Suno (10 credits per generation).</li>
+    <li><strong>Measured</strong> — Higgsfield, Dreamina and Kling: generated on a real paid account and the credit drop and KRW charge recorded (3 and 12 December 2026). The date and plan are shown next to each figure.</li>
+    <li><strong>Not confirmed</strong> — where nothing public exists, the cell stays empty rather than being estimated.</li>
+  </ul>
+
+  <h2>Update cycle</h2>
+  <p>A collection job runs daily at 06:00 KST: FX from a public API, plus each vendor's pricing page response and price keywords. A changed page is logged as a change event and reviewed before the data is edited.</p>
+
+  <h2>What this site does not guarantee</h2>
+  <ul>
+    <li>Prices and credit burn rates change without notice. The checkout screen always wins.</li>
+    <li>One second of one model is not one second of another. Rankings are a price signal, not a quality ranking.</li>
+    <li>A promo banner may outlive its terms. Confirm in the app before paying.</li>
+    <li>Vendor terms govern refunds and cancellation; each tool page links its source.</li>
+  </ul>
+
+  <h2>Affiliate disclosure</h2>
+  <p>This site is built to earn affiliate commission. No affiliate links are connected yet; when they are, the affected page and table will say so.</p>
+
+  <h2>Data history</h2>
+  <p>Daily FX and page snapshots are stored by date in the repository's <code>data/history/</code>. {% if hist %}<span class="small muted">Latest snapshot: {{ hist.date }} · 1 USD = {{ hist.fx.usd_krw|won(2) }} KRW · {{ hist.changed_tools|length }} changes</span>{% endif %}</p>
+</section>
+{% endblock %}

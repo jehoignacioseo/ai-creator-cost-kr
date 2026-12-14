@@ -1,10 +1,13 @@
 # AI 크리에이터 원가표 (ai-creator-cost-kr)
 
 한국 크리에이터를 위한 **AI 영상·음악 툴 1초당·1곡당 원가** 비교 사이트입니다.
-달러 요금제를 원화로 바꾸고 부가세 10%를 더한 **실결제 참고가**로 비교합니다.
+달러 요금제를 원화로 바꾸고 부가세 10%를 더한 **실결제 참고가**로 비교하고,
+상단 통화 버튼으로 **USD · EUR · JPY · CNY** 로 즉시 바꿔 볼 수 있습니다.
+영문 사이트(`/en/`)는 같은 데이터를 부가세 제외 표시가로 보여 줍니다.
 
-- 사이트: `dist/` (정적 HTML)
-- 데이터: `data/tools/*.json` (툴 10개) · `data/history/YYYY-MM-DD.json` (일일 스냅샷)
+- 라이브: https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev
+- 사이트: `dist/` (정적 HTML) — 한국어 21쪽 + 영문 21쪽
+- 데이터: `data/tools/*.json` (툴 10개) · `data/compare.json` (1:1 비교 정의) · `data/i18n/en.json` (영문 문구) · `data/history/YYYY-MM-DD.json` (일일 스냅샷)
 - 자동화: 매일 06:00 KST에 `scripts/fetch.py` → `scripts/build.py` → 커밋·푸시
 
 ## 수록 툴 (10)
@@ -21,6 +24,36 @@
 | 음악 | Suno | 1곡 |
 | 음악 | ElevenLabs Music | 3분 곡 1곡 |
 | 음악 | LANDR | WAV 마스터 1곡 |
+
+## 페이지 구성
+
+| 경로 | 내용 |
+|---|---|
+| `/` · `/en/` | 대시보드 — 영상 1초·음악 1곡 원가 순위, 특가, 비교 카드, FAQ |
+| `/tools/{slug}/` · `/en/tools/{slug}/` | 플랜표, 단위 원가표, 무료·워터마크·상업적 이용, 환불, FAQ |
+| `/compare/` · `/en/compare/` | 1:1 비교 허브 |
+| `/compare/{a}-vs-{b}/` | 같은 설정·같은 부가세 기준의 맞대결 + 시나리오 금액(5초·10초·60초/1·10·30곡) |
+| `/refunds/` · `/en/refunds/` | 환불·해지 조건 한눈에 |
+| `/about/` · `/en/about/` | 계산식과 한계 |
+
+비교 페이지는 `data/compare.json` 의 `pairs` 배열에 항목 하나를 추가하면
+HTML·사이트맵·내부 링크가 자동으로 생성됩니다.
+`a`·`b` 에는 툴 slug와 그 툴의 `metrics[].key` 를 적습니다.
+
+## 다통화·부가세 처리
+
+- 모든 금액은 서버에서 **KRW(부가세 10% 포함)** 로 계산해 `data-krw` 속성에 담습니다.
+- JS(`assets/app.js`)가 페이지의 `.money` 를 읽어 선택한 통화로 다시 그립니다.
+- KRW는 부가세 포함, 그 밖의 통화는 `KRW ÷ 1.1 ÷ 환율 × 통화환율` = 각 사 **표시가(부가세 제외)**.
+- 환율은 `data/meta.json` 의 `fx.usd_krw` 와 `fx.rates`(USD 기준 EUR·JPY·CNY)를 씁니다.
+- JS가 없으면 원화 그대로 보이고, 영문 페이지는 서버에서 USD로 미리 그립니다.
+
+## 검색 최적화
+
+- 페이지마다 `title`·`meta description`·Open Graph·Twitter Card·`canonical`
+- `hreflang` ko/en/x-default, `sitemap.xml` 에 한국어·영문 URL과 `xhtml:link` 대체 링크
+- JSON-LD: `WebSite`, `SoftwareApplication`(툴별 플랜 Offer), `FAQPage`(홈·툴), `BreadcrumbList`, `ItemList`
+- OG 이미지: `static/og.png` (1200×630)
 
 ## 데이터 원칙
 

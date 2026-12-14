@@ -1,7 +1,22 @@
 {% extends "base.html" %}
-{% set page_path = "" %}
 {% block title %}{{ meta.site_name }} — AI 영상·음악 툴 1초당·1곡당 원가 비교({{ today }}){% endblock %}
-{% block description %}{{ meta.site_tagline }}. 오늘 환율 {{ fx|won(2) }}원, 부가세 포함 실결제 참고가로 비교합니다.{% endblock %}
+{% block description %}{{ meta.site_tagline }}. 오늘 환율 {{ fx|won(2) }}원 기준, 부가세 포함 실결제 참고가를 원·달러·유로·엔·위안으로 함께 봅니다.{% endblock %}
+{% block head_extra %}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "1초당 원가는 어떻게 계산하나요?",
+     "acceptedAnswer": {"@type": "Answer", "text": "플랜 가격을 월 크레딧으로 나눠 크레딧당 원가를 구하고, 모델별 초당 크레딧 차감량을 곱합니다. 달러 요금제는 환율과 부가세 10%를 더해 실제 카드 청구액에 가깝게 맞췄습니다."}},
+    {"@type": "Question", "name": "왜 제 카드 청구서와 금액이 다른가요?",
+     "acceptedAnswer": {"@type": "Answer", "text": "환율은 조회 시점 값이고, 카드사 해외이용 수수료와 결제 시점 환율이 따로 붙습니다. 부가세율도 나라·상품에 따라 다릅니다."}},
+    {"@type": "Question", "name": "크레딧이 많은 툴이 더 싼가요?",
+     "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 같은 3,000크레딧이라도 1초에 7크레딧을 쓰는 툴과 20크레딧을 쓰는 툴은 원가가 3배 차이 납니다. 그래서 크레딧 수가 아니라 초당·곡당 원가로 비교합니다."}},
+    {"@type": "Question", "name": "다른 통화로 보려면?",
+     "acceptedAnswer": {"@type": "Answer", "text": "상단 통화 버튼에서 USD·EUR·JPY·CNY를 고르면 모든 금액이 그 통화로 바뀝니다. 원화는 부가세 10% 포함, 다른 통화는 부가세를 뺀 각 사 표시가 기준입니다."}}
+  ]
+} | tojson }}</script>
+{% endblock %}
 
 {% block content %}
 <section class="hero">
@@ -9,12 +24,25 @@
     <p class="kicker">한국 크리에이터용 · {{ today }} 기준</p>
     <h1>이번 달 카드값으로 계산한<br>AI 영상·음악 툴 <em>1초·1곡 원가</em></h1>
     <p class="lead">달러 요금제를 원화로 바꾸고 부가세 {{ vat_pct }}%를 더한 <strong>실결제 참고가</strong>입니다.
-      크레딧이 몇 개인지가 아니라, <strong>1초를 만드는 데 몇 원</strong>이 드는지를 봅니다.</p>
+      크레딧이 몇 개인지가 아니라, <strong>1초를 만드는 데 몇 원</strong>이 드는지를 봅니다.
+      상단 통화 버튼으로 달러·유로·엔·위안으로 바꿔 볼 수 있습니다.</p>
     <ul class="hero-facts">
-      <li><span>오늘 환율</span><strong>1 USD = {{ fx|won(2) }}원</strong></li>
-      <li><span>부가세</span><strong>{{ vat_pct }}% 포함</strong></li>
-      <li><span>비교 툴</span><strong>{{ tools|length }}개</strong></li>
-      <li><span>최저 영상 단가</span><strong>{% if per_second and per_second[0].cheapest %}{{ won(per_second[0].cheapest.cost) }}원/초{% endif %}</strong></li>
+      <li class="hero-answer">
+        <span>가장 싼 영상 1초</span>
+        {% if per_second and per_second[0].cheapest %}
+        <strong>{{ money(per_second[0].cheapest.cost) }}<em>/초</em></strong>
+        <a href="/tools/{{ per_second[0].slug }}/">{{ per_second[0].name }} · {{ per_second[0].cheapest.plan }} →</a>
+        {% endif %}
+      </li>
+      <li class="hero-answer">
+        <span>가장 싼 노래 1곡</span>
+        {% if per_song and per_song[0].cheapest %}
+        <strong>{{ money(per_song[0].cheapest.cost) }}<em>/곡</em></strong>
+        <a href="/tools/{{ per_song[0].slug }}/">{{ per_song[0].name }} · {{ per_song[0].cheapest.plan }} →</a>
+        {% endif %}
+      </li>
+      <li><span>오늘 환율</span><strong>1 USD = {{ fx|won(2) }}원</strong><em class="ha-note">{{ tools|length }}개 툴 · 부가세 {{ vat_pct }}% 포함</em></li>
+      <li><span>내 통화로 보기</span><strong>₩ · $ · € · ¥</strong><em class="ha-note">위 통화 버튼을 누르면 전부 바뀝니다</em></li>
     </ul>
   </div>
 </section>
@@ -67,15 +95,15 @@
           <td>{{ c.plan if c else '—' }}</td>
           <td class="small muted">{{ c.basis if c else '—' }}</td>
           <td class="small">{{ c.label if c else '—' }}</td>
-          <td class="num strong" data-v="{{ c.cost if c else '' }}">{{ won(c.cost) if c else '—' }}</td>
-          <td class="num muted" data-v="{{ (c.cost / (1 + vat)) if c else '' }}">{{ won(c.cost / (1 + vat)) if c else '—' }}</td>
-          <td class="num small" data-v="{{ t.entry.cost if t.entry else '' }}">{% if t.entry %}{{ won(t.entry.cost) }}<br><small class="muted">{{ t.entry.plan }}·{{ t.entry.basis }}</small>{% endif %}</td>
+          <td class="num strong" data-v="{{ c.cost if c else '' }}">{{ money(c.cost) if c else '—' }}</td>
+          <td class="num muted" data-v="{{ (c.cost / (1 + vat)) if c else '' }}">{{ money(c.cost / (1 + vat)) if c else '—' }}</td>
+          <td class="num small" data-v="{{ t.entry.cost if t.entry else '' }}">{% if t.entry %}{{ money(t.entry.cost) }}<br><small class="muted">{{ t.entry.plan }}·{{ t.entry.basis }}</small>{% endif %}</td>
         </tr>
       {% endfor %}
       </tbody>
     </table>
   </div>
-  <p class="note">※ 드리미나는 원화 결제라 환율을 곱하지 않고, 원화 결제액을 그대로 씁니다. Kling·드리미나·Higgsfield의 초당 크레딧은 <strong>실제 계정에서 생성해 확인한 차감량</strong>입니다(추정 아님). Luma·Runway·Hailuo는 각 사가 공식 페이지에 공개한 크레딧/초 또는 초당 달러를 그대로 환산했습니다. 이 순위는 <strong>정기 구독</strong>만 비교합니다 — 드리미나처럼 대량 크레딧 충전(빌드 301,500크레딧 · ₩604,311)이 훨씬 싼 툴은 툴 페이지에 충전 단가를 따로 적었습니다(720p 58원/초).</p>
+  <p class="note">※ 드리미나는 원화 결제라 환율을 곱하지 않고, 원화 결제액을 그대로 씁니다. Kling·드리미나·Higgsfield의 초당 크레딧은 <strong>실제 계정에서 생성해 확인한 차감량</strong>입니다(추정 아님). Luma·Runway·Hailuo는 각 사가 공식 페이지에 공개한 크레딧/초 또는 초당 달러를 그대로 환산했습니다. 이 순위는 <strong>정기 구독</strong>만 비교합니다 — 드리미나처럼 대량 크레딧 충전이 훨씬 싼 툴은 툴 페이지에 충전 단가를 따로 적었습니다(720p 58원/초).</p>
 </section>
 
 {% if audio %}
@@ -95,7 +123,7 @@
           <td>{{ c.plan if c else '—' }}</td>
           <td class="small muted">{{ c.basis if c else '—' }}</td>
           <td class="small">{{ c.label if c else '—' }}</td>
-          <td class="num strong" data-v="{{ c.cost if c else '' }}">{{ won(c.cost) if c else '—' }}</td>
+          <td class="num strong" data-v="{{ c.cost if c else '' }}">{{ money(c.cost) if c else '—' }}</td>
           <td class="num small muted">{{ c.unit if c else '' }}</td>
         </tr>
       {% endfor %}
@@ -125,8 +153,8 @@
           <td>{{ c.plan if c else '—' }}</td>
           <td class="small muted">{{ c.basis if c else '—' }}</td>
           <td class="small">{{ c.label if c else '—' }}</td>
-          <td class="num strong" data-v="{{ c.cost if c else '' }}">{{ won(c.cost) if c else '—' }}</td>
-          <td class="num small" data-v="{{ t.entry.cost if t.entry else '' }}">{% if t.entry %}{{ won(t.entry.cost) }}<br><small class="muted">{{ t.entry.plan }}·{{ t.entry.basis }}</small>{% endif %}</td>
+          <td class="num strong" data-v="{{ c.cost if c else '' }}">{{ money(c.cost) if c else '—' }}</td>
+          <td class="num small" data-v="{{ t.entry.cost if t.entry else '' }}">{% if t.entry %}{{ money(t.entry.cost) }}<br><small class="muted">{{ t.entry.plan }}·{{ t.entry.basis }}</small>{% endif %}</td>
           <td class="small muted">
             {% if t.slug == 'suno' %}Pro 다운로드 한도 20곡/월
             {% elif t.slug == 'landr' %}WAV 마스터 한도 기준 · MP3는 무제한
@@ -139,10 +167,35 @@
   </div>
 </section>
 
+{% if compares %}
+<section class="wrap section" id="compare">
+  <div class="sec-head">
+    <h2>자주 찾는 1:1 비교</h2>
+    <p class="small">“A랑 B 중에 뭐가 싸냐”에 숫자로 답하는 페이지입니다. 플랜 구조·환불 조건까지 같이 비교합니다. <a href="/compare/">전체 비교 보기 →</a></p>
+  </div>
+  <div class="card-grid">
+    {% for c in compares[:6] %}
+    <a class="card" href="/compare/{{ c.slug }}/">
+      <div class="card-top">
+        <span class="tag {{ 'tag-video' if c.category == 'video' else 'tag-music' }}">{{ c.category_label }}</span>
+        <span class="small muted">{{ c.unit }} 기준</span>
+      </div>
+      <h3>{{ c.a.alias or c.a.tool.name }} vs {{ c.b.alias or c.b.tool.name }}</h3>
+      <p class="card-desc">{{ c.headline }}</p>
+      <div class="card-foot">
+        <span class="price">{{ money(c.a.best.best) }}<small>/{{ c.unit }}</small></span>
+        <span class="small muted">vs {{ money(c.b.best.best) }}/{{ c.unit }}</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
 <section class="wrap section" id="tools">
   <div class="sec-head">
     <h2>툴 {{ tools|length }}개 한눈에</h2>
-    <p class="small">카드를 누르면 플랜별 원가표·환불 조건·공식 링크가 나옵니다.</p>
+    <p class="small">카드를 누르면 플랜별 원가표·환불 조건·무료 체험·자주 묻는 질문이 나옵니다.</p>
   </div>
   <div class="card-grid">
     {% for t in tools %}
@@ -155,7 +208,7 @@
       <p class="card-desc">{{ t.tagline }}</p>
       <div class="card-foot">
         {% if t.cheapest %}
-        <span class="price">{{ won(t.cheapest.cost) }}원<small>/{{ t.cheapest.unit }}</small></span>
+        <span class="price">{{ money(t.cheapest.cost) }}<small>/{{ t.cheapest.unit }}</small></span>
         <span class="small muted">{{ t.cheapest.plan }}</span>
         {% endif %}
       </div>
@@ -172,6 +225,20 @@
       <li><strong>부가세를 빼고 비교하면 실제 카드값과 어긋납니다.</strong> 해외 SaaS 결제에는 부가세 10%가 붙는 경우가 많아 두 값을 같이 적었습니다.</li>
       <li><strong>첫 달 특가는 다음 달에 사라집니다.</strong> 표의 ‘월 결제’는 특가가 끝난 정상 요금이고, 첫 달 금액은 각 툴 페이지에 따로 적었습니다.</li>
     </ol>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="sec-head"><h2>자주 묻는 질문</h2></div>
+  <div class="faq">
+    <details open><summary>1초당 원가는 어떻게 계산하나요?</summary>
+      <p>플랜 가격을 월 크레딧으로 나눠 <strong>크레딧당 원가</strong>를 구하고, 모델별 초당 크레딧 차감량을 곱합니다. 달러 요금제는 환율과 부가세 {{ vat_pct }}%를 더해 실제 카드 청구액에 가깝게 맞췄습니다.</p></details>
+    <details><summary>왜 제 카드 청구서와 금액이 다른가요?</summary>
+      <p>환율은 조회 시점 값이고, 카드사 해외이용 수수료와 결제 시점 환율이 따로 붙습니다. 부가세율도 나라·상품에 따라 다릅니다. 결제 화면의 금액이 항상 우선입니다.</p></details>
+    <details><summary>크레딧이 많은 툴이 더 싼가요?</summary>
+      <p>아닙니다. 같은 3,000크레딧이라도 1초에 7크레딧을 쓰는 툴과 20크레딧을 쓰는 툴은 원가가 3배 차이 납니다. 그래서 크레딧 수가 아니라 초당·곡당 원가로 비교합니다.</p></details>
+    <details><summary>다른 통화로 보려면?</summary>
+      <p>상단 통화 버튼에서 USD·EUR·JPY·CNY를 고르면 모든 금액이 그 통화로 바뀝니다. 원화는 부가세 {{ vat_pct }}% 포함, 다른 통화는 부가세를 뺀 각 사 표시가 기준입니다.</p></details>
   </div>
 </section>
 {% endblock %}

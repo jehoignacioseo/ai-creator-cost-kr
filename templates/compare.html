@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+{% block title %}{{ c.a.alias or c.a.tool.name }} vs {{ c.b.alias or c.b.tool.name }} 원가 비교 — 1{{ c.unit }}당 얼마? ({{ today }}){% endblock %}
+{% block description %}{{ c.meta_description }}{% endblock %}
+{% block head_extra %}
+<script type="application/ld+json">{{ ld | tojson }}</script>
+{% endblock %}
+
+{% block content %}
+<nav class="crumb wrap small"><a href="/">홈</a> <span>/</span> <a href="/compare/">1:1 비교</a> <span>/</span> {{ c.a.short }} vs {{ c.b.short }}</nav>
+
+<section class="wrap tool-head vs-head">
+  <div>
+    <div class="head-tags">
+      <span class="tag {{ 'tag-video' if c.category == 'video' else 'tag-music' }}">{{ c.category_label }}</span>
+      <span class="tag tag-plain">기준일 {{ today }}</span>
+      {% if c.same_model %}<span class="tag tag-plain">같은 모델 · {{ c.same_model }}</span>{% endif %}
+    </div>
+    <h1>{{ c.a.alias or c.a.tool.name }} vs {{ c.b.alias or c.b.tool.name }}</h1>
+    <p class="lead">{{ c.headline }}</p>
+    <p class="small muted">{{ c.a.tool.name }}({{ c.a.tool.provider }}) · {{ c.b.tool.name }}({{ c.b.tool.provider }}) — 부가세 {{ vat_pct }}% 포함, 1 USD = {{ fx|won(2) }}원 기준</p>
+  </div>
+  <aside class="keyfact">
+    {% if c.verdict %}
+    <p class="kf-label">{{ c.verdict.winner.alias or c.verdict.winner.tool.name }}가 더 쌈</p>
+    <p class="kf-value">{{ money(c.verdict.winner_cost) }}<small>/{{ c.unit }}</small></p>
+    <p class="small">{{ c.verdict.winner.best.plan }} · {{ c.verdict.winner.best.basis }} 결제</p>
+    <p class="small muted">{{ c.verdict.loser.alias or c.verdict.loser.tool.name }} {{ money(c.verdict.loser_cost) }}/{{ c.unit }}보다 약 {{ c.verdict.ratio }}배 저렴</p>
+    {% endif %}
+  </aside>
+</section>
+
+{% if c.verdict %}
+<section class="wrap section">
+  <div class="verdict">
+    <p class="verdict-line">
+      {{ c.a.short }} <strong>{{ money(c.a.best.best) }}/{{ c.unit }}</strong>
+      <span class="vs">vs</span>
+      {{ c.b.short }} <strong>{{ money(c.b.best.best) }}/{{ c.unit }}</strong>
+    </p>
+    <p class="small">
+      가장 싼 정기 구독 조합 기준입니다. {{ c.unit }}당 {{ money(c.verdict.diff) }} 차이이고,
+      {{ c.verdict.winner.short }} 쪽이 약 {{ c.verdict.ratio }}배 쌉니다.
+    </p>
+    {% if c.verdict.pack_note %}<p class="small muted">{{ c.verdict.pack_note }}</p>{% endif %}
+  </div>
+</section>
+{% endif %}
+
+<section class="wrap section">
+  <h2>한눈에 비교</h2>
+  <p class="small">숫자는 모두 부가세 {{ vat_pct }}%를 더한 원화 참고가입니다(통화 버튼으로 다른 통화 전환). ‘가장 싼 조합’은 그 툴에서 그 설정을 가장 싸게 쓸 수 있는 플랜입니다.</p>
+  <div class="table-scroll">
+    <table class="vs">
+      <thead>
+        <tr><th>항목</th><th class="num">{{ c.a.short }}</th><th class="num">{{ c.b.short }}</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="strong">기준 설정</td><td>{{ c.a.metric.label }}</td><td>{{ c.b.metric.label }}</td></tr>
+        <tr><td class="strong">원/{{ c.unit }}</td>
+          <td class="num strong">{{ money(c.a.best.best) }}</td>
+          <td class="num strong">{{ money(c.b.best.best) }}</td></tr>
+        <tr><td class="strong">가장 싼 조합</td>
+          <td>{{ c.a.best.plan }} · {{ c.a.best.basis }} 결제</td>
+          <td>{{ c.b.best.plan }} · {{ c.b.best.basis }} 결제</td></tr>
+        <tr><td class="strong">그 플랜의 월 요금</td>
+          <td class="num" data-v="{{ c.a.best.plan_obj.month_krw or '' }}">{{ money(c.a.best.plan_obj.month_krw or c.a.best.plan_obj.krw_total) }}{% if c.a.best.plan_obj.krw_total %} <small class="muted">1회</small>{% endif %}</td>
+          <td class="num" data-v="{{ c.b.best.plan_obj.month_krw or '' }}">{{ money(c.b.best.plan_obj.month_krw or c.b.best.plan_obj.krw_total) }}{% if c.b.best.plan_obj.krw_total %} <small class="muted">1회</small>{% endif %}</td></tr>
+        <tr><td class="strong">입문 플랜 원/{{ c.unit }}</td>
+          <td class="num">{% if c.a.entry %}{{ money(c.a.entry.best) }} <small class="muted">{{ c.a.entry.plan }}</small>{% else %}—{% endif %}</td>
+          <td class="num">{% if c.b.entry %}{{ money(c.b.entry.best) }} <small class="muted">{{ c.b.entry.plan }}</small>{% else %}—{% endif %}</td></tr>
+        {% if c.a.alt or c.b.alt %}
+        <tr><td class="strong">다른 설정</td>
+          <td>{% if c.a.alt %}{{ c.a.alt.label }} <strong>{{ money(c.a.alt.cost) }}</strong>{% else %}—{% endif %}</td>
+          <td>{% if c.b.alt %}{{ c.b.alt.label }} <strong>{{ money(c.b.alt.cost) }}</strong>{% else %}—{% endif %}</td></tr>
+        {% endif %}
+        <tr><td class="strong">결제 통화</td>
+          <td>{{ '원화 결제 — 환율 영향 없음' if c.a.tool.currency_native == 'KRW' else '달러 결제 — 환율·해외결제 수수료 영향' }}</td>
+          <td>{{ '원화 결제 — 환율 영향 없음' if c.b.tool.currency_native == 'KRW' else '달러 결제 — 환율·해외결제 수수료 영향' }}</td></tr>
+        <tr><td class="strong">무료 플랜</td>
+          <td>{{ c.a.free or '없음' }}</td>
+          <td>{{ c.b.free or '없음' }}</td></tr>
+        <tr><td class="strong">크레딧 이월</td>
+          <td>{{ c.a.tool.refund.credit_rollover }}</td>
+          <td>{{ c.b.tool.refund.credit_rollover }}</td></tr>
+        <tr><td class="strong">해지 후</td>
+          <td>{{ c.a.tool.refund.after_cancel }}</td>
+          <td>{{ c.b.tool.refund.after_cancel }}</td></tr>
+        <tr><td class="strong">환불</td>
+          <td>{{ c.a.tool.refund.refund_policy }}</td>
+          <td>{{ c.b.tool.refund.refund_policy }}</td></tr>
+        <tr><td class="strong">제휴(어필리에이트)</td>
+          <td>{{ c.a.tool.affiliate.rate }}</td>
+          <td>{{ c.b.tool.affiliate.rate }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">{% for s in [c.a, c.b] %}{{ s.tool.name }} — {{ s.note }} {% endfor %}각 툴의 전체 플랜·다른 모델 단가는 <a href="/tools/{{ c.a.tool.slug }}/">{{ c.a.tool.name }}</a>·<a href="/tools/{{ c.b.tool.slug }}/">{{ c.b.tool.name }}</a> 페이지에 있습니다.</p>
+</section>
+
+<section class="wrap section">
+  <h2>이만큼 만들면 얼마?</h2>
+  <p class="small">‘가장 싼 조합’ 단가로 계산한 금액입니다. 실제로는 실패한 생성도 크레딧이 나가므로 이보다 비쌉니다.</p>
+  <div class="table-scroll">
+    <table class="vs">
+      <thead><tr><th>만드는 양</th><th class="num">{{ c.a.short }}</th><th class="num">{{ c.b.short }}</th><th class="num">차이</th></tr></thead>
+      <tbody>
+      {% for r in c.scenarios %}
+        <tr>
+          <td class="strong">{{ r.label }}</td>
+          <td class="num" data-v="{{ r.a }}">{{ money(r.a) }}</td>
+          <td class="num" data-v="{{ r.b }}">{{ money(r.b) }}</td>
+          <td class="num {{ 'muted' if r.diff < 0 else '' }}" data-v="{{ r.diff }}">{% if r.diff > 0 %}+{% endif %}{{ money(r.diff) }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if c.budget %}
+  <p class="note">월 {{ money(c.budget.krw) }}을 쓴다면 — {{ c.a.short }} 약 {{ c.budget.a }} · {{ c.b.short }} 약 {{ c.budget.b }}. 최저 단가가 나오는 최상위 플랜을 쓴다고 가정한 계산입니다.</p>
+  {% endif %}
+</section>
+
+<section class="wrap section two-col">
+  <div>
+    <h2><a href="/tools/{{ c.a.tool.slug }}/">{{ c.a.tool.name }}</a> 요금제</h2>
+    <div class="table-scroll">
+      <table class="plans">
+        <thead><tr><th>플랜</th><th class="num">월 결제</th><th class="num">크레딧</th><th class="num">원/{{ c.unit }}</th></tr></thead>
+        <tbody>
+        {% for cell in c.a.cells %}
+          <tr>
+            <td class="strong">{{ cell.plan }}</td>
+            <td class="num">{% if cell.plan_obj.month_krw %}{{ money(cell.plan_obj.month_krw) }}{% elif cell.plan_obj.krw_total %}<span class="small">1회 {{ money(cell.plan_obj.krw_total) }}</span>{% else %}—{% endif %}</td>
+            <td class="num small">{% if cell.plan_obj.credits_month %}{{ '{:,}'.format(cell.plan_obj.credits_month) }}{% elif cell.plan_obj.credits_total %}{{ '{:,}'.format(cell.plan_obj.credits_total) }}{% else %}—{% endif %}</td>
+            <td class="num">{% if cell.best %}{{ money(cell.best) }} <small class="muted">{{ cell.basis }}</small>{% else %}—{% endif %}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div>
+    <h2><a href="/tools/{{ c.b.tool.slug }}/">{{ c.b.tool.name }}</a> 요금제</h2>
+    <div class="table-scroll">
+      <table class="plans">
+        <thead><tr><th>플랜</th><th class="num">월 결제</th><th class="num">크레딧</th><th class="num">원/{{ c.unit }}</th></tr></thead>
+        <tbody>
+        {% for cell in c.b.cells %}
+          <tr>
+            <td class="strong">{{ cell.plan }}</td>
+            <td class="num">{% if cell.plan_obj.month_krw %}{{ money(cell.plan_obj.month_krw) }}{% elif cell.plan_obj.krw_total %}<span class="small">1회 {{ money(cell.plan_obj.krw_total) }}</span>{% else %}—{% endif %}</td>
+            <td class="num small">{% if cell.plan_obj.credits_month %}{{ '{:,}'.format(cell.plan_obj.credits_month) }}{% elif cell.plan_obj.credits_total %}{{ '{:,}'.format(cell.plan_obj.credits_total) }}{% else %}—{% endif %}</td>
+            <td class="num">{% if cell.best %}{{ money(cell.best) }} <small class="muted">{{ cell.basis }}</small>{% else %}—{% endif %}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section two-col">
+  <div>
+    <h2>{{ c.a.short }} 특가</h2>
+    {% if c.a.live_promos %}
+    <ul class="list">
+      {% for p in c.a.live_promos %}<li><span class="tag {{ 'tag-live' if p.status == 'live' else 'tag-mid' }}">{{ '진행 중' if p.status == 'live' else '문구 확인' }}</span> {{ p.text }} <span class="small muted">종료 {{ p.ends }}</span></li>{% endfor %}
+    </ul>
+    {% else %}<p class="small muted">확인된 특가 없음</p>{% endif %}
+  </div>
+  <div>
+    <h2>{{ c.b.short }} 특가</h2>
+    {% if c.b.live_promos %}
+    <ul class="list">
+      {% for p in c.b.live_promos %}<li><span class="tag {{ 'tag-live' if p.status == 'live' else 'tag-mid' }}">{{ '진행 중' if p.status == 'live' else '문구 확인' }}</span> {{ p.text }} <span class="small muted">종료 {{ p.ends }}</span></li>{% endfor %}
+    </ul>
+    {% else %}<p class="small muted">확인된 특가 없음</p>{% endif %}
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2>어떻게 고를까</h2>
+  <ul class="list plain">
+    {% for line in c.editorial %}<li>{{ line }}</li>{% endfor %}
+  </ul>
+  <p class="note">가격은 조회 시점 기준이고, 결제 화면의 금액이 항상 우선입니다. 모델·해상도가 다른 비교는 ‘가격 신호’로만 읽어 주세요.</p>
+</section>
+
+{% if c.related %}
+<section class="wrap section">
+  <h2>다른 비교</h2>
+  <ul class="list plain">
+    {% for r in c.related %}<li><a href="/compare/{{ r.slug }}/">{{ r.title }}</a> <span class="small muted">— {{ r.mini }}</span></li>{% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}

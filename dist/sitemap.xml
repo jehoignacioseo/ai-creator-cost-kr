@@ -1,16 +1,298 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ai-creator-cost-kr.pages.dev/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ai-creator-cost-kr.pages.dev/refunds/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ai-creator-cost-kr.pages.dev/about/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ai-creator-cost-kr.pages.dev/tools/dreamina/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ai-creator-cost-kr.pages.dev/tools/elevenlabs-music/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ai-creator-cost-kr.pages.dev/tools/elevenlabs/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ai-creator-cost-kr.pages.dev/tools/hailuo/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ai-creator-cost-kr.pages.dev/tools/higgsfield/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ai-creator-cost-kr.pages.dev/tools/kling/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ai-creator-cost-kr.pages.dev/tools/landr/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ai-creator-cost-kr.pages.dev/tools/luma/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ai-creator-cost-kr.pages.dev/tools/runway/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ai-creator-cost-kr.pages.dev/tools/suno/</loc><lastmod>2026-12-14</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/compare/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/refunds/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/refunds/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/refunds/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/refunds/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/refunds/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/refunds/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/refunds/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/refunds/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/about/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/about/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/about/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/about/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/dreamina/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/dreamina/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/tools/dreamina/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/dreamina/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/tools/dreamina/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/dreamina/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/tools/dreamina/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/dreamina/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/elevenlabs-music/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/elevenlabs-music/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/tools/elevenlabs-music/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/elevenlabs-music/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/tools/elevenlabs-music/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/elevenlabs-music/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/tools/elevenlabs-music/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/elevenlabs-music/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/elevenlabs/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/elevenlabs/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/tools/elevenlabs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/elevenlabs/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/tools/elevenlabs/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/elevenlabs/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/tools/elevenlabs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/elevenlabs/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/hailuo/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/hailuo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/tools/hailuo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/hailuo/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/tools/hailuo/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/hailuo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/tools/hailuo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/hailuo/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/higgsfield/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/higgsfield/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/tools/higgsfield/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/higgsfield/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/tools/higgsfield/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/higgsfield/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/tools/higgsfield/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/higgsfield/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/kling/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/kling/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/tools/kling/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/kling/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/tools/kling/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/kling/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/tools/kling/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/kling/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/landr/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/landr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/tools/landr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/landr/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/tools/landr/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/landr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/tools/landr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/landr/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/luma/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/luma/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/tools/luma/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/luma/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/tools/luma/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/luma/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/tools/luma/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/luma/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/runway/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/runway/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/tools/runway/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/runway/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/tools/runway/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/runway/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/tools/runway/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/runway/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/suno/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/suno/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/tools/suno/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/suno/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/tools/suno/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/suno/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/tools/suno/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/tools/suno/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/higgsfield-vs-dreamina/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/higgsfield-vs-dreamina/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/compare/higgsfield-vs-dreamina/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/higgsfield-vs-dreamina/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/compare/higgsfield-vs-dreamina/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/higgsfield-vs-dreamina/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/compare/higgsfield-vs-dreamina/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/higgsfield-vs-dreamina/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/luma-vs-hailuo/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/luma-vs-hailuo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/compare/luma-vs-hailuo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/luma-vs-hailuo/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/compare/luma-vs-hailuo/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/luma-vs-hailuo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/compare/luma-vs-hailuo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/luma-vs-hailuo/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/kling-vs-runway/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/kling-vs-runway/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/compare/kling-vs-runway/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/kling-vs-runway/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/compare/kling-vs-runway/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/kling-vs-runway/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/compare/kling-vs-runway/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/kling-vs-runway/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/suno-vs-elevenlabs-music/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/suno-vs-elevenlabs-music/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/compare/suno-vs-elevenlabs-music/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/suno-vs-elevenlabs-music/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/compare/suno-vs-elevenlabs-music/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/suno-vs-elevenlabs-music/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/compare/suno-vs-elevenlabs-music/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/suno-vs-elevenlabs-music/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/dreamina-vs-kling/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/dreamina-vs-kling/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/compare/dreamina-vs-kling/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/dreamina-vs-kling/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/compare/dreamina-vs-kling/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/dreamina-vs-kling/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/compare/dreamina-vs-kling/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/dreamina-vs-kling/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/luma-vs-runway/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/luma-vs-runway/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/compare/luma-vs-runway/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/luma-vs-runway/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/compare/luma-vs-runway/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/luma-vs-runway/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/compare/luma-vs-runway/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/luma-vs-runway/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/higgsfield-vs-kling/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/higgsfield-vs-kling/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/compare/higgsfield-vs-kling/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/higgsfield-vs-kling/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/compare/higgsfield-vs-kling/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/higgsfield-vs-kling/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/en/compare/higgsfield-vs-kling/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ai-creator-cost-kr.jeho-ignacio-seo.workers.dev/compare/higgsfield-vs-kling/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
 </urlset>

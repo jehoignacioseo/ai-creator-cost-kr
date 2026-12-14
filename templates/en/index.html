@@ -1,0 +1,197 @@
+{% extends "en/base.html" %}
+{% block title %}AI video &amp; music tool pricing — cost per second, per song ({{ today }}){% endblock %}
+{% block description %}Real cost of AI video and music tools per second and per song: plan tables, credit burn rates, VAT, refund terms, in USD, EUR, JPY, CNY and KRW. Updated {{ today }}.{% endblock %}
+{% block head_extra %}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "How is the cost per second calculated?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Plan price divided by monthly credits gives a cost per credit; multiply that by the credits a model burns for one second of video. Dollar plans are converted at the daily rate and, for the KRW column, 10% Korean VAT is added."}},
+    {"@type": "Question", "name": "Why is my card charge different from these numbers?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Exchange rates move daily, card issuers add a foreign transaction fee, and VAT depends on your country. The checkout screen always wins."}},
+    {"@type": "Question", "name": "Does a plan with more credits mean a cheaper tool?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. 3,000 credits burn at 7 credits per second in one tool and 20 in another, which triples the real cost. That is why everything here is priced per second or per song."}},
+    {"@type": "Question", "name": "Which currency should I read?",
+     "acceptedAnswer": {"@type": "Answer", "text": "KRW figures include 10% Korean VAT, the amount a Korean card is charged. USD, EUR, JPY and CNY show the vendor's list price without that VAT."}}
+  ]
+} | tojson }}</script>
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">Video &amp; music AI · updated {{ today }}</p>
+    <h1>What AI video and music tools<br>actually cost <em>per second</em> and <em>per song</em></h1>
+    <p class="lead">Credit counts hide the price. Every tool here is converted to <strong>cost per second of video</strong> or
+      <strong>cost per finished song</strong>, then shown in USD, EUR, JPY, CNY and KRW.
+      Korean won figures include 10% VAT — what a Korean card is actually charged.</p>
+    <ul class="hero-facts">
+      <li class="hero-answer">
+        <span>Cheapest video, per second</span>
+        {% if per_second and per_second[0].cheapest %}
+        <strong>{{ per_second[0].cheapest.cost|money_usd }}<em>/sec</em></strong>
+        <a href="/en/tools/{{ per_second[0].slug }}/">{{ per_second[0].display_name }} · {{ per_second[0].cheapest.plan }} →</a>
+        {% endif %}
+      </li>
+      <li class="hero-answer">
+        <span>Cheapest song</span>
+        {% if per_song and per_song[0].cheapest %}
+        <strong>{{ per_song[0].cheapest.cost|money_usd }}<em>/song</em></strong>
+        <a href="/en/tools/{{ per_song[0].slug }}/">{{ per_song[0].display_name }} · {{ per_song[0].cheapest.plan }} →</a>
+        {% endif %}
+      </li>
+      <li><span>FX today</span><strong>1 USD = {{ fx|won(2) }} KRW</strong><em class="ha-note">{{ tools|length }} tools · Korean VAT {{ vat_pct }}% shown separately</em></li>
+      <li><span>Your currency</span><strong>$ · € · ¥ · ₩</strong><em class="ha-note">Use the currency switch above</em></li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap section" id="video">
+  <div class="sec-head">
+    <h2>Video — cost per second</h2>
+    <p class="small">“Best plan” is the cheapest plan a tool offers for that setting; “entry plan” is its smallest paid plan. Cheapest plans are usually the top tier, so both are shown. Models and resolutions differ: read the ranking as a price signal, not a quality ranking.</p>
+  </div>
+  <div class="table-scroll">
+    <table class="rank" data-sortable>
+      <thead>
+        <tr><th>#</th><th>Tool</th><th>Plan</th><th>Billing</th><th>Setting</th>
+        <th class="num">Per second<br><small>excl. VAT</small></th>
+        <th class="num">Per second<br><small>KRW, VAT incl.</small></th>
+        <th class="num">Entry plan<br><small>per second</small></th></tr>
+      </thead>
+      <tbody>
+      {% for t in per_second %}
+        {% set c = t.cheapest %}
+        <tr>
+          <td class="rank-no">{{ loop.index }}</td>
+          <td><a class="tool-link" href="/en/tools/{{ t.slug }}/">{{ t.display_name }}</a></td>
+          <td>{{ c.plan if c else '—' }}</td>
+          <td class="small muted">{{ c.basis if c else '—' }}</td>
+          <td class="small">{{ c.label if c else '—' }}</td>
+          <td class="num strong" data-v="{{ c.cost if c else '' }}">{{ c.cost|money_usd if c else '—' }}</td>
+          <td class="num muted" data-v="{{ c.cost if c else '' }}">{{ money(c.cost) if c else '—' }}</td>
+          <td class="num small" data-v="{{ t.entry.cost if t.entry else '' }}">{% if t.entry %}{{ t.entry.cost|money_usd }}<br><small class="muted">{{ t.entry.plan }} · {{ t.entry.basis }}</small>{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Higgsfield, Dreamina and Kling credit burn rates come from our own test accounts (dated on each tool page). Luma, Runway, Hailuo and ElevenLabs publish credits-per-second or dollars-per-second on their pricing pages and those figures are used as-is.</p>
+</section>
+
+{% if audio %}
+<section class="wrap section" id="audio">
+  <div class="sec-head">
+    <h2>Voice-over &amp; dubbing</h2>
+    <p class="small">Voice is billed per character or per minute, not per second.</p>
+  </div>
+  <div class="table-scroll">
+    <table class="rank" data-sortable>
+      <thead><tr><th>Tool</th><th>Plan</th><th>Billing</th><th>Setting</th><th class="num">Per unit<br><small>excl. VAT</small></th><th>Unit</th></tr></thead>
+      <tbody>
+      {% for t in audio %}
+        {% set c = t.cheapest %}
+        <tr>
+          <td><a class="tool-link" href="/en/tools/{{ t.slug }}/">{{ t.display_name }}</a></td>
+          <td>{{ c.plan if c else '—' }}</td>
+          <td class="small muted">{{ c.basis if c else '—' }}</td>
+          <td class="small">{{ c.label if c else '—' }}</td>
+          <td class="num strong" data-v="{{ c.cost if c else '' }}">{{ c.cost|money_usd if c else '—' }}</td>
+          <td class="small muted">{{ c.unit|u if c else '' }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+
+<section class="wrap section" id="music">
+  <div class="sec-head">
+    <h2>Music — cost per song</h2>
+    <p class="small">Generated music is priced per song; mastering is priced per master. Suno's 5 credits is half of one generation (one generation returns two songs).</p>
+  </div>
+  <div class="table-scroll">
+    <table class="rank" data-sortable>
+      <thead><tr><th>#</th><th>Tool</th><th>Plan</th><th>Billing</th><th>Setting</th>
+        <th class="num">Per song<br><small>excl. VAT</small></th><th class="num">Entry plan<br><small>per song</small></th></tr></thead>
+      <tbody>
+      {% for t in per_song %}
+        {% set c = t.cheapest %}
+        <tr>
+          <td class="rank-no">{{ loop.index }}</td>
+          <td><a class="tool-link" href="/en/tools/{{ t.slug }}/">{{ t.display_name }}</a></td>
+          <td>{{ c.plan if c else '—' }}</td>
+          <td class="small muted">{{ c.basis if c else '—' }}</td>
+          <td class="small">{{ c.label if c else '—' }}</td>
+          <td class="num strong" data-v="{{ c.cost if c else '' }}">{{ c.cost|money_usd if c else '—' }}</td>
+          <td class="num small" data-v="{{ t.entry.cost if t.entry else '' }}">{% if t.entry %}{{ t.entry.cost|money_usd }}<br><small class="muted">{{ t.entry.plan }}</small>{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{% if compares %}
+<section class="wrap section" id="compare">
+  <div class="sec-head">
+    <h2>Head-to-head</h2>
+    <p class="small">Same model, same settings, side by side — down to refund and cancellation terms. <a href="/en/compare/">All comparisons →</a></p>
+  </div>
+  <div class="card-grid">
+    {% for c in compares[:6] %}
+    <a class="card" href="/en/compare/{{ c.slug }}/">
+      <div class="card-top">
+        <span class="tag {{ 'tag-video' if c.category == 'video' else 'tag-music' }}">{{ c.category_label }}</span>
+        <span class="small muted">per {{ c.unit|uw }}</span>
+      </div>
+      <h3>{{ c.a.alias or c.a.tool.display_name }} vs {{ c.b.alias or c.b.tool.display_name }}</h3>
+      <p class="card-desc">{{ c.headline }}</p>
+      <div class="card-foot">
+        <span class="price">{{ c.a.best.best|money_usd }}<small>/{{ c.unit|uw }}</small></span>
+        <span class="small muted">vs {{ c.b.best.best|money_usd }}/{{ c.unit|uw }}</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="wrap section" id="tools">
+  <div class="sec-head">
+    <h2>All {{ tools|length }} tools</h2>
+    <p class="small">Each page has the full plan table, free tier, watermark, commercial-use terms, refunds and FAQ.</p>
+  </div>
+  <div class="card-grid">
+    {% for t in tools %}
+    <a class="card" href="/en/tools/{{ t.slug }}/">
+      <div class="card-top">
+        <span class="tag {{ 'tag-video' if t.category == 'video' else 'tag-music' }}">{{ t.category_label }}</span>
+        <span class="small muted">{{ t.plans_computed|length }} plans</span>
+      </div>
+      <h3>{{ t.display_name }}</h3>
+      <p class="card-desc">{{ t.display_tagline }}</p>
+      <div class="card-foot">
+        {% if t.cheapest %}
+        <span class="price">{{ t.cheapest.cost|money_usd }}<small>/{{ t.cheapest.unit|u }}</small></span>
+        <span class="small muted">{{ t.cheapest.plan }}</span>
+        {% endif %}
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="callout">
+    <h2>Three rules for reading these tables</h2>
+    <ol>
+      <li><strong>Credit counts are not comparable.</strong> 3,000 credits burn at 7 per second on one tool and 20 on another — the same bucket, three times the cost.</li>
+      <li><strong>VAT changes the picture.</strong> Korean VAT is 10%; the KRW column includes it, USD/EUR/JPY/CNY columns show list prices without it.</li>
+      <li><strong>First-month promos disappear.</strong> The monthly column is the regular price after any intro discount; intro prices are on each tool page.</li>
+    </ol>
+  </div>
+</section>
+{% endblock %}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""정적 사이트 생성기 — data/ 를 읽어 dist/ 에 HTML 을 만든다.
+"""정적 사이트 생성기 — data/ 를 읽어 dist/ 에 HTML 을 만든다. (한국어 + /en/)
 
 계산 규칙
   · 원화 환산: USD 가격 × 환율(meta.json) × (1 + 부가세율)
@@ -8,6 +8,8 @@
   · 공식 초당 단가(초당 달러)를 공개한 툴은 그 값을 그대로 환산
   · 실측 원화만 있는 툴은 실측값을 그대로 사용(추정 금지)
   · 표의 대표값은 '월 결제'와 '연 결제' 중 싼 쪽 — 어느 쪽인지 함께 표시
+  · 모든 금액은 KRW(부가세 포함)로 계산해 두고, 화면에서 통화 버튼으로
+    USD·EUR·JPY·CNY 로 바꾼다(다른 통화는 부가세 제외 = 각 사 달러 표시가 기준).
 """
 import datetime as dt
 import json
@@ -16,11 +18,13 @@ import shutil
 import sys
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+from markupsafe import Markup
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 TOOLS_DIR = os.path.join(DATA, "tools")
 HISTORY_DIR = os.path.join(DATA, "history")
+I18N_DIR = os.path.join(DATA, "i18n")
 TEMPLATES = os.path.join(ROOT, "templates")
 STATIC = os.path.join(ROOT, "static")
 DIST = os.path.join(ROOT, "dist")
@@ -55,6 +59,32 @@ def usd(v):
     if v is None:
         return "—"
     return f"${v:,.2f}" if v != int(v) else f"${int(v):,}"
+
+
+def money(v, decimals=None):
+    """통화 전환이 가능한 금액 — <span class="money" data-krw="...">1,234원</span>.
+
+    JS 가 페이지의 모든 .money 를 읽어 선택한 통화로 다시 그린다.
+    JS 가 없으면 원화 그대로 보인다.
+    """
+    if v is None:
+        return Markup("—")
+    txt = won(v, decimals)
+    return Markup(f'<span class="money" data-krw="{v}">{txt}원</span>')
+
+
+def fx_money(v, ccy, fx, rates, vat, decimals=None):
+    """서버에서 다른 통화로 미리 그린 금액(JS 없이도 그 통화로 보이게). data-krw 는 그대로 둔다."""
+    if v is None:
+        return Markup("—")
+    if ccy == "KRW":
+        return Markup(f'<span class="money" data-krw="{v}">{won(v, decimals)}원</span>')
+    net = v / (1 + vat)
+    val = (net / fx) * (rates.get(ccy) or 1)
+    d = 0 if abs(val) >= 100 else (1 if abs(val) >= 10 else (2 if abs(val) >= 1 else 3))
+    sym = {"USD": "$", "EUR": "\u20ac", "JPY": "\u00a5", "CNY": "CN\u00a5"}[ccy]
+    sign = "-" if val < 0 else ""
+    return Markup(f'<span class="money" data-krw="{v}">{sign}{sym}{abs(val):,.{d}f}</span>')
 
 
 def basis_price(plan, fx, vat, basis, krw_gross=True):
@@ -197,12 +227,190 @@ def build_tool(tool, fx, vat):
             "primary": primary, "cheapest": cheapest}
 
 
+# ---------------------------------------------------------------- 비교 페이지
+
+def build_compare(pair, tools_by_slug, lang="ko"):
+    sides = []
+    for key in ("a", "b"):
+        spec = pair[key]
+        tool = tools_by_slug.get(spec["slug"])
+        if not tool:
+            return None
+        metric = next((m for m in tool["metrics_computed"] if m.get("key") == spec["metric"]), None)
+        if not metric:
+            return None
+        cells = [{**c, "plan_obj": p} for c, p in zip(metric["cells"], tool["plans_computed"])]
+        paid = [c for c in cells
+                if c["best"] and not c["plan_obj"].get("one_off")
+                and (c["plan_obj"].get("usd_month") or c["plan_obj"].get("krw_month"))]
+        packs = [c for c in cells if c["best"] and c["plan_obj"].get("one_off")]
+        best = min(paid, key=lambda c: c["best"]) if paid else (min(packs, key=lambda c: c["best"]) if packs else None)
+        if not best:
+            return None
+        entry = next((c for c in paid if c["best"]), None)
+        pack_best = min(packs, key=lambda c: c["best"]) if packs else None
+
+        alt = None
+        if spec.get("alt"):
+            am = next((m for m in tool["metrics_computed"] if m.get("key") == spec["alt"]["metric"]), None)
+            if am:
+                aval = [c["best"] for c in am["cells"] if c["best"]]
+                if aval:
+                    alt = {"label": spec["alt"]["label"], "cost": min(aval)}
+
+        free = None
+        for p in tool["plans_computed"]:
+            if p.get("usd_month") == 0:
+                n = p.get("credits_month") or p.get("credits_total")
+                free = f'{p["name"]}' + (f' · {n:,}크레딧' if n else "") if lang == "ko" else \
+                       f'{p["name"]}' + (f' · {n:,} credits' if n else "")
+                break
+
+        live_promos = [p for p in tool.get("promos", []) if p.get("status") in ("live", "stated")][:3]
+
+        sides.append({
+            "spec": spec, "tool": tool, "metric": metric, "cells": cells,
+            "best": best, "entry": entry, "pack_best": pack_best, "alt": alt,
+            "free": free, "live_promos": live_promos,
+            "alias": spec.get("alias") if lang == "ko" else tool["name"],
+            "short": (spec.get("alias") if lang == "ko" else tool["name"].split(" (")[0]),
+            "note": spec.get("note", "") if lang == "ko" else spec.get("note_en", spec.get("note", "")),
+        })
+
+    if lang == "en":
+        basis_en = {"월": "monthly", "연": "annual", "팩": "pack"}
+        for sd in sides:
+            for cell in sd["cells"]:
+                cell["plan"] = cell["plan_obj"].get("display_name", cell["plan"])
+                cell["basis"] = basis_en.get(cell["basis"], cell["basis"] or "")
+            for key in ("best", "entry", "pack_best", "alt"):
+                pass
+            sd["best"] = {**sd["best"], "plan": sd["best"]["plan_obj"].get("display_name", sd["best"]["plan"]),
+                          "basis": basis_en.get(sd["best"]["basis"], sd["best"]["basis"])}
+            if sd["entry"]:
+                sd["entry"] = {**sd["entry"], "plan": sd["entry"]["plan_obj"].get("display_name", sd["entry"]["plan"]),
+                               "basis": basis_en.get(sd["entry"]["basis"], sd["entry"]["basis"])}
+
+    a, b = sides
+    unit = pair.get("unit", "초")
+    uw = unit if lang == "ko" else {"초": "sec", "곡": "song", "분": "min"}.get(unit, unit)
+    winner, loser = (a, b) if a["best"]["best"] <= b["best"]["best"] else (b, a)
+    diff = abs(a["best"]["best"] - b["best"]["best"])
+    ratio = round(loser["best"]["best"] / winner["best"]["best"], 1) if winner["best"]["best"] else None
+
+    pack_note = ""
+    notes = []
+    for sd in (a, b):
+        if sd["pack_best"] and sd["pack_best"]["best"] < sd["best"]["best"]:
+            notes.append(
+                (f"충전 팩을 쓰면 {sd['short']}가 {won(sd['pack_best']['best'])}원/{unit}까지 내려갑니다"
+                 f"({sd['pack_best']['plan']}, 유효기간 확인).") if lang == "ko" else
+                (f"A credit pack brings {sd['short']} down to {won(sd['pack_best']['best'])} KRW/{uw} "
+                 f"({sd['pack_best']['plan']}; check its expiry)."))
+    pack_note = " ".join(notes)
+
+    scenarios = []
+    for s in pair.get("scenarios", []):
+        av = a["best"]["best"] * s["units"]
+        bv = b["best"]["best"] * s["units"]
+        scenarios.append({"label": s["label"] if lang == "ko" else s.get("label_en", s["label"]),
+                          "a": av, "b": bv, "diff": av - bv})
+
+    budget = None
+    if pair.get("budget_krw"):
+        budget = {"krw": pair["budget_krw"],
+                  "a": f'{pair["budget_krw"] / a["best"]["best"]:,.0f} {uw}',
+                  "b": f'{pair["budget_krw"] / b["best"]["best"]:,.0f} {uw}'}
+
+    headline = pair.get("headline") if lang == "ko" else pair.get("headline_en", pair.get("headline"))
+    editorial = pair.get("editorial", []) if lang == "ko" else pair.get("editorial_en", pair.get("editorial", []))
+
+    return {
+        "slug": pair["slug"], "pair": pair, "a": a, "b": b,
+        "unit": unit, "unit_cn": unit,
+        "category": a["tool"].get("category"), "category_label": a["tool"].get("category_label") if lang == "ko" else "Video" if a["tool"].get("category") == "video" else "Music",
+        "headline": headline, "editorial": editorial,
+        "same_model": pair.get("same_model"),
+        "verdict": {"winner": winner, "loser": loser, "diff": diff, "ratio": ratio,
+                    "winner_cost": winner["best"]["best"], "loser_cost": loser["best"]["best"],
+                    "pack_note": pack_note},
+        "scenarios": scenarios, "budget": budget,
+        "title": f'{a["short"]} vs {b["short"]}',
+        "mini": (f'{won(a["best"]["best"])}원 vs {won(b["best"]["best"])}원/{unit}' if lang == "ko"
+                 else f'{won(a["best"]["best"])} KRW vs {won(b["best"]["best"])} KRW/{uw}'),
+        "meta_description": (
+            (f'{a["short"]}와 {b["short"]}의 {unit}당 원가를 {today_str} 기준으로 비교했습니다. '
+             f'{winner["short"]}가 {won(diff)}원(약 {ratio}배) 쌉니다. 플랜·환불·해지 조건까지 한 표에.') if lang == "ko" else
+            (f'{a["short"]} vs {b["short"]}: cost per {"second" if unit == "초" else "song"} including Korean VAT, '
+             f'plan tables, refund and cancellation terms. Updated {today_str}.')),
+        "lang": lang,
+    }
+
+
+def localize_tool(tool, en):
+    """영문 페이지용 사본 — 표시 문자열만 갈아끼우고 숫자는 그대로 쓴다."""
+    o = (en.get("tools") or {}).get(tool["slug"], {})
+    t = dict(tool)
+    plan_map = o.get("plans") or {}
+    basis_en = {"월": "monthly", "연": "annual", "팩": "pack"}
+    t["display_name"] = o.get("name") or tool["name"]
+    t["display_tagline"] = o.get("tagline") or tool["tagline"]
+    t["display_primary_label"] = (o.get("metrics") or {}).get(
+        (tool.get("primary") or {}).get("key"), (tool.get("primary") or {}).get("label", ""))
+    t["metrics_computed"] = []
+    for m in tool["metrics_computed"]:
+        t["metrics_computed"].append({
+            **m,
+            "display_label": (o.get("metrics") or {}).get(m["key"], m["label"]),
+            "cells": [{**c, "plan": plan_map.get(c["plan"], c["plan"]),
+                       "basis": basis_en.get(c["basis"], c["basis"] or "")} for c in m["cells"]],
+        })
+    cat_en = {"video": "Video", "music": "Music", "audio": "Audio"}
+    t["category_label"] = cat_en.get(tool.get("category"), "Tool")
+    bill_en = {"월간": "monthly", "연간": "annual", "90일 충전": "90-day pack",
+               "3개월 충전": "3-month pack", "1년 충전": "1-year pack", "월간 구독": "monthly subscription"}
+    t["plans_computed"] = [{**p, "display_name": plan_map.get(p["name"], p["name"]),
+                            "display_billing": bill_en.get(p.get("billing", ""), p.get("billing", ""))}
+                           for p in tool["plans_computed"]]
+    for key in ("cheapest", "entry"):
+        if tool.get(key):
+            t[key] = {**tool[key], "plan": plan_map.get(tool[key]["plan"], tool[key]["plan"]),
+                      "label": (o.get("metrics") or {}).get(
+                          next((m["key"] for m in tool["metrics_computed"] if m["label"] == tool[key]["label"]), ""),
+                          tool[key]["label"]),
+                      "basis": basis_en.get(tool[key].get("basis"), tool[key].get("basis"))}
+    t["best_for"] = o.get("best_for", [])
+    t["refund_summary"] = o.get("refund_summary", "")
+    t["free_use"] = o.get("free_use", "")
+    t["watermark"] = o.get("watermark", "")
+    t["commercial"] = o.get("commercial", "")
+    t["faq"] = o.get("faq", [])
+    t["summary"] = o.get("summary", "")
+    t["affiliate_en"] = o.get("affiliate_en", "")
+    t["sources_en"] = [
+        ("Credit burn and KRW charge measured on our own paid account (2026-12-03, 2026-12-12)"
+         if sr.startswith("본인 계정") else sr)
+        for sr in tool.get("sources", [])
+    ]
+    t["credit_rollover_en"] = o.get("credit_rollover", "")
+    t["refund_en"] = o.get("refund", "")
+    return t
+
+
+today_str = ""
+
+
 def main():
+    global today_str
     meta = load(os.path.join(DATA, "meta.json"), {})
     fx = float(meta.get("fx", {}).get("usd_krw") or 1325.31)
+    rates = meta.get("fx", {}).get("rates") or {"USD": 1, "EUR": 0.92, "JPY": 161.4, "CNY": 6.688}
+    rates = {**{"USD": 1}, **rates}
     vat = float(meta.get("vat_rate", 0.1))
     today = dt.datetime.now(KST).date().isoformat()
+    today_str = today
     hist = latest_history()
+    en = load(os.path.join(I18N_DIR, "en.json"), {}) or {}
 
     tool_files = sorted(f for f in os.listdir(TOOLS_DIR) if f.endswith(".json"))
     tools = [build_tool(t, fx, vat) for t in (load(os.path.join(TOOLS_DIR, f)) for f in tool_files) if t]
@@ -221,13 +429,48 @@ def main():
                 promos.append({"tool": t["name"], "slug": t["slug"], **p})
     promos.sort(key=lambda p: (p["status"] != "live", p["tool"]))
 
-    ctx = {
-        "meta": meta, "today": today, "fx": fx, "vat": vat,
+    # 비교 페이지
+    pairs = (load(os.path.join(DATA, "compare.json"), {}) or {}).get("pairs", [])
+    ko_by_slug = {t["slug"]: t for t in tools}
+    en_tools = [localize_tool(t, en) for t in tools]
+    en_by_slug = {t["slug"]: t for t in en_tools}
+
+    compares = [c for c in (build_compare(p, ko_by_slug, "ko") for p in pairs) if c]
+    compares_en = [c for c in (build_compare(p, en_by_slug, "en") for p in pairs) if c]
+    for c in compares_en:
+        o = (en.get("compares") or {}).get(c["slug"], {})
+        if o.get("headline"):
+            c["headline"] = o["headline"]
+        if o.get("editorial"):
+            c["editorial"] = o["editorial"]
+        for i, lab in enumerate(o.get("scenario_labels") or []):
+            if i < len(c["scenarios"]):
+                c["scenarios"][i]["label"] = lab
+    for lst in (compares, compares_en):
+        for c in lst:
+            c["related"] = [{"slug": o["slug"], "title": o["title"], "mini": o["mini"]}
+                            for o in lst if o["slug"] != c["slug"]][:4]
+    groups = []
+    for cat, label, desc in (("video", "영상 생성", "1초당 원가로 비교합니다. 모델·해상도가 다르면 가격 신호로만 보세요."),
+                             ("music", "음악·마스터링", "1곡당 원가로 비교합니다.")):
+        items = [c for c in compares if c["category"] == cat]
+        if items:
+            groups.append({"label": label, "desc": desc, "cards": items})
+    groups_en = []
+    for cat, label, desc in (("video", "Video generation", "Compared per second of generated video."),
+                             ("music", "Music & mastering", "Compared per finished song.")):
+        items = [c for c in compares_en if c["category"] == cat]
+        if items:
+            groups_en.append({"label": label, "desc": desc, "cards": items})
+
+    base_ctx = {
+        "meta": meta, "today": today, "fx": fx, "vat": vat, "rates": rates,
         "vat_pct": int(round(vat * 100)),
         "tools": tools, "per_second": per_second, "per_song": per_song, "audio": audio,
         "video": per_second + audio, "music": per_song,
         "promos": promos, "hist": hist,
         "updated": meta.get("updated_at", today), "year": today[:4],
+        "compares": compares, "compare_groups": groups,
     }
 
     env = Environment(loader=FileSystemLoader(TEMPLATES),
@@ -235,51 +478,248 @@ def main():
                       trim_blocks=True, lstrip_blocks=True)
     env.filters["won"] = won
     env.filters["usd"] = usd
+    env.filters["money"] = money
+    env.filters["money_usd"] = lambda v, d=None: fx_money(v, "USD", fx, rates, vat, d)
+    unit_map = {"초": "sec", "곡": "song", "분": "min", "1,000자": "1,000 chars"}
+    env.filters["u"] = lambda u: unit_map.get(u, u or "")
+    word_map = {"초": "second", "곡": "song", "분": "minute", "1,000자": "1,000 characters"}
+    env.filters["uw"] = lambda u: word_map.get(u, u or "unit")
     env.globals["won"] = won
     env.globals["usd"] = usd
+    env.globals["money"] = money
 
     if os.path.isdir(DIST):
         shutil.rmtree(DIST)
     os.makedirs(os.path.join(DIST, "assets"), exist_ok=True)
     shutil.copy(os.path.join(STATIC, "style.css"), os.path.join(DIST, "assets", "style.css"))
+    for asset in ("og.png",):
+        src = os.path.join(STATIC, asset)
+        if os.path.exists(src):
+            shutil.copy(src, os.path.join(DIST, "assets", asset))
 
     def render(tpl, out, **kw):
         path = os.path.join(DIST, out)
-        os.makedirs(os.path.dirname(path), exist_ok=True)
+        os.makedirs(os.path.dirname(path) or DIST, exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
-            f.write(env.get_template(tpl).render(**ctx, **kw))
+            f.write(env.get_template(tpl).render(**{**base_ctx, **kw}))
         return path
 
-    render("index.html", "index.html")
+    # ---------- 한국어
+    render("index.html", "index.html", lang="ko", page_path="")
     for t in tools:
-        render("tool.html", os.path.join("tools", t["slug"], "index.html"), tool=t)
-    render("refunds.html", os.path.join("refunds", "index.html"))
-    render("about.html", os.path.join("about", "index.html"))
+        render("tool.html", os.path.join("tools", t["slug"], "index.html"), tool=t, lang="ko",
+               page_path=f"tools/{t['slug']}/",
+               related=[c for c in compares if t["slug"] in (c["a"]["tool"]["slug"], c["b"]["tool"]["slug"])],
+               ld=jsonld_tool(t, "ko", meta, fx))
+    render("refunds.html", os.path.join("refunds", "index.html"), lang="ko", page_path="refunds/")
+    render("about.html", os.path.join("about", "index.html"), lang="ko", page_path="about/")
+    render("compare-index.html", os.path.join("compare", "index.html"), lang="ko", page_path="compare/",
+           groups=groups, ld=jsonld_itemlist(compares, "ko", meta))
+    for c in compares:
+        render("compare.html", os.path.join("compare", c["slug"], "index.html"), c=c, lang="ko",
+               page_path=f"compare/{c['slug']}/", ld=jsonld_compare(c, "ko", meta))
 
-    base = meta.get("site_url", "").rstrip("/")
-    urls = ["", "refunds/", "about/"] + [f"tools/{t['slug']}/" for t in tools]
+    # ---------- English
+    en_ctx = {
+        "tools": en_tools,
+        "per_second": [en_by_slug[t["slug"]] for t in per_second],
+        "per_song": [en_by_slug[t["slug"]] for t in per_song],
+        "audio": [en_by_slug[t["slug"]] for t in audio],
+        "promos": promos,
+        "compares": compares_en, "compare_groups": groups_en,
+    }
+    base_ctx.update(en_ctx)
+    render("en/index.html", os.path.join("en", "index.html"), lang="en", page_path="")
+    for t in en_tools:
+        render("en/tool.html", os.path.join("en", "tools", t["slug"], "index.html"), tool=t, lang="en",
+               page_path=f"tools/{t['slug']}/",
+               related=[c for c in compares_en if t["slug"] in (c["a"]["tool"]["slug"], c["b"]["tool"]["slug"])],
+               ld=jsonld_tool(t, "en", meta, fx))
+    render("en/refunds.html", os.path.join("en", "refunds", "index.html"), lang="en", page_path="refunds/")
+    render("en/about.html", os.path.join("en", "about", "index.html"), lang="en", page_path="about/")
+    render("en/compare-index.html", os.path.join("en", "compare", "index.html"), lang="en", page_path="compare/",
+           groups=groups_en, ld=jsonld_itemlist(compares_en, "en", meta))
+    for c in compares_en:
+        render("en/compare.html", os.path.join("en", "compare", c["slug"], "index.html"), c=c, lang="en",
+               page_path=f"compare/{c['slug']}/", ld=jsonld_compare(c, "en", meta))
+
+    # ---------- sitemap (ko·en + hreflang)
+    base_url = meta.get("site_url", "").rstrip("/")
+    ko_paths = ["", "compare/", "refunds/", "about/"] + [f"tools/{t['slug']}/" for t in tools] + \
+               [f"compare/{c['slug']}/" for c in compares]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
-          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for loc in urls:
-        sm.append(f"  <url><loc>{base}/{loc}</loc><lastmod>{today}</lastmod></url>")
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+          '        xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for p in ko_paths:
+        ko = f"{base_url}/{p}"
+        enu = f"{base_url}/en/{p}"
+        sm.append("  <url>")
+        sm.append(f"    <loc>{ko}</loc>")
+        sm.append(f'    <xhtml:link rel="alternate" hreflang="ko" href="{ko}"/>')
+        sm.append(f'    <xhtml:link rel="alternate" hreflang="en" href="{enu}"/>')
+        sm.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{ko}"/>')
+        sm.append(f"    <lastmod>{today}</lastmod>")
+        sm.append("  </url>")
+        sm.append("  <url>")
+        sm.append(f"    <loc>{enu}</loc>")
+        sm.append(f'    <xhtml:link rel="alternate" hreflang="ko" href="{ko}"/>')
+        sm.append(f'    <xhtml:link rel="alternate" hreflang="en" href="{enu}"/>')
+        sm.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{ko}"/>')
+        sm.append(f"    <lastmod>{today}</lastmod>")
+        sm.append("  </url>")
     sm.append("</urlset>")
     with open(os.path.join(DIST, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write("\n".join(sm) + "\n")
     with open(os.path.join(DIST, "robots.txt"), "w", encoding="utf-8") as f:
-        f.write(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")
+        f.write(f"User-agent: *\nAllow: /\nSitemap: {base_url}/sitemap.xml\n")
     with open(os.path.join(DIST, "assets", "app.js"), "w", encoding="utf-8") as f:
         f.write(APP_JS)
 
-    print(f"빌드 완료 · 툴 {len(tools)}개 · 환율 {fx} · 부가세 {ctx['vat_pct']}%")
+    print(f"빌드 완료 · 툴 {len(tools)}개 · 비교 {len(compares)}쌍 · 환율 {fx} · 부가세 {ctx_vat(vat)}%")
     print(f"출력: {DIST}")
     for t in per_second + per_song + audio:
         c = t.get("cheapest")
         if c:
             print(f"  {t['name']:<24} {c['label']:<30} {won(c['cost'])}원 ({c['plan']}·{c['basis']})")
+    for c in compares:
+        v = c["verdict"]
+        print(f"  비교 {c['slug']:<28} {v['winner']['short']} {won(v['winner_cost'])}원/{c['unit']} "
+              f"(약 {v['ratio']}배)")
     return 0
 
 
-APP_JS = """// 표 정렬: <table data-sortable> 의 th 를 누르면 숫자/문자 정렬
+def ctx_vat(vat):
+    return int(round(vat * 100))
+
+
+# ---------------------------------------------------------------- JSON-LD
+
+def jsonld_tool(t, lang, meta, fx):
+    base = meta.get("site_url", "").rstrip("/")
+    prefix = "/en" if lang == "en" else ""
+    offers = []
+    for p in t["plans_computed"]:
+        price = p.get("usd_month")
+        if price:
+            offers.append({"@type": "Offer", "name": p.get("display_name", p["name"]),
+                           "price": int(price) if float(price).is_integer() else price,
+                           "priceCurrency": "USD",
+                           "category": "subscription"})
+    data = [{
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": t.get("display_name", t["name"]),
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "description": t.get("display_tagline", t["tagline"]),
+        "url": f'{base}{prefix}/tools/{t["slug"]}/',
+        "inLanguage": "en" if lang == "en" else "ko",
+        "offers": offers,
+        "publisher": {"@type": "Organization", "name": meta.get("site_name", ""), "url": base},
+    }, {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{base}{prefix}/"},
+            {"@type": "ListItem", "position": 2, "name": t.get("display_name", t["name"]),
+             "item": f'{base}{prefix}/tools/{t["slug"]}/'},
+        ],
+    }]
+    faq = t.get("faq") or []
+    if faq:
+        data.append({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q["q"],
+                            "acceptedAnswer": {"@type": "Answer", "text": q["a"]}} for q in faq],
+        })
+    return data
+
+
+def jsonld_itemlist(compares, lang, meta):
+    base = meta.get("site_url", "").rstrip("/")
+    prefix = "/en" if lang == "en" else ""
+    return {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "AI video & music tool cost comparisons" if lang == "en" else "AI 영상·음악 툴 1:1 원가 비교",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": c["title"],
+             "url": f'{base}{prefix}/compare/{c["slug"]}/'} for i, c in enumerate(compares)
+        ],
+    }
+
+
+def jsonld_compare(c, lang, meta):
+    base = meta.get("site_url", "").rstrip("/")
+    prefix = "/en" if lang == "en" else ""
+    return [{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{base}{prefix}/"},
+            {"@type": "ListItem", "position": 2, "name": c["title"],
+             "item": f'{base}{prefix}/compare/{c["slug"]}/'},
+        ],
+    }]
+
+
+APP_JS = r"""// ---------- 통화 전환 ----------
+(function () {
+  var CFG = window.SITE_FX || { usd_krw: 1325, rates: { USD: 1 }, vat: 0.1 };
+  var SYM = { USD: '$', EUR: '€', JPY: '¥', CNY: 'CN¥' };
+  var KEY = 'acck_currency';
+
+  function num(v, d) {
+    return v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+
+  function convert(krw, ccy) {
+    if (ccy === 'KRW') return { text: num(Math.round(krw * 10) / 10, Math.abs(krw) >= 100 ? 0 : 1) + '원' };
+    var net = krw / (1 + CFG.vat);            // 한국 부가세 제외 = 각 사 표시가
+    var usd = net / CFG.usd_krw;
+    var v = usd * (CFG.rates[ccy] || 1);
+    var d = Math.abs(v) >= 100 ? 0 : (Math.abs(v) >= 10 ? 1 : (Math.abs(v) >= 1 ? 2 : 3));
+    return { text: (v < 0 ? '-' : '') + SYM[ccy] + num(Math.abs(v), d) };
+  }
+
+  function apply(ccy) {
+    document.querySelectorAll('.money[data-krw]').forEach(function (el) {
+      var krw = parseFloat(el.getAttribute('data-krw'));
+      if (isNaN(krw)) return;
+      el.textContent = convert(krw, ccy).text;
+    });
+    document.querySelectorAll('[data-ccy-btn]').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-ccy-btn') === ccy);
+      b.setAttribute('aria-pressed', b.getAttribute('data-ccy-btn') === ccy ? 'true' : 'false');
+    });
+    document.documentElement.setAttribute('data-ccy', ccy);
+  }
+
+  function pick(ccy) {
+    try { localStorage.setItem(KEY, ccy); } catch (e) {}
+    apply(ccy);
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-ccy-btn]');
+    if (!b) return;
+    e.preventDefault();
+    pick(b.getAttribute('data-ccy-btn'));
+  });
+
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  if (!saved) {
+    var lg = (navigator.language || 'ko').toLowerCase();
+    saved = lg.indexOf('ko') === 0 ? 'KRW' : (lg.indexOf('ja') === 0 ? 'JPY' : lg.indexOf('zh') === 0 ? 'CNY'
+      : (lg.indexOf('en') === 0 ? 'USD' : 'EUR'));
+  }
+  window.SITE_SET_CURRENCY = pick;
+  apply(saved);
+})();
+
+// ---------- 표 정렬 ----------
 document.addEventListener('click', function (e) {
   var th = e.target.closest('table[data-sortable] th');
   if (!th) return;

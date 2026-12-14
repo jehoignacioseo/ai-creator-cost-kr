@@ -11,17 +11,59 @@
   "currency_native": "USD",
   "billing_notes": "모델 v6·v6-wild·v6-mini. 생성 1회 = 10크레딧 = 2곡(곡당 5크레딧). 무료 플랜은 상업적 사용 불가.",
   "plans": [
-    {"name": "Free", "billing": "월간", "usd_month": 0.0, "credits_month": 1500, "notes": "하루 50크레딧(월 1,500 상당), 상업적 사용 불가, 다운로드 없음"},
-    {"name": "Pro", "billing": "월간", "usd_month": 10.0, "usd_year_total": 96.0, "credits_month": 2500, "downloads_month": 20, "notes": "월 다운로드 20곡, 상업적 사용 가능, 스템 분리 2종"},
-    {"name": "Premier", "billing": "월간", "usd_month": 30.0, "usd_year_total": 288.0, "credits_month": 10000, "downloads_month": 60, "notes": "Suno Studio 포함, 다운로드 60곡"},
-    {"name": "Platinum", "billing": "월간", "usd_month": 120.0, "usd_year_total": 1200.0, "credits_month": 15000, "downloads_month": 120, "notes": "비주얼 크레딧 20,000 별도 포함(영상·이미지용)"}
+    {
+      "name": "Free",
+      "billing": "월간",
+      "usd_month": 0.0,
+      "credits_month": 1500,
+      "notes": "하루 50크레딧(월 1,500 상당), 상업적 사용 불가, 다운로드 없음"
+    },
+    {
+      "name": "Pro",
+      "billing": "월간",
+      "usd_month": 10.0,
+      "usd_year_total": 96.0,
+      "credits_month": 2500,
+      "downloads_month": 20,
+      "notes": "월 다운로드 20곡, 상업적 사용 가능, 스템 분리 2종"
+    },
+    {
+      "name": "Premier",
+      "billing": "월간",
+      "usd_month": 30.0,
+      "usd_year_total": 288.0,
+      "credits_month": 10000,
+      "downloads_month": 60,
+      "notes": "Suno Studio 포함, 다운로드 60곡"
+    },
+    {
+      "name": "Platinum",
+      "billing": "월간",
+      "usd_month": 120.0,
+      "usd_year_total": 1200.0,
+      "credits_month": 15000,
+      "downloads_month": 120,
+      "notes": "비주얼 크레딧 20,000 별도 포함(영상·이미지용)"
+    }
   ],
   "metrics": [
-    {"key": "song", "label": "1곡 (생성 1회 = 2곡)", "unit": "곡", "model": "v6", "credits_per_unit": 5, "source": "Suno 공식 FAQ·가격 페이지: 50크레딧 ≈ 10곡, Pro 2,500크레딧 ≈ 500곡"}
+    {
+      "key": "song",
+      "label": "1곡 (생성 1회 = 2곡)",
+      "unit": "곡",
+      "model": "v6",
+      "credits_per_unit": 5,
+      "source": "Suno 공식 FAQ·가격 페이지: 50크레딧 ≈ 10곡, Pro 2,500크레딧 ≈ 500곡"
+    }
   ],
   "metrics_note": "곡당 5크레딧은 '생성된 곡 2개를 모두 셌을 때' 기준입니다. 실제로는 2곡 중 1곡만 다운로드하므로 다운로드 한도(Pro 20곡/월)가 먼저 걸리는 경우가 많습니다.",
   "promos": [
-    {"status": "none", "text": "진행 중인 특가 없음 — 연간 결제 시 최대 20% 절약(Pro $96/년, Premier $288/년, Platinum $1,200/년)", "ends": "-", "source": "suno.com/pricing(2026-12-14 조회)"}
+    {
+      "status": "none",
+      "text": "진행 중인 특가 없음 — 연간 결제 시 최대 20% 절약(Pro $96/년, Premier $288/년, Platinum $1,200/년)",
+      "ends": "-",
+      "source": "suno.com/pricing(2026-12-14 조회)"
+    }
   ],
   "refund": {
     "auto_renew": "예 — 'Paid plans auto-renew'",
@@ -37,6 +79,50 @@
     "terms": "suno.com/affiliate 404, 공개 제휴 프로그램 없음",
     "source": "자체 확인(2026-12-14)"
   },
-  "check": {"url": "https://suno.com/pricing", "keywords": ["2,500 song credits", "$96/year"]},
-  "sources": ["https://suno.com/pricing"]
+  "check": {
+    "url": "https://suno.com/pricing",
+    "keywords": [
+      "2,500 song credits",
+      "$96/year"
+    ]
+  },
+  "sources": [
+    "https://suno.com/pricing"
+  ],
+  "facts": {
+    "free": {
+      "v": "Free 플랜은 하루 50크레딧(월 1,500 상당)이고, 다운로드가 안 되며 상업적 사용도 안 됩니다.",
+      "s": "suno.com/pricing (2026-12-14)"
+    },
+    "watermark": {
+      "v": "무료 플랜은 다운로드 자체가 없어 워터마크 이슈가 없습니다. 유료 다운로드 파일의 워터마크 여부는 공식 페이지에 문구가 없습니다.",
+      "s": "suno.com/pricing"
+    },
+    "commercial": {
+      "v": "Pro($10/월)부터 상업적 사용이 가능합니다. Free 플랜은 상업적 사용 불가입니다.",
+      "s": "suno.com/pricing 플랜 카드"
+    },
+    "resolution": {
+      "v": "생성 1회에 10크레딧이 나가고 곡 2개가 나옵니다(곡당 5크레딧). 모델은 v6·v6-wild·v6-mini.",
+      "s": "suno.com/pricing"
+    }
+  },
+  "faq": [
+    {
+      "q": "곡 1개 값이 왜 5크레딧인가요?",
+      "a": "생성 1회에 10크레딧이 나가고 2곡이 나오기 때문에 1곡 기준으로 나눈 값입니다. 두 곡 중 마음에 드는 것만 남기는 경우가 많아 실제 체감 단가는 이보다 비쌉니다."
+    },
+    {
+      "q": "무료로 만든 곡을 수익화해도 되나요?",
+      "a": "안 됩니다. Free 플랜 결과물은 상업적 사용이 불가하고 다운로드도 제공되지 않습니다. 수익화하려면 Pro 이상이 필요합니다."
+    },
+    {
+      "q": "다운로드 한도가 있나요?",
+      "a": "있습니다. Pro는 월 20곡, Premier는 60곡 다운로드가 가능합니다. 크레딧이 남아도 다운로드 한도를 넘으면 파일로 받을 수 없습니다."
+    },
+    {
+      "q": "연간 결제 할인은?",
+      "a": "연간 결제 시 최대 20% 절약됩니다(Pro $96/년, Premier $288/년, Platinum $1,200/년). 현재 진행 중인 특가는 없습니다."
+    }
+  ]
 }

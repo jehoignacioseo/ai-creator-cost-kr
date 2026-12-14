@@ -11,20 +11,89 @@
   "currency_native": "USD",
   "billing_notes": "모든 플랜이 크레딧 하나로 TTS·더빙·음악·효과음을 함께 씁니다. 연간 결제는 '2개월 무료' 방식.",
   "plans": [
-    {"name": "Free", "billing": "월간", "usd_month": 0.0, "credits_month": 10000, "notes": "비상업적 사용, 10,000 크레딧"},
-    {"name": "Starter", "billing": "월간", "usd_month": 6.0, "usd_year_total": 60.0, "credits_month": 30000, "first_month_usd": 1.0, "notes": "첫 달 $1 프로모(1계정 1회)"},
-    {"name": "Creator", "billing": "월간", "usd_month": 22.0, "usd_year_total": 220.0, "credits_month": 121000, "first_month_usd": 11.0, "notes": "첫 달 $11 프로모(1계정 1회)"},
-    {"name": "Pro", "billing": "월간", "usd_month": 99.0, "usd_year_total": 990.0, "credits_month": 600000, "notes": "고품질 192kbps, 음성 슬롯 30개"},
-    {"name": "Scale", "billing": "월간", "usd_month": 299.0, "usd_year_total": 2990.0, "credits_month": 1800000, "notes": "풀 시트 3석"},
-    {"name": "Business", "billing": "월간", "usd_month": 990.0, "usd_year_total": 9900.0, "credits_month": 6000000, "notes": "풀 시트 10석, 제휴 수수료율은 11%로 낮음"}
+    {
+      "name": "Free",
+      "billing": "월간",
+      "usd_month": 0.0,
+      "credits_month": 10000,
+      "notes": "비상업적 사용, 10,000 크레딧"
+    },
+    {
+      "name": "Starter",
+      "billing": "월간",
+      "usd_month": 6.0,
+      "usd_year_total": 60.0,
+      "credits_month": 30000,
+      "first_month_usd": 1.0,
+      "notes": "첫 달 $1 프로모(1계정 1회)"
+    },
+    {
+      "name": "Creator",
+      "billing": "월간",
+      "usd_month": 22.0,
+      "usd_year_total": 220.0,
+      "credits_month": 121000,
+      "first_month_usd": 11.0,
+      "notes": "첫 달 $11 프로모(1계정 1회)"
+    },
+    {
+      "name": "Pro",
+      "billing": "월간",
+      "usd_month": 99.0,
+      "usd_year_total": 990.0,
+      "credits_month": 600000,
+      "notes": "고품질 192kbps, 음성 슬롯 30개"
+    },
+    {
+      "name": "Scale",
+      "billing": "월간",
+      "usd_month": 299.0,
+      "usd_year_total": 2990.0,
+      "credits_month": 1800000,
+      "notes": "풀 시트 3석"
+    },
+    {
+      "name": "Business",
+      "billing": "월간",
+      "usd_month": 990.0,
+      "usd_year_total": 9900.0,
+      "credits_month": 6000000,
+      "notes": "풀 시트 10석, 제휴 수수료율은 11%로 낮음"
+    }
   ],
   "metrics": [
-    {"key": "tts1k", "label": "TTS 1,000자", "unit": "1,000자", "model": "Text to Speech", "credits_per_unit": 1000, "source": "공식 가격 페이지 FAQ: TTS는 글자당 1크레딧"},
-    {"key": "stt1m", "label": "음성인식 1분", "unit": "분", "model": "Speech to Text", "credits_per_unit": 330, "source": "공식 가격 페이지 FAQ: 분당 330크레딧"},
-    {"key": "music1m", "label": "음악 1분", "unit": "분", "model": "Eleven Music", "credits_per_unit": 900, "source": "공식 가격 페이지 FAQ: 분당 약 900크레딧(플랜별 정확한 차감은 생성 전 표시)"}
+    {
+      "key": "tts1k",
+      "label": "TTS 1,000자",
+      "unit": "1,000자",
+      "model": "Text to Speech",
+      "credits_per_unit": 1000,
+      "source": "공식 가격 페이지 FAQ: TTS는 글자당 1크레딧"
+    },
+    {
+      "key": "stt1m",
+      "label": "음성인식 1분",
+      "unit": "분",
+      "model": "Speech to Text",
+      "credits_per_unit": 330,
+      "source": "공식 가격 페이지 FAQ: 분당 330크레딧"
+    },
+    {
+      "key": "music1m",
+      "label": "음악 1분",
+      "unit": "분",
+      "model": "Eleven Music",
+      "credits_per_unit": 900,
+      "source": "공식 가격 페이지 FAQ: 분당 약 900크레딧(플랜별 정확한 차감은 생성 전 표시)"
+    }
   ],
   "promos": [
-    {"status": "live", "text": "Starter 첫 달 $1 / Creator 첫 달 $11 (1계정 1회)", "ends": "상시(첫 결제 1회 한정)", "source": "elevenlabs.io/pricing"}
+    {
+      "status": "live",
+      "text": "Starter 첫 달 $1 / Creator 첫 달 $11 (1계정 1회)",
+      "ends": "상시(첫 결제 1회 한정)",
+      "source": "elevenlabs.io/pricing"
+    }
   ],
   "refund": {
     "auto_renew": "예(플랜별 자동 갱신)",
@@ -40,6 +109,46 @@
     "terms": "첫 12개월, 기업 계약 제외",
     "source": "elevenlabs.io/affiliates-terms (2026-06-10 개정)"
   },
-  "check": {"url": "https://elevenlabs.io/pricing", "keywords": ["121,000", "$22"]},
-  "sources": ["https://elevenlabs.io/pricing"]
+  "check": {
+    "url": "https://elevenlabs.io/pricing",
+    "keywords": [
+      "121,000",
+      "$22"
+    ]
+  },
+  "sources": [
+    "https://elevenlabs.io/pricing"
+  ],
+  "facts": {
+    "free": {
+      "v": "Free 플랜은 월 10,000크레딧입니다. 상업적 사용은 안 됩니다.",
+      "s": "elevenlabs.io/pricing (2026-12-14)"
+    },
+    "watermark": {
+      "v": "미확인 — 오디오 워터마크 문구를 요금 페이지에서 확인하지 못했습니다.",
+      "s": "elevenlabs.io/pricing"
+    },
+    "commercial": {
+      "v": "Starter($6/월)부터 ‘Commercial License’가 포함됩니다. Free는 비상업용입니다.",
+      "s": "elevenlabs.io/pricing 플랜 카드"
+    },
+    "resolution": {
+      "v": "모든 플랜이 한 크레딧으로 TTS·더빙·음악·효과음을 함께 씁니다. TTS는 글자당 1크레딧입니다.",
+      "s": "elevenlabs.io/pricing FAQ"
+    }
+  },
+  "faq": [
+    {
+      "q": "크레딧이 이월되나요?",
+      "a": "유료 플랜은 미사용 크레딧이 최대 2개월까지 이월됩니다(잔액 상한은 월 크레딧의 3배). 다운그레이드·해지하면 이월이 끝납니다."
+    },
+    {
+      "q": "음악과 더빙을 같이 쓰면?",
+      "a": "같은 크레딧을 나눠 씁니다. 음악은 1분에 약 900크레딧, 음성인식은 1분에 330크레딧, TTS는 1,000자에 1,000크레딧입니다."
+    },
+    {
+      "q": "첫 달 $1은 언제까지인가요?",
+      "a": "Starter 첫 달 $1, Creator 첫 달 $11로 계정당 1회만 쓸 수 있습니다. 둘째 달부터 $6·$22가 청구됩니다."
+    }
+  ]
 }

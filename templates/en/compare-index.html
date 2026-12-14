@@ -1,0 +1,49 @@
+{% extends "en/base.html" %}
+{% block title %}Head-to-head — AI video &amp; music tool cost comparisons ({{ today }}){% endblock %}
+{% block description %}Side-by-side cost per second and per song for the AI tools creators compare most: Higgsfield vs Dreamina, Luma vs Hailuo, Kling vs Runway, Suno vs ElevenLabs Music. Plans, refunds and currency included.{% endblock %}
+{% block head_extra %}<script type="application/ld+json">{{ ld | tojson }}</script>{% endblock %}
+
+{% block content %}
+<nav class="crumb wrap small"><a href="/en/">Home</a> <span>/</span> Head-to-head</nav>
+
+<section class="wrap section">
+  <div class="sec-head">
+    <h1>Head-to-head</h1>
+    <p class="lead">Which of the two is cheaper — answered with numbers on the same basis. Same settings, same VAT treatment, plus plan structure and refund terms.</p>
+    <p class="small muted">Updated {{ today }} · list prices, VAT excluded · 1 USD = {{ fx|won(2) }} KRW</p>
+  </div>
+</section>
+
+{% for group in groups %}
+<section class="wrap section">
+  <div class="sec-head"><h2>{{ group.label }}</h2><p class="small">{{ group.desc }}</p></div>
+  <div class="card-grid">
+    {% for c in group.cards %}
+    <a class="card" href="/en/compare/{{ c.slug }}/">
+      <div class="card-top">
+        <span class="tag {{ 'tag-video' if c.category == 'video' else 'tag-music' }}">{{ c.category_label }}</span>
+        <span class="small muted">per {{ c.unit|uw }}</span>
+      </div>
+      <h3>{{ c.a.alias or c.a.tool.display_name }} vs {{ c.b.alias or c.b.tool.display_name }}</h3>
+      <p class="card-desc">{{ c.headline }}</p>
+      <div class="card-foot">
+        <span class="price">{{ c.a.best.best|money_usd }}<small>/{{ c.unit|uw }}</small></span>
+        <span class="small muted">vs {{ c.b.best.best|money_usd }}/{{ c.unit|uw }}</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+
+<section class="wrap section">
+  <div class="callout">
+    <h2>How to read a comparison</h2>
+    <ol>
+      <li><strong>Different models means price only.</strong> On the same model (e.g. Seedance 2.5) the price gap is a real cost gap; across models it is a signal, not a verdict.</li>
+      <li><strong>The cheapest combination is usually the top plan.</strong> Entry-plan figures are shown next to it for small volume.</li>
+      <li><strong>Refund terms can outweigh the price gap.</strong> One wrong month on a non-refundable plan can cost more than a year of per-second difference.</li>
+    </ol>
+  </div>
+</section>
+{% endblock %}

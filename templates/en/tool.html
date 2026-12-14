@@ -1,0 +1,143 @@
+{% extends "en/base.html" %}
+{% block title %}{{ tool.display_name }} pricing — cost per {{ (tool.primary.unit|uw) if tool.primary else "unit" }} ({{ today }}){% endblock %}
+{% block description %}{{ tool.display_name }} plans in USD/EUR/JPY/CNY/KRW, cost per {{ (tool.primary.unit|uw) if tool.primary else "unit" }}, free tier, watermark, commercial use, refund terms. Updated {{ today }}.{% endblock %}
+{% block head_extra %}
+<script type="application/ld+json">{{ ld | tojson }}</script>
+{% endblock %}
+
+{% block content %}
+<nav class="crumb wrap small"><a href="/en/">Home</a> <span>/</span> <a href="/en/#{{ tool.category }}">{{ tool.category_label }}</a> <span>/</span> {{ tool.display_name }}</nav>
+
+<section class="wrap tool-head">
+  <div>
+    <div class="head-tags">
+      <span class="tag {{ 'tag-video' if tool.category == 'video' else 'tag-music' }}">{{ tool.category_label }}</span>
+      <span class="tag tag-plain">Verified {{ tool.verified_at }}</span>
+    </div>
+    <h1>{{ tool.display_name }}</h1>
+    <p class="lead">{{ tool.display_tagline }}</p>
+    {% if tool.summary %}<p class="small">{{ tool.summary }}</p>{% endif %}
+    <p class="small muted">By {{ tool.provider }} · <a href="{{ tool.official_url }}" rel="nofollow noopener" target="_blank">Official site</a> · <a href="{{ tool.pricing_url }}" rel="nofollow noopener" target="_blank">Official pricing</a></p>
+  </div>
+  <aside class="keyfact">
+    {% if tool.cheapest %}
+    <p class="kf-label">Cheapest combination</p>
+    <p class="kf-value">{{ tool.cheapest.cost|money_usd }}<small>/{{ tool.cheapest.unit|u }}</small></p>
+    <p class="small">{{ tool.cheapest.plan }} · {{ tool.cheapest.label }} ({{ tool.cheapest.basis }} billing)</p>
+    <p class="small muted">List price, VAT excluded · KRW figure on the pricing table includes 10% VAT</p>
+    {% endif %}
+  </aside>
+</section>
+
+{% if tool.best_for %}
+<section class="wrap section">
+  <h2>Best for</h2>
+  <ul class="list plain">
+    {% for line in tool.best_for %}<li>{{ line }}</li>{% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<section class="wrap section">
+  <h2>Practical checks — free tier, watermark, commercial use</h2>
+  <p class="small">The questions creators ask right after price. Only what each vendor states is listed; anything we could not verify is marked as such.</p>
+  <div class="table-scroll">
+    <table class="facts">
+      <tbody>
+        {% if tool.free_use %}<tr><th>Free tier / free credits</th><td>{{ tool.free_use }}</td></tr>{% endif %}
+        {% if tool.watermark %}<tr><th>Watermark</th><td>{{ tool.watermark }}</td></tr>{% endif %}
+        {% if tool.commercial %}<tr><th>Commercial use</th><td>{{ tool.commercial }}</td></tr>{% endif %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2>Plans</h2>
+  <p class="small">Monthly is the regular price after any intro offer. Annual is shown as a monthly equivalent.</p>
+  <div class="table-scroll">
+    <table class="plans" data-sortable>
+      <thead>
+        <tr><th>Plan</th><th>Billing</th><th class="num">Monthly<br><small>excl. VAT</small></th>
+        <th class="num">Annual<br><small>monthly equiv.</small></th><th class="num">First month</th><th class="num">Credits/mo</th></tr>
+      </thead>
+      <tbody>
+      {% for p in tool.plans_computed %}
+        <tr>
+          <td class="strong">{{ p.display_name }}</td>
+          <td class="small">{{ p.display_billing or p.billing }}</td>
+          <td class="num" data-v="{{ p.month_krw or p.krw_total or '' }}">{% if p.month_krw %}{{ p.month_krw|money_usd }}{% elif p.krw_total %}<span class="small">one-off {{ p.krw_total|money_usd }}</span>{% else %}—{% endif %}</td>
+          <td class="num" data-v="{{ p.month_annual_krw or '' }}">{{ p.month_annual_krw|money_usd if p.month_annual_krw else '—' }}</td>
+          <td class="num" data-v="{{ p.first_month_krw or '' }}">{{ p.first_month_krw|money_usd if p.first_month_krw else '—' }}</td>
+          <td class="num">{% if p.credits_month %}{{ '{:,}'.format(p.credits_month) }}{% elif p.credits_total %}{{ '{:,}'.format(p.credits_total) }}{% else %}—{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2>Cost per {{ tool.primary.unit|u if tool.primary else 'unit' }} — {{ tool.display_primary_label }}</h2>
+  <p class="small">List price, VAT excluded. Grey cells are settings a plan cannot run or where no public rate exists.</p>
+  <div class="table-scroll">
+    <table class="units" data-sortable>
+      <thead><tr><th>Setting</th>{% for p in tool.plans_computed %}<th class="num">{{ p.display_name }}</th>{% endfor %}</tr></thead>
+      <tbody>
+      {% for m in tool.metrics_computed %}
+        <tr>
+          <td class="strong">{{ m.display_label }}</td>
+          {% for c in m.cells %}
+          <td class="num {{ 'muted' if not c.best }}" data-v="{{ c.best or '' }}">
+            {% if c.best %}<strong>{{ c.best|money_usd }}</strong> <small class="muted">{{ c.basis }}</small>{% else %}—{% endif %}
+          </td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrap section two-col">
+  <div>
+    <h2>Refunds &amp; cancellation</h2>
+    {% if tool.refund_summary %}<p>{{ tool.refund_summary }}</p>{% endif %}
+    <p class="small muted">Source: <a href="{{ tool.pricing_url }}" rel="nofollow noopener" target="_blank">vendor pricing &amp; FAQ</a>, read {{ tool.verified_at }}</p>
+  </div>
+  <div>
+    <h2>Affiliate program</h2>
+    <p><strong>{{ tool.affiliate.program }}</strong>{% if tool.affiliate_en %} — {{ tool.affiliate_en }}{% endif %}</p>
+    <p class="small">Rates follow the vendor's published terms; confirm in your dashboard after applying. This site has no affiliate links connected yet.</p>
+  </div>
+</section>
+
+{% if tool.faq %}
+<section class="wrap section">
+  <h2>{{ tool.display_name }} FAQ</h2>
+  <div class="faq">
+    {% for f in tool.faq %}
+    <details{{ ' open' if loop.first }}><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if related %}
+<section class="wrap section">
+  <h2>Compare {{ tool.display_name }}</h2>
+  <ul class="list plain">
+    {% for r in related %}<li><a href="/en/compare/{{ r.slug }}/">{{ r.title }}</a> <span class="small muted">— {{ r.headline }}</span></li>{% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<section class="wrap section">
+  <h2>Sources</h2>
+  <ul class="list plain small">
+    {% for s in tool.sources_en or tool.sources %}<li>{{ s }}</li>{% endfor %}
+    <li>Verified {{ tool.verified_at }} · FX 1 USD = {{ fx|won(2) }} KRW ({{ meta.fx.source }})</li>
+  </ul>
+  <p class="note">Prices are point-in-time. If the table disagrees with checkout, checkout wins; the difference is picked up by the next daily run.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,460 @@
+{
+  "tools": {
+    "higgsfield": {
+      "name": "Higgsfield",
+      "tagline": "One subscription bundling Seedance, Kling, Veo and more — with a few image models unlimited for a year",
+      "summary": "Higgsfield resells several video models behind a single credit balance, so one plan can cover a whole project's model mix. Credits do not roll over.",
+      "best_for": [
+        "Creators who switch between models (Seedance for motion, Kling for character consistency, Veo for realism) without buying three subscriptions.",
+        "Teams that will use more than $100 of credits a month — the annual Ultra tiers drop the monthly price sharply ($129 → $45 for Ultra 3K)."
+      ],
+      "free_use": "No free plan. Cheapest paid plan is Starter at $19/month. The pricing doc mentions free generations but does not state how many.",
+      "watermark": "Not confirmed — no watermark statement in the pricing document.",
+      "commercial": "Not confirmed — the plan document has no separate commercial-use clause; check the Terms of Use.",
+      "refund_summary": "Cancel any time in account settings; access continues to the end of the paid period. Unused subscription credits expire at month end and the 365-day unlimited image models stop when the subscription ends. No refund policy is published (not confirmed).",
+      "credit_rollover": "No rollover — subscription credits expire monthly; one-off credit packs are separate.",
+      "refund": "No published refund policy (not confirmed).",
+      "metrics": {
+        "sd25_720": "Seedance 2.5 720p / second"
+      },
+      "plans": {},
+      "faq": [
+        {
+          "q": "Do Higgsfield credits roll over?",
+          "a": "No. Subscription credits reset monthly and unused credits are lost. One-off credit packs are a separate product, and the 365-day unlimited image models stop the moment the subscription ends."
+        },
+        {
+          "q": "How much cheaper is annual billing?",
+          "a": "Ultra 3K goes from $129 to $45 per month and Ultra 9K from $375 to $115 per month on annual billing. It is a 12-month commitment and no refund policy for early cancellation is published."
+        },
+        {
+          "q": "Can I run several models on one subscription?",
+          "a": "Yes — Seedance 2.0/2.5, Kling 4.0, Veo 3.1 and MiniMax H3 all draw from the same credit balance, but each model burns a different number of credits per second."
+        }
+      ],
+      "affiliate_en": "10% rising to 25% by tier (Bronze under $2,500, up to Diamond at $100k+), 12 months, renewals and upgrades included, API and credit packs excluded."
+    },
+    "dreamina": {
+      "name": "Dreamina (Seedance)",
+      "tagline": "ByteDance's official Seedance video generator — billed in Korean won, with frequent credit sales",
+      "summary": "Dreamina is priced in KRW for Korean accounts, so the number on the invoice does not move with the exchange rate. Credit packs with expiry dates sit next to a monthly subscription.",
+      "best_for": [
+        "Korean creators who want a fixed won price and no foreign transaction fee.",
+        "Heavy users who can burn a large credit pack (e.g. 301,500 credits) within its 3-month validity."
+      ],
+      "free_use": "Not confirmed — no free allowance is stated on the official page. The 'Play 1,080 credits' item in the table is a 90-day pack at ₩8,057.",
+      "watermark": "Not confirmed.",
+      "commercial": "Not confirmed — check the Terms of Use.",
+      "refund_summary": "Monthly subscription auto-renews and can be switched off any time; credits stay usable until their expiry (90 days / 3 months / 1 year depending on the pack). No published refund policy (not confirmed).",
+      "credit_rollover": "Pack credits last until expiry (90 days to 1 year); subscription credits are monthly.",
+      "refund": "Not confirmed.",
+      "metrics": {
+        "sd25_720_sub": "Seedance 2.5 720p / second (subscription discount)",
+        "sd25_720": "Seedance 2.5 720p / second (standard)",
+        "sd25_1080_sub": "Seedance 2.5 1080p / second (subscription discount)",
+        "sd25_1080": "Seedance 2.5 1080p / second (standard)"
+      },
+      "plans": {
+        "플레이 (1,080크레딧)": "Play (1,080 credits)",
+        "메이크 (19,800크레딧)": "Make (19,800 credits)",
+        "고급 8.6K": "High 8.6K",
+        "빌드 (301,500크레딧)": "Build (301,500 credits)",
+        "스케일 (2,025,000크레딧)": "Scale (2,025,000 credits)"
+      },
+      "faq": [
+        {
+          "q": "Is Dreamina really billed in won?",
+          "a": "For Korean accounts, yes. The amounts in the table are the approved KRW charges including VAT, so a weaker won does not change the invoice."
+        },
+        {
+          "q": "What happens to the per-second cost if I cancel the subscription?",
+          "a": "The subscription discount (29 credits/sec at 720p, 67 at 1080p) reverts to the standard burn (37 and 91 credits/sec) — about 28% more expensive at 720p."
+        },
+        {
+          "q": "Are credit packs cheaper than the subscription?",
+          "a": "At volume, yes. The Build pack (301,500 credits for ₩604,311) brings 720p down to about ₩58/sec if you use it within three months. Unused credits expire."
+        }
+      ],
+      "affiliate_en": "BytePlus Affiliates via Impact — up to 50%, uncapped, invitation only, one-time (no recurring)."
+    },
+    "luma": {
+      "name": "Luma (Dream Machine)",
+      "tagline": "Luma's own Ray3.2 models, with a published credit table per model and resolution",
+      "summary": "Luma publishes exactly how many credits each model and resolution burns, which makes its per-second cost easy to verify. Its cheapest rate lives on the Ultra plan.",
+      "best_for": [
+        "Creators who want predictable, publicly documented credit burn.",
+        "Projects that can commit to an annual Ultra plan — the monthly price falls from $300 to $250."
+      ],
+      "free_use": "No free plan on the pricing page (Plus, Pro, Ultra only). In-app free credits: not confirmed.",
+      "watermark": "Not confirmed — no watermark statement on the pricing page.",
+      "commercial": "Commercial use is listed on the Plus plan and above.",
+      "refund_summary": "All fees are final and non-refundable unless Luma decides otherwise. Cancel at least one day before renewal to stop the next charge; access continues to the end of the paid period.",
+      "credit_rollover": "Not confirmed — the terms contain no rollover clause.",
+      "refund": "Non-refundable in principle.",
+      "metrics": {
+        "ray32_720": "Ray3.2 720p / second",
+        "ray32_1080": "Ray3.2 1080p / second",
+        "ray32_540": "Ray3.2 540p / second",
+        "v2v_720": "Video-to-Video 720p / second",
+        "reframe_720": "Reframe 720p / second"
+      },
+      "plans": {},
+      "faq": [
+        {
+          "q": "Does Luma offer refunds?",
+          "a": "In principle no. The terms state that all fees are final and non-refundable unless Luma decides otherwise."
+        },
+        {
+          "q": "What happens to my access after cancelling?",
+          "a": "The next renewal stops and you keep access until the end of the current paid period. No refund for the remaining days."
+        },
+        {
+          "q": "How much more does 1080p cost?",
+          "a": "720p burns 20 credits per second, 1080p burns 80 — four times more, so the same plan produces a quarter of the seconds."
+        }
+      ],
+      "affiliate_en": "22% for the first year through PartnerStack (rate verified by third parties; not printed on the official page)."
+    },
+    "hailuo": {
+      "name": "Hailuo AI (MiniMax)",
+      "tagline": "MiniMax's H3 model priced in dollars per second right on the plan cards",
+      "summary": "Hailuo is the most transparent of the video tools: each plan card lists dollars per second by model and resolution, so no credit arithmetic is needed.",
+      "best_for": [
+        "Creators who want a single model that is easy to budget for.",
+        "Pro or higher plans — the per-second rate drops noticeably from Standard."
+      ],
+      "free_use": "No free plan on the pricing page (paid plans start at $14.99). Free web generations: not confirmed.",
+      "watermark": "Not confirmed.",
+      "commercial": "Not confirmed — check the Terms of Use.",
+      "refund_summary": "Refunds are not supported (the FAQ says so explicitly). Credits spent on failed or rejected generations are refunded automatically. Membership credits expire monthly; top-up credits expire after two years.",
+      "credit_rollover": "Membership credits expire monthly; purchased top-up credits last two years.",
+      "refund": "Not supported.",
+      "metrics": {
+        "768p": "H3 768p / second",
+        "480p": "H3 480p / second",
+        "2K": "H3 2K / second"
+      },
+      "plans": {},
+      "faq": [
+        {
+          "q": "Are Hailuo refunds possible?",
+          "a": "No. The FAQ states refunds are not currently supported, though credits burned by failed or rejected generations are returned."
+        },
+        {
+          "q": "Do credits roll over?",
+          "a": "Membership credits expire at the end of each month. Only separately purchased top-up credits last, for two years, and they cannot be transferred or refunded."
+        },
+        {
+          "q": "Do I need to convert credits to seconds?",
+          "a": "No. Hailuo publishes dollars per second by model and resolution; we only apply the exchange rate and VAT."
+        }
+      ],
+      "affiliate_en": "10%–30% in-house, no cap; $10 minimum, transactions locked 27 days and paid 30 days after month end."
+    },
+    "kling": {
+      "name": "Kling AI",
+      "tagline": "Kuaishou's video generator — the price per 100 credits falls as the plan rises, from $1.06 to $0.72",
+      "summary": "Kling's 4.0 model is strong on character consistency and motion. Pricing is credit-based, and only the Pro plan's real per-second burn has been measured — the rest are not published.",
+      "best_for": [
+        "Creators who need Kling-specific features such as lipsync and image models.",
+        "Users who will stay on one plan for a year — annual billing cuts about 34%."
+      ],
+      "free_use": "Not confirmed — no daily free credit statement was found on the membership page.",
+      "watermark": "Not confirmed.",
+      "commercial": "Not confirmed — check the Terms of Use.",
+      "refund_summary": "Monthly subscriptions can be cancelled any time; what happens to remaining credits and the refund policy are not published (not confirmed).",
+      "credit_rollover": "Not confirmed.",
+      "refund": "Not confirmed.",
+      "metrics": {
+        "k40_720": "Kling 4.0 720p / second (10s clip basis)",
+        "lipsync": "Lipsync add-on / second"
+      },
+      "plans": {},
+      "faq": [
+        {
+          "q": "Why is there only one per-second figure for Kling?",
+          "a": "Only the Pro plan has been measured on a real account (₩1,650–2,030 for a 10-second clip). Other plans do not publish their per-second credit burn, so those cells stay empty."
+        },
+        {
+          "q": "Does a bigger plan reduce the cost?",
+          "a": "Yes — $1.06 per 100 credits on Standard down to $0.72 on Ultra+ annual. The top plan itself costs $544.99 a month."
+        },
+        {
+          "q": "What are the refund terms?",
+          "a": "Cancellation is possible any time, but credit treatment after cancellation and the refund policy are not published (not confirmed)."
+        }
+      ],
+      "affiliate_en": "Rate not published (network records show 6–17.5%); 30–42 day cookie."
+    },
+    "runway": {
+      "name": "Runway",
+      "tagline": "Gen-4.5 video generation plus unlimited 4K upscaling on Pro and above",
+      "summary": "Runway states how many seconds each plan generates on the plan card, so the per-second cost is derived directly. Fees are non-refundable.",
+      "best_for": [
+        "Creators who need reliable Gen-4.5 output and 4K upscaling.",
+        "Teams that want a clear free tier to test with — one-off 125 credits, watermarked."
+      ],
+      "free_use": "Free plan gives a one-off 125 credits (not monthly) and watermarked output.",
+      "watermark": "Free plan output is watermarked; paid plans have no watermark statement on the pricing page.",
+      "commercial": "Not confirmed — check the Terms of Use.",
+      "refund_summary": "All fees are non-refundable, including for the remaining period after cancelling; no retroactive refunds for price cuts or promos. Only the Max plan rolls credits over (one month).",
+      "credit_rollover": "Max plan only — one month.",
+      "refund": "Non-refundable.",
+      "metrics": {
+        "gen45": "Gen-4.5 / second",
+        "gen4turbo": "Gen-4 Turbo / second"
+      },
+      "plans": {},
+      "faq": [
+        {
+          "q": "Does Runway refund?",
+          "a": "No. The terms say all fees are non-refundable, and there are no retroactive refunds for price reductions or promotions."
+        },
+        {
+          "q": "Do credits roll over?",
+          "a": "Only on the Max plan, for one month. Standard and Pro credits do not roll over."
+        },
+        {
+          "q": "What happens when I cancel?",
+          "a": "You keep access until the end of the current billing period; no refund or credit is issued for the remaining time."
+        }
+      ],
+      "affiliate_en": "Runway Rewards — $15 flat per new paid subscriber plus view-based rewards; 3-month pilot, channel review."
+    },
+    "suno": {
+      "name": "Suno",
+      "tagline": "Full songs with vocals and lyrics — one generation costs 10 credits and returns two songs",
+      "summary": "Suno is the cheapest way to generate a finished song with vocals. The free tier is for listening only: no downloads and no commercial use.",
+      "best_for": [
+        "Songwriters who want vocals, lyrics and structure in one pass.",
+        "Anyone monetising music — Pro and above include commercial use."
+      ],
+      "free_use": "Free: 50 credits a day (about 1,500 a month), no downloads, non-commercial only.",
+      "watermark": "The free plan has no downloads at all, so watermarking does not apply. Watermarks on paid downloads are not stated.",
+      "commercial": "Commercial use starts at Pro ($10/month); the free plan is non-commercial.",
+      "refund_summary": "Paid plans auto-renew and can be cancelled any time; the treatment of remaining credits after cancellation is not stated (not confirmed). Subscription credits do not roll over — one-off purchased credits do not expire but need an active subscription.",
+      "credit_rollover": "Subscription credits do not roll over; purchased credits do not expire while subscribed.",
+      "refund": "Not confirmed.",
+      "metrics": {
+        "song": "1 song (one generation = 2 songs)"
+      },
+      "plans": {},
+      "faq": [
+        {
+          "q": "Why is one song 5 credits?",
+          "a": "A generation costs 10 credits and returns two songs, so the per-song figure is half. If you usually keep only one of the two, your real cost is higher."
+        },
+        {
+          "q": "Can I monetise songs made on the free plan?",
+          "a": "No. Free output is non-commercial and cannot be downloaded. Monetising requires Pro or above."
+        },
+        {
+          "q": "Is there a download limit?",
+          "a": "Yes — Pro allows 20 downloads a month and Premier 60. Extra credits do not bypass the download cap."
+        }
+      ],
+      "affiliate_en": "No public affiliate program."
+    },
+    "elevenlabs": {
+      "name": "ElevenLabs",
+      "tagline": "Voice synthesis, dubbing, sound effects and music on a single shared credit balance",
+      "summary": "ElevenLabs is priced per character and per minute, not per second, and one credit pool covers TTS, dubbing and music. Commercial licensing starts at Starter.",
+      "best_for": [
+        "Voice-over and dubbing work — 1 credit per character of TTS.",
+        "Producers who need voice, dub and music from one subscription."
+      ],
+      "free_use": "Free: 10,000 credits a month, non-commercial.",
+      "watermark": "Not confirmed — no audio watermark statement was found on the pricing page.",
+      "commercial": "The Commercial License is included from Starter ($6/month); Free is non-commercial.",
+      "refund_summary": "Cancel any time from the subscription page; access runs to the end of the billing period and unused paid credits expire. No refund policy is published (not confirmed). Paid-plan credits roll over up to two months, capped at three times the monthly allowance.",
+      "credit_rollover": "Up to 2 months on paid plans (balance capped at 3× monthly credits).",
+      "refund": "Not confirmed.",
+      "metrics": {
+        "tts1k": "TTS per 1,000 characters",
+        "stt1m": "Speech-to-text per minute",
+        "music1m": "Music per minute"
+      },
+      "plans": {},
+      "faq": [
+        {
+          "q": "Do credits roll over?",
+          "a": "Paid plans roll unused credits for up to two months, capped at three times the monthly allowance. Downgrading or cancelling ends rollover."
+        },
+        {
+          "q": "What do voice and music cost per minute?",
+          "a": "Music uses about 900 credits a minute, speech-to-text 330 a minute, and TTS 1,000 credits per 1,000 characters — all from the same pool."
+        },
+        {
+          "q": "How long does the $1 first month last?",
+          "a": "Starter is $1 for the first month and Creator $11, once per account. From the second month the regular $6 and $22 apply."
+        }
+      ],
+      "affiliate_en": "22% for 12 months on Starter, Creator, Pro and Scale; 11% on Business; enterprise excluded."
+    },
+    "elevenlabs-music": {
+      "name": "ElevenLabs Music",
+      "tagline": "Music generation inside ElevenLabs — about 900 credits per minute of audio",
+      "summary": "ElevenLabs has no music-only plan: music draws from the same credits as voice and dubbing. That makes it cheap per minute on paper but shared with every other task.",
+      "best_for": [
+        "Creators already on ElevenLabs for voice who need background music.",
+        "Short BGM rather than full vocal songs — cost scales by the minute."
+      ],
+      "free_use": "Free: 10,000 credits a month (about 11 minutes of music), non-commercial.",
+      "watermark": "Not confirmed — no watermark statement was found for music output.",
+      "commercial": "Music commercial use is included from Starter; Free is non-commercial.",
+      "refund_summary": "Cancel any time; access continues to the end of the paid period and remaining paid credits expire. No refund policy is published (not confirmed).",
+      "credit_rollover": "Up to 2 months on paid plans (balance capped at 3× monthly credits).",
+      "refund": "Not confirmed.",
+      "metrics": {
+        "min": "Music per minute",
+        "song3m": "3-minute song"
+      },
+      "plans": {},
+      "faq": [
+        {
+          "q": "Is there a music-only plan?",
+          "a": "No. You buy an ElevenLabs credit plan and music, dubbing and TTS share the same credits."
+        },
+        {
+          "q": "Does short BGM cost less?",
+          "a": "Yes. Pricing runs about 900 credits per minute, so a one-minute bed costs a third of a three-minute song."
+        },
+        {
+          "q": "Can I monetise free-tier music?",
+          "a": "No. Free is non-commercial; commercial use starts at Starter."
+        }
+      ],
+      "affiliate_en": "22% for 12 months on Starter, Creator, Pro and Scale; 11% on Business; enterprise excluded."
+    },
+    "landr": {
+      "name": "LANDR",
+      "tagline": "AI mastering, distribution and plugins in one subscription, priced per master",
+      "summary": "LANDR is a mastering service rather than a generator, so its cost is expressed per finished master. Annual plans are heavily discounted at year end.",
+      "best_for": [
+        "Artists mastering their own releases and distributing them from one place.",
+        "Anyone who can commit annually — the year-end sale halves the monthly equivalent."
+      ],
+      "free_use": "Three paid plans plus a 3-day LANDR Studio free trial.",
+      "watermark": "Not applicable — masters are delivered as files.",
+      "commercial": "Not confirmed — the commercial-use scope for masters needs a Terms check.",
+      "refund_summary": "Monthly and annual plans can be cancelled from settings; cancelling forfeits accumulated mastering and sample credits plus Studio access. Switching from another plan to Studio refunds the old balance within a few days.",
+      "credit_rollover": "Unused credits roll over while the subscription stays active.",
+      "refund": "Partial — plan-switch refunds only; general policy not confirmed.",
+      "metrics": {
+        "wav": "WAV master per song",
+        "mp3": "MP3 master per song"
+      },
+      "plans": {},
+      "faq": [
+        {
+          "q": "How is the per-song cost calculated?",
+          "a": "Monthly price divided by the plan's monthly master allowance. MP3 masters are effectively unlimited, so the comparison uses WAV."
+        },
+        {
+          "q": "Do credits roll over?",
+          "a": "Yes while the subscription is active. Cancelling removes accumulated mastering credits and Studio access."
+        },
+        {
+          "q": "Are refunds possible?",
+          "a": "Switching from another plan to Studio refunds the old balance within days. No general refund policy is published (not confirmed)."
+        }
+      ],
+      "affiliate_en": "$15 flat per successful referral (not recurring), 20% discount for the referred buyer."
+    }
+  },
+  "compares": {
+    "higgsfield-vs-dreamina": {
+      "headline": "Same Seedance 2.5 720p — where does it cost less?",
+      "scenario_labels": [
+        "One 5-second clip",
+        "One 10-second clip",
+        "One 60-second short"
+      ],
+      "editorial": [
+        "Both run ByteDance Seedance 2.5 at 720p. The difference is not output quality — it is credit price, billing currency and plan structure.",
+        "Dreamina bills in Korean won, so the invoice does not move with the exchange rate; Higgsfield bills in dollars, so your won cost moves with FX.",
+        "Higgsfield does not roll subscription credits over. Dreamina credit packs (Build: 301,500 credits for ₩604,311, valid 3 months) push the per-second cost lower — if you actually burn them in time.",
+        "Higgsfield's advantage is one subscription across Seedance, Kling, Veo and other models, and annual Ultra tiers cut the monthly price sharply."
+      ]
+    },
+    "luma-vs-hailuo": {
+      "headline": "Luma Ray3.2 vs Hailuo H3 — cost per second",
+      "scenario_labels": [
+        "One 5-second clip",
+        "One 10-second clip",
+        "One 60-second short"
+      ],
+      "editorial": [
+        "Luma works in credits; Hailuo prints dollars per second on its plan cards. Both are normalised here to the same basis, including 10% Korean VAT for the KRW figures.",
+        "Resolutions differ (Luma 720p, Hailuo 768p), so this is not the same frame. Luma's 1080p burns four times the credits of 720p and flips the ranking.",
+        "Hailuo's membership credits expire monthly and refunds are not supported. Luma also treats fees as final, so check before paying."
+      ]
+    },
+    "kling-vs-runway": {
+      "headline": "Kling 4.0 vs Runway Gen-4.5 — cost per second",
+      "scenario_labels": [
+        "One 5-second clip",
+        "One 10-second clip",
+        "One 60-second short"
+      ],
+      "editorial": [
+        "Kling's only verifiable public figure is the Pro-plan measurement (₩1,650–2,030 for 10 seconds). Other plans do not publish per-second burn, so their cells are empty.",
+        "Runway refunds nothing (only Max rolls credits for a month); Kling's refund terms are not published. For long-term use, that matters more than the per-second gap.",
+        "Entry price: Runway Standard $15, Kling Standard $10. On both, entry plans cost far more per second than top plans."
+      ]
+    },
+    "suno-vs-elevenlabs-music": {
+      "headline": "A vocal song generator vs an all-in-one audio platform",
+      "scenario_labels": [
+        "One song",
+        "Ten songs (single)",
+        "Thirty songs (EP)"
+      ],
+      "editorial": [
+        "Suno generates a finished vocal song in one pass; ElevenLabs Music shares one credit pool with TTS, dubbing and sound effects. The 'song' is not the same object.",
+        "Suno's figure is half a generation (10 credits returns two songs). If you keep one of the two, the real cost is roughly double.",
+        "ElevenLabs is priced for a three-minute song. A 30–60 second bed drops its per-song cost to about a third."
+      ]
+    },
+    "dreamina-vs-kling": {
+      "headline": "The two video tools Korean creators compare most",
+      "scenario_labels": [
+        "One 5-second clip",
+        "One 10-second clip",
+        "One 60-second short"
+      ],
+      "editorial": [
+        "Different models (Seedance 2.5 vs Kling 4.0). Read the per-second figure as a price signal, not a quality verdict.",
+        "Dreamina alone bills in won. Kling bills in dollars, so FX and card fees apply and the charge moves with the rate.",
+        "Dreamina has measured burn rates at 720p and 1080p; Kling only at 720p on Pro, so 1080p cannot be compared yet.",
+        "Turning off Dreamina's subscription raises burn from 29 to 37 credits per second at 720p — the subscription cost has to be counted too."
+      ]
+    },
+    "luma-vs-runway": {
+      "headline": "Two flagship video generators, cost per second",
+      "scenario_labels": [
+        "One 5-second clip",
+        "One 10-second clip",
+        "One 60-second short"
+      ],
+      "editorial": [
+        "Luma Ray3.2 and Runway Gen-4.5 are different models. Compare the price here and the footage separately.",
+        "Both reach their lowest per-second price on the top plan (Luma Ultra, Runway Max). On an entry plan you pay more than double.",
+        "Runway includes unlimited 4K upscaling on Pro and above; Luma's 1080p costs four times its 720p."
+      ]
+    },
+    "higgsfield-vs-kling": {
+      "headline": "A multi-model subscription vs buying Kling directly",
+      "scenario_labels": [
+        "One 5-second clip",
+        "One 10-second clip",
+        "One 60-second short"
+      ],
+      "editorial": [
+        "Higgsfield also runs Kling 4.0, but its per-second Kling burn is not published, so the comparison uses Higgsfield with Seedance 2.5 against Kling 4.0 directly.",
+        "Higgsfield's case is one subscription across Seedance, Kling, Veo and MiniMax; Kling's case is direct access to Kling's own features such as lipsync.",
+        "Higgsfield's affiliate terms exclude API and credit packs, so check pack pricing separately if you generate at volume."
+      ]
+    }
+  }
+}

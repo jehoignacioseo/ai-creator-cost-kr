@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% set page_path = 'compare/' %}
+{% block title %}1:1 비교 — AI 영상·음악 툴 원가 맞대결 ({{ today }}){% endblock %}
+{% block head_extra %}<script type="application/ld+json">{{ ld | tojson }}</script>{% endblock %}
+{% block description %}한국 크리에이터가 가장 많이 비교하는 AI 영상·음악 툴 조합의 1초당·1곡당 원화 원가를 나란히 계산했습니다. {{ today }} 환율·부가세 포함 기준.{% endblock %}
+
+{% block content %}
+<nav class="crumb wrap small"><a href="/">홈</a> <span>/</span> 1:1 비교</nav>
+
+<section class="wrap section">
+  <div class="sec-head">
+    <h1>1:1 비교</h1>
+    <p class="lead">“A랑 B 중에 뭐가 싸냐”에 숫자로 답하는 페이지입니다. 같은 설정·같은 부가세 기준으로 맞추고, 플랜 구조와 환불·해지 조건까지 같이 적었습니다.</p>
+    <p class="small muted">기준일 {{ today }} · 환율 1 USD = {{ fx|won(2) }}원 · 부가세 {{ vat_pct }}% 포함</p>
+  </div>
+</section>
+
+{% for group in groups %}
+<section class="wrap section">
+  <div class="sec-head"><h2>{{ group.label }}</h2><p class="small">{{ group.desc }}</p></div>
+  <div class="card-grid">
+    {% for c in group.cards %}
+    <a class="card" href="/compare/{{ c.slug }}/">
+      <div class="card-top">
+        <span class="tag {{ 'tag-video' if c.category == 'video' else 'tag-music' }}">{{ c.category_label }}</span>
+        <span class="small muted">{{ c.unit }} 기준</span>
+      </div>
+      <h3>{{ c.a.alias or c.a.tool.name }} vs {{ c.b.alias or c.b.tool.name }}</h3>
+      <p class="card-desc">{{ c.headline }}</p>
+      <div class="card-foot">
+        <span class="price">{{ money(c.a.best.best) }}<small>/{{ c.unit }}</small></span>
+        <span class="small muted">vs {{ money(c.b.best.best) }}/{{ c.unit }}</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+
+<section class="wrap section">
+  <div class="callout">
+    <h2>비교 페이지를 읽는 법</h2>
+    <ol>
+      <li><strong>모델이 다르면 가격만 비교합니다.</strong> 같은 모델(예: Seedance 2.5)끼리는 가격 차이가 곧 같은 결과물의 비용 차이지만, 다른 모델끼리는 화질·모션 차이가 있어 단가만으로 우열을 정할 수 없습니다.</li>
+      <li><strong>‘가장 싼 조합’은 대개 최상위 플랜입니다.</strong> 소량만 쓴다면 입문 플랜 단가를 함께 보세요. 두 값을 같이 적어 두었습니다.</li>
+      <li><strong>환불·해지 조건이 가격을 뒤집습니다.</strong> 환불이 안 되는 툴에서 한 달 잘못 결제하면 1년치 단가 차이보다 클 수 있습니다.</li>
+    </ol>
+  </div>
+</section>
+{% endblock %}

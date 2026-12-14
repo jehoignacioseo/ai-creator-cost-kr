@@ -1,0 +1,36 @@
+{% extends "en/base.html" %}
+{% block title %}Refund &amp; cancellation terms — 10 AI video and music tools{% endblock %}
+{% block description %}Auto-renewal, how to cancel, what happens to unused credits and the refund policy for Kling, Runway, Luma, Hailuo, Suno, ElevenLabs, LANDR and more — as stated by each vendor.{% endblock %}
+
+{% block content %}
+<nav class="crumb wrap small"><a href="/en/">Home</a> <span>/</span> Refunds</nav>
+
+<section class="wrap tool-head">
+  <div>
+    <div class="head-tags"><span class="tag tag-plain">Updated {{ today }}</span></div>
+    <h1>Refund &amp; cancellation terms</h1>
+    <p class="lead">“Cancel anytime” is not the same everywhere. Some tools wipe unused credits on cancellation, some let you use the period out, and some publish no refund policy at all.</p>
+    <p class="small muted">Only statements found on vendor pages are listed. “Not confirmed” means the vendor does not publish it — not that no such policy exists.</p>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="table-scroll">
+    <table class="refunds" data-sortable>
+      <thead><tr><th>Tool</th><th>Auto-renewal &amp; cancellation</th><th>Credit rollover</th><th>Refund</th><th>Source</th></tr></thead>
+      <tbody>
+      {% for t in tools %}
+        <tr>
+          <td class="strong"><a class="tool-link" href="/en/tools/{{ t.slug }}/">{{ t.display_name }}</a></td>
+          <td class="small">{{ t.refund_summary }}</td>
+          <td class="small">{{ t.credit_rollover_en or '—' }}</td>
+          <td class="small">{{ t.refund_en or '—' }}</td>
+          <td class="small muted"><a href="{{ t.pricing_url }}" rel="nofollow noopener" target="_blank">Pricing page</a><br>{{ t.verified_at }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Vendor terms always win. Each tool page links the page the statement was read from.</p>
+</section>
+{% endblock %}
