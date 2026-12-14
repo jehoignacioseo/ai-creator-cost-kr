@@ -1,6 +1,6 @@
 {
   "date": "2026-12-14",
-  "generated_at": "2026-12-14T20:02:14+09:00",
+  "generated_at": "2026-12-14T20:03:00+09:00",
   "fx": {
     "usd_krw": 1325.3125,
     "source": "open.er-api.com",
@@ -11,16 +11,12 @@
   "tools": {
     "dreamina": {
       "url": "https://dreamina.capcut.com/ai-tool/home",
-      "checked_at": "2026-12-14T20:02:10+09:00",
+      "checked_at": "2026-12-14T20:02:57+09:00",
       "http": 200,
-      "sha256": "b42829a4da640ca6",
-      "bytes": 1525265,
-      "price_sig": "ed39fa793d440642",
-      "price_tokens": [
-        "$100.",
-        "$4.99",
-        "$44,000"
-      ],
+      "sha256": "6477afe21b72ee79",
+      "bytes": 1012630,
+      "price_sig": "e3b0c44298fc1c14",
+      "price_tokens": [],
       "keywords_expected": [],
       "keywords_found": [],
       "status": "ok",
@@ -28,7 +24,7 @@
     },
     "elevenlabs-music": {
       "url": "https://elevenlabs.io/pricing",
-      "checked_at": "2026-12-14T20:02:11+09:00",
+      "checked_at": "2026-12-14T20:02:57+09:00",
       "http": 200,
       "sha256": "7fe01856955e781a",
       "bytes": 691446,
@@ -141,7 +137,7 @@
     },
     "elevenlabs": {
       "url": "https://elevenlabs.io/pricing",
-      "checked_at": "2026-12-14T20:02:11+09:00",
+      "checked_at": "2026-12-14T20:02:58+09:00",
       "http": 200,
       "sha256": "7fe01856955e781a",
       "bytes": 691446,
@@ -254,9 +250,9 @@
     },
     "hailuo": {
       "url": "https://hailuoai.video/pricing",
-      "checked_at": "2026-12-14T20:02:12+09:00",
+      "checked_at": "2026-12-14T20:02:58+09:00",
       "http": 200,
-      "sha256": "fba7a3466ae5136b",
+      "sha256": "f879c1312fae0b45",
       "bytes": 754939,
       "price_sig": "31df5645d4b0945e",
       "price_tokens": [
@@ -352,7 +348,7 @@
     },
     "higgsfield": {
       "url": "https://higgsfield.ai/pricing.md",
-      "checked_at": "2026-12-14T20:02:12+09:00",
+      "checked_at": "2026-12-14T20:02:59+09:00",
       "http": 200,
       "sha256": "ebd8664183bc481c",
       "bytes": 28996,
@@ -400,7 +396,7 @@
     },
     "kling": {
       "url": "https://kling.ai/app/membership",
-      "checked_at": "2026-12-14T20:02:12+09:00",
+      "checked_at": "2026-12-14T20:02:59+09:00",
       "http": 200,
       "sha256": "9a3eb6c40692da02",
       "bytes": 143530,
@@ -416,7 +412,7 @@
     },
     "landr": {
       "url": "https://www.landr.com/pricing/",
-      "checked_at": "2026-12-14T20:02:13+09:00",
+      "checked_at": "2026-12-14T20:02:59+09:00",
       "http": 200,
       "sha256": "7746fa6b1c68f69c",
       "bytes": 53658,
@@ -432,10 +428,10 @@
     },
     "luma": {
       "url": "https://lumalabs.ai/pricing",
-      "checked_at": "2026-12-14T20:02:13+09:00",
+      "checked_at": "2026-12-14T20:02:59+09:00",
       "http": 200,
-      "sha256": "c913330daaad5377",
-      "bytes": 768831,
+      "sha256": "7e93108a1a2389a7",
+      "bytes": 768834,
       "price_sig": "b8aa6f2b750444e0",
       "price_tokens": [
         "$1",
@@ -504,7 +500,7 @@
     },
     "runway": {
       "url": "https://runwayml.com/pricing",
-      "checked_at": "2026-12-14T20:02:13+09:00",
+      "checked_at": "2026-12-14T20:03:00+09:00",
       "http": 200,
       "sha256": "128cd3031e510765",
       "bytes": 1339464,
@@ -584,10 +580,10 @@
     },
     "suno": {
       "url": "https://suno.com/pricing",
-      "checked_at": "2026-12-14T20:02:13+09:00",
+      "checked_at": "2026-12-14T20:03:00+09:00",
       "http": 200,
-      "sha256": "b7d562c9d1adda4e",
-      "bytes": 437508,
+      "sha256": "68f152ac3cd56a02",
+      "bytes": 437506,
       "price_sig": "e6174b9915f88cb9",
       "price_tokens": [
         "$0",

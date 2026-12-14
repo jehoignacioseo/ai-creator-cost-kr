@@ -39,7 +39,7 @@
           <th class="num">연 결제<br><small>월환산·포함</small></th>
           <th class="num">첫 달</th>
           <th class="num">월 크레딧</th>
-          <th class="num">크레딧당<br><small>원</small></th>
+          {% if tool.uses_credits %}<th class="num">크레딧당<br><small>원</small></th>{% endif %}
           <th>비고</th>
         </tr>
       </thead>
@@ -52,7 +52,7 @@
           <td class="num" data-v="{{ p.month_annual_krw or '' }}">{{ won(p.month_annual_krw) if p.month_annual_krw else '—' }}</td>
           <td class="num" data-v="{{ p.first_month_krw or '' }}">{{ won(p.first_month_krw) if p.first_month_krw else '—' }}</td>
           <td class="num" data-v="{{ p.credits_month or p.credits_total or '' }}">{{ '{:,}'.format(p.credits_month or p.credits_total) if (p.credits_month or p.credits_total) else '—' }}</td>
-          <td class="num muted" data-v="{{ p.krw_per_credit or '' }}">{{ won(p.krw_per_credit, 2) if p.krw_per_credit else '—' }}</td>
+          {% if tool.uses_credits %}<td class="num muted" data-v="{{ p.krw_per_credit or '' }}">{{ won(p.krw_per_credit, 2) if p.krw_per_credit else '—' }}</td>{% endif %}
           <td class="small muted">{{ p.notes or '' }}</td>
         </tr>
       {% endfor %}

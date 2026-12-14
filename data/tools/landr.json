@@ -17,8 +17,8 @@
       "usd_month": 13.0,
       "usd_month_annual": 8.25,
       "usd_year_total": 99.0,
-      "credits_month": 100,
-      "notes": "MP3 마스터 무제한, 아티스트 1명 유통, 샘플 100크레딧. 연간 '4개월 무료'"
+      "notes": "MP3 마스터 무제한, 아티스트 1명 유통, 샘플 100크레딧. 연간 '4개월 무료'",
+      "samples_month": 100
     },
     {
       "name": "Studio Standard",
@@ -26,9 +26,9 @@
       "usd_month": 20.0,
       "usd_month_annual": 8.28,
       "usd_year_total": 99.36,
-      "credits_month": 150,
       "wav_masters_month": 3,
-      "notes": "MP3 무제한 + WAV 월 3곡, 아티스트 3명. 연말 세일 31% 할인 표기"
+      "notes": "MP3 무제한 + WAV 월 3곡, 아티스트 3명. 연말 세일 31% 할인 표기",
+      "samples_month": 150
     },
     {
       "name": "Studio Pro",
@@ -36,8 +36,8 @@
       "usd_month": 25.0,
       "usd_month_annual": 12.5,
       "usd_year_total": 150.0,
-      "credits_month": 200,
-      "notes": "WAV·HDWAV 무제한, 아티스트 5명, 마스터링 플러그인 PRO. 연말 세일 50% 할인 표기"
+      "notes": "WAV·HDWAV 무제한, 아티스트 5명, 마스터링 플러그인 PRO. 연말 세일 50% 할인 표기",
+      "samples_month": 200
     }
   ],
   "metrics": [

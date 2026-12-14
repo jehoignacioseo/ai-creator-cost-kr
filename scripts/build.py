@@ -178,7 +178,9 @@ def build_tool(tool, fx, vat):
                 cheapest = {"cost": c["best"], "plan": c["plan"], "basis": c["basis"],
                             "label": primary["label"], "unit": primary.get("unit", "초")}
 
-    return {**tool, "plans_computed": plans, "metrics_computed": metrics,
+    uses_credits = any(m.get("credits_per_unit") for m in metrics)
+
+    return {**tool, "plans_computed": plans, "metrics_computed": metrics, "uses_credits": uses_credits,
             "primary": primary, "cheapest": cheapest}
 
 
