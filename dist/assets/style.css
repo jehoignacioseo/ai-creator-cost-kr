@@ -238,10 +238,10 @@ body{font-size:16px;line-height:1.7}
 .hero-facts li{padding:16px 18px;border-radius:16px}
 .hero-facts li span{font-size:11.5px;letter-spacing:.02em}
 .hero-facts li strong{font-size:20px;margin-top:4px;letter-spacing:-.03em}
-.hero-answer{background:#fff;border-color:#cfe8e3!important;box-shadow:0 1px 2px rgba(16,24,40,.04),0 10px 24px -12px rgba(15,118,110,.28)}
-.hero-answer span{color:var(--accent-2);font-weight:700}
-.hero-answer strong{font-size:30px;color:var(--accent-2);line-height:1.1}
-.hero-answer strong em{font-style:normal;font-size:14px;font-weight:700;color:var(--muted);margin-left:6px}
+.hero-facts li.hero-answer{background:#fff;border-color:#cfe8e3;box-shadow:0 1px 2px rgba(16,24,40,.04),0 10px 24px -12px rgba(15,118,110,.28)}
+.hero-facts .hero-answer span{color:var(--accent-2);font-weight:700}
+.hero-facts .hero-answer strong{font-size:30px;color:var(--accent-2);line-height:1.15;margin-top:6px}
+.hero-facts .hero-answer strong em{font-style:normal;font-size:14px;font-weight:700;color:var(--muted);margin-left:6px}
 .hero-answer a{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:600;color:var(--ink-2)}
 .hero-answer a:hover{color:var(--accent-2)}
 .ha-note{display:block;font-style:normal;font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.45}
@@ -308,5 +308,5 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 /* 통화에 따라 부가세 표기·보조 열을 바꾼다 */
 html[data-ccy="KRW"] .only-fx{display:none}
 html:not([data-ccy="KRW"]) .only-krw{display:none}
-.hero-answer strong{white-space:nowrap}
-.hero-answer strong em{white-space:nowrap}
+.hero-facts .hero-answer strong{white-space:nowrap}
+.hero-facts .hero-answer strong em{white-space:nowrap}
