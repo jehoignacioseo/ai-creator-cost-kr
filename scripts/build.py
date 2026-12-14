@@ -255,10 +255,14 @@ def build_compare(pair, tools_by_slug, lang="ko", fx=None, vat=0.0):
         if spec.get("alt"):
             am = next((m for m in tool["metrics_computed"] if m.get("key") == spec["alt"]["metric"]), None)
             if am:
-                aval = [c["best"] for c in am["cells"] if c["best"]]
-                if aval:
+                pairs = list(zip(am["cells"], tool["plans_computed"]))
+                regular = [c["best"] for c, p in pairs
+                           if c["best"] and not p.get("one_off") and (p.get("usd_month") or p.get("krw_month"))]
+                packs = [c["best"] for c, p in pairs if c["best"] and p.get("one_off")]
+                pool = regular or packs
+                if pool:
                     alt = {"label": spec["alt"]["label"] if lang == "ko" else spec["alt"].get("label_en", spec["alt"]["label"]),
-                           "cost": min(aval)}
+                           "cost": min(pool)}
 
         free = None
         for p in tool["plans_computed"]:
