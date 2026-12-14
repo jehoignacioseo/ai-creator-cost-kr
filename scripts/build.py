@@ -196,8 +196,6 @@ def localize_promos(rows, tools_by_slug, en):
             row["badge_text"] = o["badge"]
         if o.get("alt_price_label"):
             row["alt_label"] = o["alt_price_label"]
-        if o.get("category"):
-            row["category_label"] = o["category"]
         if r["unit"]:
             row["unit"] = o.get("unit") or PROMO_UNIT_EN.get(r["unit"], r["unit"])
         if r["alt_unit"]:
@@ -206,6 +204,8 @@ def localize_promos(rows, tools_by_slug, en):
         if t:
             row["tool"] = t.get("display_name") or t["name"]
             row["category_label"] = t.get("category_label", row["category_label"])
+        if o.get("category"):          # 툴 분류와 다른 경우(예: ElevenLabs는 음성)만 직접 지정
+            row["category_label"] = o["category"]
         out.append(row)
     return out
 
