@@ -180,7 +180,20 @@ def build_tool(tool, fx, vat):
 
     uses_credits = any(m.get("credits_per_unit") for m in metrics)
 
+    # 입문 플랜(가장 작은 유료 플랜) 단가 — 최저가가 최상위 플랜에 몰리는 걸 보정해 보여준다
+    entry = None
+    if primary:
+        for c in primary["cells"]:
+            plan = next((p for p in plans if p["name"] == c["plan"]), {})
+            if plan.get("one_off") or not c["best"] or (plan.get("usd_month") == 0):
+                continue
+            entry = {"cost": c["best"], "plan": c["plan"], "basis": c["basis"],
+                     "label": primary["label"], "unit": primary.get("unit", "초")}
+            if c["best"]:
+                break
+
     return {**tool, "plans_computed": plans, "metrics_computed": metrics, "uses_credits": uses_credits,
+            "entry": entry,
             "primary": primary, "cheapest": cheapest}
 
 

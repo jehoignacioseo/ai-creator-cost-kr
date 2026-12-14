@@ -46,7 +46,7 @@
 <section class="wrap section" id="video">
   <div class="sec-head">
     <h2>영상 1초당 원가 순위</h2>
-    <p class="small">각 툴에서 <strong>가장 싼 플랜 × 대표 설정</strong> 기준입니다. 표의 값은 ‘월 결제’와 ‘연 결제’ 중 싼 쪽이고, 어느 쪽인지 옆에 적었습니다. 모델·해상도가 서로 다르므로 순위는 “가격 신호”로만 보세요. 머리글을 누르면 정렬됩니다.</p>
+    <p class="small">‘원/초’는 툴 안에서 <strong>가장 싼 플랜</strong> 기준이고, ‘입문 플랜’은 <strong>가장 작은 유료 플랜</strong> 기준입니다(최저가가 최상위 플랜에 몰리는 경우가 많아 둘을 같이 적었습니다). 값은 ‘월 결제’와 ‘연 결제’ 중 싼 쪽이고, 어느 쪽인지 적었습니다. 모델·해상도가 서로 다르므로 순위는 “가격 신호”로만 보세요.</p>
   </div>
   <div class="table-scroll">
     <table class="rank" data-sortable>
@@ -55,7 +55,7 @@
           <th>#</th><th>툴</th><th>플랜</th><th>결제</th><th>기준 설정</th>
           <th class="num">원/초<br><small>부가세 포함</small></th>
           <th class="num">원/초<br><small>부가세 별도</small></th>
-          <th>10초 클립</th>
+          <th class="num">입문 플랜<br><small>원/초</small></th>
         </tr>
       </thead>
       <tbody>
@@ -69,7 +69,7 @@
           <td class="small">{{ c.label if c else '—' }}</td>
           <td class="num strong" data-v="{{ c.cost if c else '' }}">{{ won(c.cost) if c else '—' }}</td>
           <td class="num muted" data-v="{{ (c.cost / (1 + vat)) if c else '' }}">{{ won(c.cost / (1 + vat)) if c else '—' }}</td>
-          <td class="num small muted">{% if c %}{{ won(c.cost * 10) }}원{% endif %}</td>
+          <td class="num small" data-v="{{ t.entry.cost if t.entry else '' }}">{% if t.entry %}{{ won(t.entry.cost) }}<br><small class="muted">{{ t.entry.plan }}·{{ t.entry.basis }}</small>{% endif %}</td>
         </tr>
       {% endfor %}
       </tbody>
@@ -114,7 +114,7 @@
     <table class="rank" data-sortable>
       <thead>
         <tr><th>#</th><th>툴</th><th>플랜</th><th>결제</th><th>기준</th>
-        <th class="num">원/곡<br><small>부가세 포함</small></th><th>비고</th></tr>
+        <th class="num">원/곡<br><small>부가세 포함</small></th><th class="num">입문 플랜<br><small>원/곡</small></th><th>비고</th></tr>
       </thead>
       <tbody>
       {% for t in per_song %}
@@ -126,6 +126,7 @@
           <td class="small muted">{{ c.basis if c else '—' }}</td>
           <td class="small">{{ c.label if c else '—' }}</td>
           <td class="num strong" data-v="{{ c.cost if c else '' }}">{{ won(c.cost) if c else '—' }}</td>
+          <td class="num small" data-v="{{ t.entry.cost if t.entry else '' }}">{% if t.entry %}{{ won(t.entry.cost) }}<br><small class="muted">{{ t.entry.plan }}·{{ t.entry.basis }}</small>{% endif %}</td>
           <td class="small muted">
             {% if t.slug == 'suno' %}Pro 다운로드 한도 20곡/월
             {% elif t.slug == 'landr' %}WAV 마스터 한도 기준 · MP3는 무제한

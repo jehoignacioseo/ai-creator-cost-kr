@@ -55,7 +55,7 @@
   "metrics": [
     {
       "key": "k40_720",
-      "label": "Kling 4.0 720p 10초 클립",
+      "label": "Kling 4.0 720p 1초 (10초 클립 기준)",
       "unit": "초",
       "unit_divisor": 10,
       "model": "Kling 4.0",
@@ -67,9 +67,17 @@
         "plan": "Pro"
       },
       "source": "본인 계정 실측 — 10초 생성에 1,650~2,030원"
+    },
+    {
+      "key": "lipsync",
+      "label": "립싱크 추가 1초",
+      "unit": "초",
+      "model": "Kling Lipsync",
+      "credits_per_unit": 1,
+      "source": "본인 계정 실측(2026-12-01): 립싱크 5초당 5크레딧 추가"
     }
   ],
-  "metrics_note": "립싱크는 5초당 5크레딧 추가(계정 실측). 모델별 할인(Kling 4.0 Dolby Vision 얼리액세스 62% 할인, Kling Image 4.0 최대 67% 할인)이 별도로 걸립니다.",
+  "metrics_note": "립싱크는 영상 생성 위에 5초당 5크레딧이 추가로 붙습니다(계정 실측). 모델별 할인(Kling 4.0 Dolby Vision 얼리액세스 62% 할인, Kling Image 4.0 최대 67% 할인)이 별도로 걸립니다.",
   "promos": [
     {
       "status": "live",

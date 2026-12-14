@@ -125,7 +125,7 @@
 <section class="wrap section" id="video">
   <div class="sec-head">
     <h2>영상 1초당 원가 순위</h2>
-    <p class="small">각 툴에서 <strong>가장 싼 플랜 × 대표 설정</strong> 기준입니다. 표의 값은 ‘월 결제’와 ‘연 결제’ 중 싼 쪽이고, 어느 쪽인지 옆에 적었습니다. 모델·해상도가 서로 다르므로 순위는 “가격 신호”로만 보세요. 머리글을 누르면 정렬됩니다.</p>
+    <p class="small">‘원/초’는 툴 안에서 <strong>가장 싼 플랜</strong> 기준이고, ‘입문 플랜’은 <strong>가장 작은 유료 플랜</strong> 기준입니다(최저가가 최상위 플랜에 몰리는 경우가 많아 둘을 같이 적었습니다). 값은 ‘월 결제’와 ‘연 결제’ 중 싼 쪽이고, 어느 쪽인지 적었습니다. 모델·해상도가 서로 다르므로 순위는 “가격 신호”로만 보세요.</p>
   </div>
   <div class="table-scroll">
     <table class="rank" data-sortable>
@@ -134,7 +134,7 @@
           <th>#</th><th>툴</th><th>플랜</th><th>결제</th><th>기준 설정</th>
           <th class="num">원/초<br><small>부가세 포함</small></th>
           <th class="num">원/초<br><small>부가세 별도</small></th>
-          <th>10초 클립</th>
+          <th class="num">입문 플랜<br><small>원/초</small></th>
         </tr>
       </thead>
       <tbody>
@@ -146,7 +146,7 @@
           <td class="small">Ray3.2 720p 1초</td>
           <td class="num strong" data-v="48.59479166666667">48.6</td>
           <td class="num muted" data-v="44.177083333333336">44.2</td>
-          <td class="num small muted">486원</td>
+          <td class="num small" data-v="72.8921875">72.9<br><small class="muted">Plus·연</small></td>
         </tr>
         <tr>
           <td class="rank-no">2</td>
@@ -156,7 +156,7 @@
           <td class="small">H3 768p 1초</td>
           <td class="num strong" data-v="68.51865625">68.5</td>
           <td class="num muted" data-v="62.2896875">62.3</td>
-          <td class="num small muted">685원</td>
+          <td class="num small" data-v="86.01278125">86.0<br><small class="muted">Standard·연</small></td>
         </tr>
         <tr>
           <td class="rank-no">3</td>
@@ -166,7 +166,7 @@
           <td class="small">Seedance 2.5 720p 1초</td>
           <td class="num strong" data-v="130.39602430555556">130</td>
           <td class="num muted" data-v="118.54184027777777">119</td>
-          <td class="num small muted">1,304원</td>
+          <td class="num small" data-v="718.1230324074074">718<br><small class="muted">Starter·월</small></td>
         </tr>
         <tr>
           <td class="rank-no">4</td>
@@ -176,17 +176,17 @@
           <td class="small">Gen-4.5 1초</td>
           <td class="num strong" data-v="139.953">140</td>
           <td class="num muted" data-v="127.22999999999999">127</td>
-          <td class="num small muted">1,400원</td>
+          <td class="num small" data-v="335.8872">336<br><small class="muted">Standard·연</small></td>
         </tr>
         <tr>
           <td class="rank-no">5</td>
           <td><a class="tool-link" href="/tools/kling/">Kling AI</a></td>
           <td>Pro</td>
           <td class="small muted">월</td>
-          <td class="small">Kling 4.0 720p 10초 클립</td>
+          <td class="small">Kling 4.0 720p 1초 (10초 클립 기준)</td>
           <td class="num strong" data-v="184.0">184</td>
           <td class="num muted" data-v="167.27272727272725">167</td>
-          <td class="num small muted">1,840원</td>
+          <td class="num small" data-v="184.0">184<br><small class="muted">Pro·월</small></td>
         </tr>
         <tr>
           <td class="rank-no">6</td>
@@ -196,7 +196,7 @@
           <td class="small">Seedance 2.5 720p 1초 (고급 구독 할인)</td>
           <td class="num strong" data-v="375.7085020242915">376</td>
           <td class="num muted" data-v="341.55318365844676">342</td>
-          <td class="num small muted">3,757원</td>
+          <td class="num small" data-v="375.7085020242915">376<br><small class="muted">고급 8.6K·월</small></td>
         </tr>
       </tbody>
     </table>
@@ -235,7 +235,7 @@
     <table class="rank" data-sortable>
       <thead>
         <tr><th>#</th><th>툴</th><th>플랜</th><th>결제</th><th>기준</th>
-        <th class="num">원/곡<br><small>부가세 포함</small></th><th>비고</th></tr>
+        <th class="num">원/곡<br><small>부가세 포함</small></th><th class="num">입문 플랜<br><small>원/곡</small></th><th>비고</th></tr>
       </thead>
       <tbody>
         <tr>
@@ -245,6 +245,7 @@
           <td class="small muted">연</td>
           <td class="small">1곡 (생성 1회 = 2곡)</td>
           <td class="num strong" data-v="17.494125">17.5</td>
+          <td class="num small" data-v="23.325500000000005">23.3<br><small class="muted">Pro·연</small></td>
           <td class="small muted">
 Pro 다운로드 한도 20곡/월
           </td>
@@ -256,6 +257,7 @@ Pro 다운로드 한도 20곡/월
           <td class="small muted">연</td>
           <td class="small">3분 곡 1곡</td>
           <td class="num strong" data-v="541.2244921875">541</td>
+          <td class="num small" data-v="656.0296875">656<br><small class="muted">Starter·연</small></td>
           <td class="small muted">
 ElevenLabs 전체 크레딧 공유          </td>
         </tr>
@@ -266,6 +268,7 @@ ElevenLabs 전체 크레딧 공유          </td>
           <td class="small muted">연</td>
           <td class="small">WAV 마스터 1곡</td>
           <td class="num strong" data-v="4023.6487500000003">4,024</td>
+          <td class="num small" data-v="4023.6487500000003">4,024<br><small class="muted">Studio Standard·연</small></td>
           <td class="small muted">
 WAV 마스터 한도 기준 · MP3는 무제한
           </td>
