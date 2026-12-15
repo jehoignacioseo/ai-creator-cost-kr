@@ -32,6 +32,7 @@
         {% if per_second and per_second[0].cheapest %}
         <strong>{{ per_second[0].cheapest.cost|money_usd }}<em>/sec</em></strong>
         <a href="/en/tools/{{ per_second[0].slug }}/">{{ per_second[0].display_name }} · {{ per_second[0].cheapest.plan }} →</a>
+        <em class="ha-note">Subscription plans only · credit-pack rates are in the deals table below</em>
         {% endif %}
       </li>
       <li class="hero-answer">
@@ -98,10 +99,12 @@
               <strong>{{ p.headline }}</strong>
               {% if p.detail %}<span class="pn-detail">{{ p.detail }}</span>{% endif %}
               {% if p.price_basis %}<span class="pn-basis">How we got it: {{ p.price_basis }}</span>{% endif %}
+              {% if p.link %}<a class="pn-more" href="{{ p.link }}">{{ p.link_text or 'See the details' }} →</a>{% endif %}
             </td>
             <td data-l="End / status" class="pn-when">
-              <span class="tag {{ 'tag-ending' if p.badge_code == 'ending' else ('tag-live' if p.badge_code == 'live' else ('tag-plain' if p.badge_code == 'always' else 'tag-mid')) }}">{{ p.badge_text }}</span>
+              <span class="tag {{ 'tag-ending' if p.badge_code == 'ending' else ('tag-live' if p.badge_code == 'live' else ('tag-plain' if p.badge_code in ('always','ended') else 'tag-mid')) }}">{{ p.badge_text }}</span>
               {% if p.ends %}<span class="pn-ends">{{ p.ends }}</span>{% endif %}
+              {% if p.expired %}<span class="pn-ends">Not a price you can pay today</span>{% endif %}
             </td>
             <td data-l="Key terms" class="pn-cond">{{ p.conditions }}</td>
           </tr>
@@ -110,6 +113,10 @@
       </table>
     </div>
     <p class="note">Deal prices are calculated only from the amount and the credit burn a vendor publishes (no estimates). “vs list price” compares against the list rate in the same unit. End times follow each vendor's wording or countdown and may be off by minutes; always-on or undated deals can change at the next check.</p>
+
+    {% for s in sales %}
+    {% with sale = s %}{% include "en/_packs.html" %}{% endwith %}
+    {% endfor %}
   </div>
 </section>
 {% endif %}
@@ -125,7 +132,8 @@
         <tr><th>#</th><th>Tool</th><th>Plan</th><th>Billing</th><th>Setting</th>
         <th class="num">Per second<br><small class="only-krw">VAT incl.</small><small class="only-fx">excl. VAT</small></th>
         <th class="num only-fx">Per second<br><small>KRW, VAT incl.</small></th>
-        <th class="num">Entry plan<br><small>per second</small></th></tr>
+        <th class="num">Entry plan<br><small>per second</small></th>
+        <th class="num">With a pack<br><small>per second</small></th></tr>
       </thead>
       <tbody>
       {% for t in per_second %}
@@ -139,12 +147,13 @@
           <td class="num strong" data-v="{{ c.cost if c else '' }}">{{ c.cost|money_usd if c else '—' }}</td>
           <td class="num muted" data-v="{{ c.cost if c else '' }}">{{ money(c.cost) if c else '—' }}</td>
           <td class="num small" data-v="{{ t.entry.cost if t.entry else '' }}">{% if t.entry %}{{ t.entry.cost|money_usd }}<br><small class="muted">{{ t.entry.plan }} · {{ t.entry.basis }}</small>{% endif %}</td>
+          <td class="num small pn-packcell" data-v="{{ t.pack.lo if t.pack else '' }}">{% if t.pack %}{{ t.pack.lo|money_usd }}~{{ t.pack.hi|money_usd }}<br><small class="muted">{% if t.pack.build %}Build {{ t.pack.build|money_usd }}{% endif %}{% endif %}</td>
         </tr>
       {% endfor %}
       </tbody>
     </table>
   </div>
-  <p class="note">Higgsfield, Dreamina and Kling credit burn rates come from our own test accounts (dated on each tool page). Luma, Runway, Hailuo and ElevenLabs publish credits-per-second or dollars-per-second on their pricing pages and those figures are used as-is.</p>
+  <p class="note">Higgsfield, Dreamina and Kling credit burn rates come from our own test accounts (dated on each tool page). Luma, Runway, Hailuo and ElevenLabs publish credits-per-second or dollars-per-second on their pricing pages and those figures are used as-is. The ranking compares <strong>subscription plans</strong> only; where credit packs are far cheaper (Dreamina) the pack rate is shown in its own column (45.8–118 KRW/sec, Build 301,500 at 58 KRW/sec).</p>
 </section>
 
 {% if audio %}

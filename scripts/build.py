@@ -88,6 +88,19 @@ def fx_money(v, ccy, fx, rates, vat, decimals=None):
     return Markup(f'<span class="money" data-krw="{v}">{sign}{sym}{abs(val):,.{d}f}</span>')
 
 
+def is_past(iso):
+    """ISO 시각이 이미 지났는지 — 특가 자동 종료 표시에 쓴다."""
+    if not iso:
+        return False
+    try:
+        d = dt.datetime.fromisoformat(str(iso))
+    except ValueError:
+        return False
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=KST)
+    return d < dt.datetime.now(KST)
+
+
 def promo_value(spec, fx, vat):
     """특가·정가 spec → (low, high) 원화(부가세 포함) 또는 None.
 
@@ -130,6 +143,136 @@ def cell_money(vals, ccy, fx, rates, vat):
 PROMO_UNIT_EN = {"초": "sec", "곡": "song", "월": "month", "1,000자": "1,000 chars"}
 
 
+def build_credit_sale(tool):
+    """크레딧 팩 비교 — 팩마다 초당 단가(고급 유지·해지 후)·총 생성 시간·하루 소진 페이스를 계산한다.
+
+    data/tools/*.json 의 credit_sale 블록이 있는 툴만 대상. 금액은 모두 원화(부가세 포함)이고,
+    원/초 값은 템플릿에서 통화 전환 span 으로 그린다.
+    """
+    cs = tool.get("credit_sale")
+    if not cs:
+        return None
+    rs = float(cs.get("rate_sub") or 29)
+    rt = float(cs.get("rate_std") or 37)
+    groups, weekly, by_key = [], [], {}
+    for g in cs.get("groups", []):
+        items = []
+        for it in g.get("items", []):
+            credits, krw = float(it["credits"]), float(it["krw"])
+            days = float(it.get("days") or 90)
+            per = krw / credits
+            row = {**it,
+                   "per_credit": round(per, 4),
+                   "sub_won": round(per * rs, 2),
+                   "std_won": round(per * rt, 2),
+                   "min_sub": credits / rs / 60,
+                   "min_std": credits / rt / 60,
+                   "pace_sub": credits / rs / 60 / days,
+                   "pace_std": credits / rt / 60 / days,
+                   "requires_label": (it.get("requires", "") + " 구독자 이상").strip()}
+            items.append(row)
+            by_key[it["key"]] = row
+        items.sort(key=lambda r: r["sub_won"])
+        summary = None
+        if g.get("compare_only") and items:
+            offs = [i["off"] for i in items if i.get("off") is not None]
+            summary = {
+                "count": len(items),
+                "krw_lo": min(i["krw"] for i in items), "krw_hi": max(i["krw"] for i in items),
+                "cr_lo": min(i["credits"] for i in items), "cr_hi": max(i["credits"] for i in items),
+                "sub_lo": min(i["sub_won"] for i in items), "sub_hi": max(i["sub_won"] for i in items),
+                "std_lo": min(i["std_won"] for i in items), "std_hi": max(i["std_won"] for i in items),
+                "min_lo": min(i["min_sub"] for i in items), "min_hi": max(i["min_sub"] for i in items),
+                "pace_lo": min(i["pace_sub"] for i in items), "pace_hi": max(i["pace_sub"] for i in items),
+                "off_lo": min(offs) if offs else None, "off_hi": max(offs) if offs else None,
+            }
+        else:
+            weekly.extend(items)
+        groups.append({**g, "items": items, "summary": summary})
+
+    reference = None
+    ref = cs.get("reference") or {}
+    if ref.get("krw_month") and ref.get("credits_month"):
+        per = ref["krw_month"] / ref["credits_month"]
+        reference = {**ref, "per_credit": round(per, 4), "sub_won": round(per * rs, 2),
+                     "std_won": round(per * rt, 2), "min_sub": ref["credits_month"] / rs / 60,
+                     "first_sub_won": round(ref["first_month_krw"] / ref["credits_month"] * rs, 2)
+                     if ref.get("first_month_krw") else None}
+
+    verdicts = []
+    for v in cs.get("verdicts", []):
+        item = by_key.get(v.get("value_key"))
+        verdicts.append({**v, "value": item["sub_won"] if item else None,
+                         "value_label": item["name"] if item else ""})
+
+    ends_at = cs.get("ends_at") or ""
+    subs = [i["sub_won"] for i in weekly]
+    cheapest = min(weekly, key=lambda i: i["sub_won"]) if weekly else None
+    return {
+        "key": cs.get("key"), "title": cs.get("title", ""), "lead": cs.get("lead", ""),
+        "model": cs.get("model", ""), "rate_sub": rs, "rate_std": rt,
+        "ends_at": ends_at, "ends_label": cs.get("ends_label", ""),
+        "timer_note": cs.get("timer_note", ""), "checked_at": cs.get("checked_at", ""),
+        "source": cs.get("source", ""), "groups": groups, "reference": reference,
+        "verdicts": verdicts, "notes": cs.get("notes", []),
+        "expired": is_past(ends_at),
+        "min_sub": min(subs) if subs else None, "max_sub": max(subs) if subs else None,
+        "min_plan": cheapest["name"] if cheapest else "",
+        "build": by_key.get("build90"),
+    }
+
+
+def pack_info(tool):
+    """영상 순위표의 ‘팩 쓰면 /초’ 칸 — 특가가 살아 있을 때만."""
+    sale = tool.get("sale")
+    if not sale or sale.get("expired") or not sale.get("min_sub"):
+        return None
+    b = sale.get("build") or {}
+    return {"lo": sale["min_sub"], "hi": sale["max_sub"], "cheapest": sale.get("min_plan", ""),
+            "build": b.get("sub_won"), "build_krw": b.get("krw")}
+
+
+def localize_sale(sale, o):
+    """영문 페이지용 크레딧 팩 블록 — 숫자는 그대로, 문구만 바꾼다."""
+    if not sale:
+        return None
+    cs = (o or {}).get("credit_sale") or {}
+    s = {**sale}
+    for k in ("title", "lead", "ends_label", "timer_note", "source"):
+        if cs.get(k):
+            s[k] = cs[k]
+    if cs.get("notes"):
+        s["notes"] = cs["notes"]
+    vs = cs.get("verdicts") or []
+    if vs:
+        s["verdicts"] = [{**v, "kicker": vs[i].get("kicker", v["kicker"]),
+                           "title": vs[i].get("title", v["title"]),
+                           "body": vs[i].get("body", v["body"])}
+                          for i, v in enumerate(sale["verdicts"]) if i < len(vs)]
+    groups_en = cs.get("groups") or {}
+    valid_en = cs.get("validity") or {}
+    req_en = cs.get("requires") or {}
+    s["groups"] = []
+    for g in sale["groups"]:
+        ge = groups_en.get(g["key"]) or {}
+        ng = {**g, "label": ge.get("label") or g["label"], "lead": ge.get("lead") or g["lead"],
+              "validity_label": ge.get("validity_label") or g.get("validity_label", ""),
+              "cond_label": ge.get("cond_label") or g.get("cond_label", "")}
+        items_en = ge.get("items") or {}
+        ng["items"] = []
+        for it in g["items"]:
+            ie = items_en.get(it["key"]) or {}
+            ng["items"].append({**it, "name": ie.get("name") or it["name"],
+                                "validity": valid_en.get(it.get("validity", ""), it.get("validity", "")),
+                                "requires_label": ie.get("requires_label")
+                                or req_en.get(it.get("requires", ""), it.get("requires_label", ""))})
+        s["groups"].append(ng)
+    ref = s.get("reference")
+    if ref:
+        s["reference"] = {**ref, "label": (cs.get("reference") or {}).get("label") or ref.get("label", "")}
+    return s
+
+
 def build_promos(tools, fx, rates, vat):
     """특가 비교표 행 — 툴 JSON 의 promos 를 표로 만들고 마감·단가 순으로 정렬한다."""
     rows = []
@@ -137,6 +280,7 @@ def build_promos(tools, fx, rates, vat):
         for p in t.get("promos", []):
             if p.get("status") not in ("live", "stated") or p.get("skip_table"):
                 continue
+            expired = is_past(p.get("ends_at") or "")
             price = promo_value(p.get("price"), fx, vat)
             regular = promo_value(p.get("regular"), fx, vat)
             off = round((1 - price[0] / regular[0]) * 100) if (price and regular and regular[0]) else None
@@ -145,8 +289,11 @@ def build_promos(tools, fx, rates, vat):
                 "key": p.get("key") or f'{t["slug"]}-{len(rows)}',
                 "slug": t["slug"], "tool": t["name"],
                 "category_label": t.get("category_label", ""),
-                "badge_code": p.get("badge", "open"),
-                "badge_text": p.get("badge_text", ""),
+                "badge_code": "ended" if expired else p.get("badge", "open"),
+                "badge_text": "종료" if expired else p.get("badge_text", ""),
+                "expired": expired,
+                "link": p.get("link", ""),
+                "link_text": p.get("link_text", ""),
                 "unit": p.get("unit") or "",
                 "unit_ko": p.get("unit") or "",
                 "price": price, "regular": regular, "alt": alt and promo_value(alt.get("price"), fx, vat),
@@ -172,9 +319,9 @@ UNIT_RANK = {"초": 0, "곡": 1, "1,000자": 2, "월": 3}
 
 
 def promo_order(r):
-    """마감 임박 → 단가를 비교할 수 있는 행(초 → 곡 → 글자 → 월, 싼 순) → 나머지."""
+    """진행 중(마감 임박 → 단가 비교 가능한 행) → 종료된 특가는 참고로 맨 뒤."""
     urgent = 0 if r["urgency"] == 1 else 1
-    return (urgent,
+    return (1 if r.get("expired") else 0, urgent,
             r["ends_at"] if urgent == 0 else "",
             0 if r["has_unit"] else 1,
             UNIT_RANK.get(r["unit"], 9),
@@ -194,6 +341,8 @@ def localize_promos(rows, tools_by_slug, en):
                 row[field] = o[field]
         if o.get("badge"):
             row["badge_text"] = o["badge"]
+        if o.get("link_text"):
+            row["link_text"] = o["link_text"]
         if o.get("alt_price_label"):
             row["alt_label"] = o["alt_price_label"]
         if r["unit"]:
@@ -280,6 +429,7 @@ def unit_cost(plan, metric, fx, vat, basis, krw_gross=True):
 
 def build_tool(tool, fx, vat):
     krw_gross = bool(tool.get("krw_vat_included"))
+    tool = {**tool, "sale": build_credit_sale(tool)}
     plans = []
     for p in tool.get("plans", []):
         row = dict(p)
@@ -379,6 +529,9 @@ def build_compare(pair, tools_by_slug, lang="ko", fx=None, vat=0.0):
             return None
         entry = next((c for c in paid if c["best"]), None)
         pack_best = min(packs, key=lambda c: c["best"]) if packs else None
+        if not pack_best and tool.get("sale") and not tool["sale"].get("expired") and tool["sale"].get("build"):
+            b = tool["sale"]["build"]
+            pack_best = {"best": b["sub_won"], "plan": f'{b["name"]} {int(b["credits"]):,}'}
 
         alt = None
         if spec.get("alt"):
@@ -530,6 +683,7 @@ def localize_tool(tool, en):
     ]
     t["credit_rollover_en"] = o.get("credit_rollover", "")
     t["refund_en"] = o.get("refund", "")
+    t["sale"] = localize_sale(tool.get("sale"), o)
     return t
 
 
@@ -564,6 +718,9 @@ def main():
         r["regular_html"] = cell_money(r["regular"], "KRW", fx, rates, vat)
         r["alt_html"] = cell_money(r["alt"], "KRW", fx, rates, vat)
     promo_top = best_promo(promos)
+    for t in tools:
+        t["pack"] = pack_info(t)
+    sales = [t["sale"] for t in tools if t.get("sale")]
 
     # 비교 페이지
     pairs = (load(os.path.join(DATA, "compare.json"), {}) or {}).get("pairs", [])
@@ -609,6 +766,7 @@ def main():
         "tools": tools, "per_second": per_second, "per_song": per_song, "audio": audio,
         "video": per_second + audio, "music": per_song,
         "promos": promos, "promo_top": promo_top, "hist": hist,
+        "sales": sales,
         "updated": meta.get("updated_at", today), "year": today[:4],
         "compares": compares, "compare_groups": groups,
     }
@@ -622,6 +780,10 @@ def main():
     env.filters["money_usd"] = lambda v, d=None: fx_money(v, "USD", fx, rates, vat, d)
     unit_map = {"초": "sec", "곡": "song", "분": "min", "1,000자": "1,000 chars"}
     env.filters["u"] = lambda u: unit_map.get(u, u or "")
+    env.filters["dur_ko"] = lambda m: dur_text(m, "ko")
+    env.filters["dur_en"] = lambda m: dur_text(m, "en")
+    env.filters["pace_ko"] = lambda p: pace_text(p, "ko")
+    env.filters["pace_en"] = lambda p: pace_text(p, "en")
     word_map = {"초": "second", "곡": "song", "분": "minute", "1,000자": "1,000 characters"}
     env.filters["uw"] = lambda u: word_map.get(u, u or "unit")
     env.globals["won"] = won
@@ -671,6 +833,7 @@ def main():
         "per_song": [en_by_slug[t["slug"]] for t in per_song],
         "audio": [en_by_slug[t["slug"]] for t in audio],
         "promos": promos_en, "promo_top": best_promo(promos_en),
+        "sales": [t["sale"] for t in en_tools if t.get("sale")],
         "compares": compares_en, "compare_groups": groups_en,
     }
     base_ctx.update(en_ctx)
@@ -735,6 +898,36 @@ def main():
 
 def ctx_vat(vat):
     return int(round(vat * 100))
+
+
+def dur_text(minutes, lang="ko"):
+    """생성 가능 시간 — 분·시간·일로 바꿔 읽기 쉽게."""
+    m = float(minutes or 0)
+    if m >= 1440:
+        d = int(m // 1440)
+        h = int(round((m - d * 1440) / 60))
+        if h == 24:
+            d, h = d + 1, 0
+        return f"{d}일 {h}시간" if lang == "ko" else f"{d}d {h}h"
+    if m >= 60:
+        h = int(m // 60)
+        mm = int(round(m - h * 60))
+        if mm == 60:
+            h, mm = h + 1, 0
+        return f"{h}시간 {mm}분" if lang == "ko" else f"{h}h {mm}m"
+    return f"{int(round(m))}분" if lang == "ko" else f"{int(round(m))}m"
+
+
+def pace_text(per_day, lang="ko"):
+    """하루에 몇 분씩 뽑아야 유효기간 안에 다 쓰는지."""
+    v = float(per_day or 0)
+    if v < 1:
+        s = int(round(v * 60))
+        return f"{s}초/일" if lang == "ko" else f"{s}s/day"
+    if v >= 10:
+        s = int(round(v))
+        return f"{s}분/일" if lang == "ko" else f"{s}min/day"
+    return f"{v:.1f}분/일" if lang == "ko" else f"{v:.1f}min/day"
 
 
 # ---------------------------------------------------------------- JSON-LD

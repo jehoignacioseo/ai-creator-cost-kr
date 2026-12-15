@@ -1,0 +1,103 @@
+{% if sale %}
+<section class="packs-block" id="dreamina-packs">
+  <div class="packs-head">
+    <div class="packs-head-top">
+      <h3>{{ sale.title }}</h3>
+      {% if sale.expired %}
+      <span class="tag tag-plain">Ended · reference</span>
+      {% else %}
+      <span class="tag tag-ending">Ending soon</span>
+      {% endif %}
+    </div>
+    <p class="small">{{ sale.lead }}</p>
+    <p class="packs-when">
+      <strong>{{ sale.ends_label }}</strong>
+      <span class="small muted">{{ sale.timer_note }}</span>
+    </p>
+    {% if sale.expired %}
+    <p class="note packs-expired">This sale has ended. The rates below are a reference from our last check ({{ sale.checked_at }}), not what you would pay today.</p>
+    {% endif %}
+  </div>
+
+  <div class="pick-grid">
+    {% for v in sale.verdicts %}
+    <div class="pick-card">
+      <p class="pick-kicker">{{ v.kicker }}</p>
+      {% if v.value %}<p class="pick-value">{{ v.value|money_usd }}<em>/sec</em></p>{% endif %}
+      <h4>{{ v.title }}</h4>
+      <p class="pick-body">{{ v.body }}</p>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="table-scroll packs-scroll">
+    <table class="packs">
+      <thead>
+        <tr>
+          <th>Pack</th>
+          <th>Validity</th>
+          <th>Eligibility · discount</th>
+          <th class="num">Price</th>
+          <th class="num">Credits</th>
+          <th class="num">High plan<br><small>per sec</small></th>
+          <th class="num">After cancelling<br><small>per sec</small></th>
+          <th class="num">Video you can make<br><small>High plan</small></th>
+          <th class="num">Daily pace<br><small>to use it up</small></th>
+        </tr>
+      </thead>
+      {% for g in sale.groups %}
+      <tbody>
+        <tr class="pack-group-row"><th colspan="9">{{ g.label }}<span class="pk-glead">{{ g.lead }}</span></th></tr>
+        {% if g.compare_only and g.summary %}
+        <tr class="pack-summary">
+          <td class="pack-name" data-l="Pack">{{ g.label.split(' — ')[0] }} ×{{ g.summary.count }}</td>
+          <td data-l="Validity">{{ g.validity_label or '—' }}</td>
+          <td data-l="Eligibility · discount"><span class="pk-cond">{{ g.cond_label or '—' }}</span>{% if g.summary.off_lo is not none %}<span class="pk-off2">−{{ g.summary.off_lo }}~{{ g.summary.off_hi }}%</span>{% endif %}</td>
+          <td class="num" data-l="Price">{{ g.summary.krw_lo|money_usd }}~{{ g.summary.krw_hi|money_usd }}</td>
+          <td class="num" data-l="Credits">{{ '{:,}'.format(g.summary.cr_lo) }}~{{ '{:,}'.format(g.summary.cr_hi) }}</td>
+          <td class="num pk-rate" data-l="High plan /sec">{{ g.summary.sub_lo|money_usd }}~{{ g.summary.sub_hi|money_usd }}</td>
+          <td class="num pk-rate muted" data-l="After cancelling /sec">{{ g.summary.std_lo|money_usd }}~{{ g.summary.std_hi|money_usd }}</td>
+          <td class="num" data-l="Video you can make">{{ g.summary.min_lo|dur_en }}~{{ g.summary.min_hi|dur_en }}</td>
+          <td class="num small" data-l="Daily pace">{% if g.no_pace %}—{% else %}{{ g.summary.pace_lo|pace_en }}~{{ g.summary.pace_hi|pace_en }}{% endif %}</td>
+        </tr>
+        {% else %}
+        {% for it in g['items'] %}
+        <tr{% if it.key in ('build90', 'scale90', 'build365') %} class="pack-pick"{% endif %}>
+          <td class="pack-name" data-l="Pack">{{ it.name }}{% if it.max_purchases %}<span class="pk-max">max {{ it.max_purchases }}</span>{% endif %}</td>
+          <td data-l="Validity">{{ it.validity }}</td>
+          <td data-l="Eligibility · discount"><span class="pk-cond">{{ it.requires_label }}</span><span class="pk-off2">−{{ it.off }}%</span></td>
+          <td class="num" data-l="Price">{{ it.krw|money_usd }}<span class="pk-list">list {{ it.list_krw|money_usd }}</span></td>
+          <td class="num" data-l="Credits">{{ '{:,}'.format(it.credits) }}</td>
+          <td class="num pk-rate" data-l="High plan /sec">{{ it.sub_won|money_usd }}</td>
+          <td class="num pk-rate muted" data-l="After cancelling /sec">{{ it.std_won|money_usd }}</td>
+          <td class="num" data-l="Video you can make">{{ it.min_sub|dur_en }}</td>
+          <td class="num small" data-l="Daily pace">{{ it.pace_sub|pace_en }}</td>
+        </tr>
+        {% endfor %}
+        {% endif %}
+      </tbody>
+      {% endfor %}
+      {% if sale.reference %}
+      <tbody>
+        <tr class="pack-group-row"><th colspan="9">Reference — {{ sale.reference.label }}<span class="pk-glead">what you pay per second if you never buy a pack</span></th></tr>
+        <tr class="pack-summary">
+          <td class="pack-name" data-l="Pack">{{ sale.reference.plan }}</td>
+          <td data-l="Validity">monthly</td>
+          <td data-l="Eligibility · discount"><span class="pk-cond">subscription (auto-renews)</span></td>
+          <td class="num" data-l="Price">{{ sale.reference.krw_month|money_usd }}/mo<span class="pk-list">first month {{ sale.reference.first_month_krw|money_usd }}</span></td>
+          <td class="num" data-l="Credits">{{ '{:,}'.format(sale.reference.credits_month) }}/mo</td>
+          <td class="num pk-rate" data-l="High plan /sec">{{ sale.reference.sub_won|money_usd }}</td>
+          <td class="num pk-rate muted" data-l="After cancelling /sec">—</td>
+          <td class="num" data-l="Video you can make">{{ sale.reference.min_sub|dur_en }}/mo</td>
+          <td class="num small" data-l="Daily pace">—</td>
+        </tr>
+      </tbody>
+      {% endif %}
+    </table>
+  </div>
+  <ul class="pack-notes">
+    {% for n in sale.notes %}<li>{{ n }}</li>{% endfor %}
+  </ul>
+  <p class="small muted">Source: {{ sale.source }}</p>
+</section>
+{% endif %}

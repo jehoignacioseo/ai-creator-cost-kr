@@ -1,0 +1,103 @@
+{% if sale %}
+<section class="packs-block" id="dreamina-packs">
+  <div class="packs-head">
+    <div class="packs-head-top">
+      <h3>{{ sale.title }}</h3>
+      {% if sale.expired %}
+      <span class="tag tag-plain">종료된 특가 · 참고</span>
+      {% else %}
+      <span class="tag tag-ending">마감 임박</span>
+      {% endif %}
+    </div>
+    <p class="small">{{ sale.lead }}</p>
+    <p class="packs-when">
+      <strong>{{ sale.ends_label }}</strong>
+      <span class="small muted">{{ sale.timer_note }}</span>
+    </p>
+    {% if sale.expired %}
+    <p class="note packs-expired">이 특가는 끝났습니다. 아래 단가는 마지막 확인({{ sale.checked_at }}) 기준 참고값이며, 지금 결제되는 가격이 아닙니다.</p>
+    {% endif %}
+  </div>
+
+  <div class="pick-grid">
+    {% for v in sale.verdicts %}
+    <div class="pick-card">
+      <p class="pick-kicker">{{ v.kicker }}</p>
+      {% if v.value %}<p class="pick-value">{{ money(v.value, 1) }}<em>/초</em></p>{% endif %}
+      <h4>{{ v.title }}</h4>
+      <p class="pick-body">{{ v.body }}</p>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="table-scroll packs-scroll">
+    <table class="packs">
+      <thead>
+        <tr>
+          <th>상품</th>
+          <th>유효기간</th>
+          <th>구매 조건 · 할인</th>
+          <th class="num">결제액</th>
+          <th class="num">크레딧</th>
+          <th class="num">고급 유지<br><small>원/초</small></th>
+          <th class="num">해지 후<br><small>원/초</small></th>
+          <th class="num">총 생성<br><small>고급 기준</small></th>
+          <th class="num">하루 페이스<br><small>기간 내 소진</small></th>
+        </tr>
+      </thead>
+      {% for g in sale.groups %}
+      <tbody>
+        <tr class="pack-group-row"><th colspan="9">{{ g.label }}<span class="pk-glead">{{ g.lead }}</span></th></tr>
+        {% if g.compare_only and g.summary %}
+        <tr class="pack-summary">
+          <td class="pack-name" data-l="상품">{{ g.label.split(' — ')[0] }} {{ g.summary.count }}종</td>
+          <td data-l="유효기간">{{ g.validity_label or '—' }}</td>
+          <td data-l="구매 조건 · 할인"><span class="pk-cond">{{ g.cond_label or '—' }}</span>{% if g.summary.off_lo is not none %}<span class="pk-off2">−{{ g.summary.off_lo }}~{{ g.summary.off_hi }}%</span>{% endif %}</td>
+          <td class="num" data-l="결제액">{{ money(g.summary.krw_lo) }}~{{ money(g.summary.krw_hi) }}</td>
+          <td class="num" data-l="크레딧">{{ '{:,}'.format(g.summary.cr_lo) }}~{{ '{:,}'.format(g.summary.cr_hi) }}</td>
+          <td class="num pk-rate" data-l="고급 유지 원/초">{{ money(g.summary.sub_lo, 1) }}~{{ money(g.summary.sub_hi, 1) }}</td>
+          <td class="num pk-rate muted" data-l="해지 후 원/초">{{ money(g.summary.std_lo, 1) }}~{{ money(g.summary.std_hi, 1) }}</td>
+          <td class="num" data-l="총 생성(고급)">{{ g.summary.min_lo|dur_ko }}~{{ g.summary.min_hi|dur_ko }}</td>
+          <td class="num small" data-l="하루 페이스">{% if g.no_pace %}—{% else %}{{ g.summary.pace_lo|pace_ko }}~{{ g.summary.pace_hi|pace_ko }}{% endif %}</td>
+        </tr>
+        {% else %}
+        {% for it in g['items'] %}
+        <tr{% if it.key in ('build90', 'scale90', 'build365') %} class="pack-pick"{% endif %}>
+          <td class="pack-name" data-l="상품">{{ it.name }}{% if it.max_purchases %}<span class="pk-max">최대 {{ it.max_purchases }}회</span>{% endif %}</td>
+          <td data-l="유효기간">{{ it.validity }}</td>
+          <td data-l="구매 조건 · 할인"><span class="pk-cond">{{ it.requires_label }}</span><span class="pk-off2">−{{ it.off }}%</span></td>
+          <td class="num" data-l="결제액">{{ money(it.krw) }}<span class="pk-list">정가 {{ money(it.list_krw) }}</span></td>
+          <td class="num" data-l="크레딧">{{ '{:,}'.format(it.credits) }}</td>
+          <td class="num pk-rate" data-l="고급 유지 원/초">{{ money(it.sub_won, 1) }}</td>
+          <td class="num pk-rate muted" data-l="해지 후 원/초">{{ money(it.std_won, 1) }}</td>
+          <td class="num" data-l="총 생성(고급)">{{ it.min_sub|dur_ko }}</td>
+          <td class="num small" data-l="하루 페이스">{{ it.pace_sub|pace_ko }}</td>
+        </tr>
+        {% endfor %}
+        {% endif %}
+      </tbody>
+      {% endfor %}
+      {% if sale.reference %}
+      <tbody>
+        <tr class="pack-group-row"><th colspan="9">참고 — {{ sale.reference.label }}<span class="pk-glead">크레딧을 팩으로 사지 않고 구독만 쓸 때의 단가입니다</span></th></tr>
+        <tr class="pack-summary">
+          <td class="pack-name" data-l="상품">{{ sale.reference.plan }}</td>
+          <td data-l="유효기간">월 단위</td>
+          <td data-l="구매 조건 · 할인"><span class="pk-cond">구독(자동 갱신)</span></td>
+          <td class="num" data-l="결제액">{{ money(sale.reference.krw_month) }}/월<span class="pk-list">첫 달 {{ money(sale.reference.first_month_krw) }}</span></td>
+          <td class="num" data-l="크레딧">{{ '{:,}'.format(sale.reference.credits_month) }}/월</td>
+          <td class="num pk-rate" data-l="고급 유지 원/초">{{ money(sale.reference.sub_won, 1) }}</td>
+          <td class="num pk-rate muted" data-l="해지 후 원/초">—</td>
+          <td class="num" data-l="총 생성(고급)">{{ sale.reference.min_sub|dur_ko }}/월</td>
+          <td class="num small" data-l="하루 페이스">—</td>
+        </tr>
+      </tbody>
+      {% endif %}
+    </table>
+  </div>
+  <ul class="pack-notes">
+    {% for n in sale.notes %}<li>{{ n }}</li>{% endfor %}
+  </ul>
+  <p class="small muted">출처: {{ sale.source }}</p>
+</section>
+{% endif %}

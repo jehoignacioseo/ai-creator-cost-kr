@@ -77,7 +77,113 @@
         }
       ],
       "affiliate_en": "BytePlus Affiliates via Impact — up to 50%, uncapped, invitation only, one-time (no recurring).",
-      "affiliate_program_en": "BytePlus Affiliates (Impact)"
+      "affiliate_program_en": "BytePlus Affiliates (Impact)",
+      "credit_sale": {
+        "title": "Credit packs — three tracks on one screen",
+        "lead": "The same store holds packs of very different value: the weekly Black Friday deals are far cheaper than Power or Flexible credits. Read the per-second rate first, then ask whether you can really shoot that many minutes before the pack expires.",
+        "ends_label": "Ends 2026-12-17 21:59 (timer on the web account screen)",
+        "timer_note": "The countdown in the checkout window is the one that counts. The same sale showed 12/18 16:27 in the app, so the timer differs by account and device.",
+        "source": "Checked in our own account's 'Buy credits' window (2026-12-16 08:10 KST) — 10 weekly deals, 6 Power packs, 6 Flexible packs",
+        "reference": {
+          "label": "subscription only"
+        },
+        "validity": {
+          "90일": "90 days",
+          "3개월": "3 months",
+          "1년": "1 year",
+          "2년": "2 years"
+        },
+        "requires": {
+          "기본": "Basic plan or higher",
+          "고급": "High plan or higher"
+        },
+        "groups": {
+          "short": {
+            "label": "Short-burst — 90 days / 3 months",
+            "lead": "Basic or High subscribers only · the rate holds only if you use it up in time",
+            "items": {
+              "crank90": {
+                "name": "Crank"
+              },
+              "sprint90": {
+                "name": "Sprint"
+              },
+              "scale90": {
+                "name": "Scale"
+              },
+              "launch90": {
+                "name": "Launch"
+              },
+              "build90": {
+                "name": "Build"
+              },
+              "craft90": {
+                "name": "Craft"
+              },
+              "make90": {
+                "name": "Make"
+              }
+            }
+          },
+          "long": {
+            "label": "Long-burn — 1 year",
+            "lead": "High subscribers only · 1.4–1.8× the per-second rate for a year of headroom (the small Make pack is the exception)",
+            "items": {
+              "build365": {
+                "name": "Build 1y"
+              },
+              "craft365": {
+                "name": "Craft 1y"
+              },
+              "make365": {
+                "name": "Make 1y"
+              }
+            }
+          },
+          "power": {
+            "label": "Power credits — 3 months",
+            "validity_label": "3 months",
+            "cond_label": "no subscriber requirement shown",
+            "lead": "31–39% off · 6 packs (Spark 36,760 → Supercharge 1,166,660 credits)"
+          },
+          "flex": {
+            "label": "Flexible credits — 2 years · all models",
+            "validity_label": "2 years",
+            "cond_label": "no subscriber requirement shown",
+            "lead": "23–28% off · 6 packs (Play 1,310 → Scale 25,350 credits) · valid 2 years"
+          }
+        },
+        "verdicts": [
+          {
+            "kicker": "Best balance",
+            "title": "Two minutes a day for three months — Build 301,500",
+            "body": "604,311 KRW buys 173 minutes (1.9 min/day). This is the point where the rate drops sharply without a huge outlay. The same 604,311 KRW spent on the 1-year Make pack (186,750 credits) gives only 107 minutes, so if you can use it within three months, Build gets you 61% more video."
+          },
+          {
+            "kicker": "Shooting daily",
+            "title": "5–13 minutes a day — Launch or Scale",
+            "body": "Launch 740,000 → 1,342,914 KRW, 425 minutes (4.7 min/day) · Scale 2,025,000 → 3,357,287 KRW, 19 hours (12.9 min/day). 10–18% cheaper per second than Build, but you have to actually shoot that much within three months — whatever is left disappears."
+          },
+          {
+            "kicker": "Slow burn",
+            "title": "1-year packs 85–94 KRW/sec — no 90-day deadline",
+            "body": "Build 1y 1,150,000 (11 h) · Craft 1y 430,000 (4 h 7 m) · Make 1y 186,750 (1 h 47 m). Buying a big pack as a 1-year pack gives you about 40% less video for the same money than the 3-month pack. The exception: if you only ever need the small Make line, Make 1y (93.8 KRW/sec) is cheaper than Make 90-day (118.0)."
+          },
+          {
+            "kicker": "Only when in a hurry",
+            "title": "Without a pack it costs 5–8× — Power, Flexible, subscription",
+            "body": "Power 234–265 KRW/sec (3 months) · Flexible 277–297 KRW/sec (2 years, all models) · subscription alone 376 KRW/sec (5 min a month). These sit close to list price. They are also the only tracks with no subscriber-only wording, so they are the option when you need credits once without a subscription."
+          }
+        ],
+        "notes": [
+          "Rates are for Seedance 2.5 at 720p — 29 credits/sec while the High plan is kept, 37 after cancelling. At 1080p it is 67 and 91 credits, i.e. 2.3–2.5× these rates.",
+          "Weekly deals are limited to Basic (Make, Craft) or High (Build, Launch, Scale, Crank, Sprint and the 1-year packs) subscribers. Cancel the plan and the same credits buy 27.6% less video.",
+          "By Dreamina's official credit rules, purchased credits are valid for 2 years and non-refundable. These sale packs are shown as 90 days / 3 months / 1 year, so the shorter printed validity wins.",
+          "The screen says nothing about model restrictions on weekly or Power credits. The 'works with all models' wording appears on Flexible only — check before you pay.",
+          "Credits alone do not unlock subscriber-only features (official credit rules, item 7). Buy a pack and cancel the plan and those features lock.",
+          "Amounts, discounts and timers can differ by account and device. The amount in the checkout window always wins."
+        ]
+      }
     },
     "luma": {
       "name": "Luma (Dream Machine)",
@@ -591,6 +697,17 @@
       "conditions": "Enterprise contracts only, so there is no standard rate card — no per-second figure was calculated.",
       "ends": "Dec 31, 2026",
       "badge": "Until Dec 31"
+    },
+    "dreamina-bf-credits": {
+      "headline": "Black Friday credit packs, 10 of them — from 45.8 KRW/sec (3 months to 1 year)",
+      "detail": "Sprint 8.5M 45.8 · Crank 5.1M 45.8 · Scale 2,025,000 48.1 · Launch 740,000 52.6 · Build 301,500 58.1 · 1-year packs 84.7–93.8 KRW/sec (720p, High plan kept)",
+      "price_basis": "Sprint 8,500,000 · 720p at 29 credits/sec (High plan)",
+      "regular_basis": "based on the list price per credit (13.43 KRW)",
+      "alt_price_label": "After cancelling",
+      "conditions": "Basic/High subscribers only (Make and Craft need Basic; the rest need High). Spend within 90 days, 3 months or 1 year. 90-day packs: up to 3 purchases. Power (234–265/sec) and Flexible (277–297/sec) in the same window cost 5–8× more.",
+      "ends": "Ends 12/17 21:59 (web timer · the app showed 12/18 16:27)",
+      "badge": "Ending soon",
+      "link_text": "All 10 packs compared"
     }
   }
 }

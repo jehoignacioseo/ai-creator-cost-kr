@@ -26,6 +26,12 @@
     <p class="small">{{ tool.cheapest.plan }} · {{ tool.cheapest.label }} ({{ tool.cheapest.basis }} 결제)</p>
     <p class="small muted">부가세 {{ vat_pct }}% 포함 · 1 USD = {{ fx|won(2) }}원</p>
     {% endif %}
+    {% if tool.sale %}
+    <p class="small" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)">
+      크레딧 팩으로 쓰면 <strong>{{ money(tool.sale.min_sub, 1) }}~{{ money(tool.sale.max_sub, 1) }}</strong>/초
+      <br><span class="muted">{{ tool.sale.min_plan }} 기준 최저 · 아래 ‘크레딧 팩’ 표</span>
+    </p>
+    {% endif %}
   </aside>
 </section>
 
@@ -88,9 +94,15 @@
   <p class="note">{{ tool.billing_notes }}</p>
 </section>
 
+{% if tool.sale %}
+<section class="wrap section">
+  {% with sale = tool.sale %}{% include "_packs.html" %}{% endwith %}
+</section>
+{% endif %}
+
 <section class="wrap section">
   <h2>단위당 원가 — {{ tool.primary.label if tool.primary }}</h2>
-  <p class="small">1 USD = {{ fx|won(2) }}원. <span class="only-krw">부가세 {{ vat_pct }}%를 더한 값입니다.</span><span class="only-fx">한국 부가세 {{ vat_pct }}%를 뺀 표시가를 선택한 통화로 환산했습니다.</span> 회색 칸은 그 설정을 쓸 수 없거나 공개 단가가 없는 경우입니다.</p>
+  <p class="small">1 USD = {{ fx|won(2) }}원. <span class="only-krw">부가세 {{ vat_pct }}%를 더한 값입니다.</span><span class="only-fx">한국 부가세 {{ vat_pct }}%를 뺀 표시가를 선택한 통화로 환산했습니다.</span> 회색 칸은 그 설정을 쓸 수 없거나 공개 단가가 없는 경우입니다.{% if tool.sale %} 크레딧 팩은 위 ‘크레딧 팩’ 표에 29·37크레딧 두 기준으로 따로 적었습니다.{% endif %}</p>
   <div class="table-scroll">
     <table class="units" data-sortable>
       <thead>

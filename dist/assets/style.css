@@ -375,3 +375,81 @@ table.promos{min-width:900px}
   .promos td.pn-reg,.promos td.pn-what,.promos td.pn-when,.promos td.pn-cond{margin-top:9px}
   .promos td.pn-cond{min-width:0}
 }
+
+/* ============================================================
+   크레딧 팩 비교 (2026-12-16) — 팩마다 초당 단가·소진 페이스를 한 표로
+   ============================================================ */
+.packs-block{margin:22px 0 4px;padding:20px 20px 16px;border:1px solid var(--line);
+  border-radius:18px;background:#fff;box-shadow:var(--shadow)}
+.packs-head-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.packs-head h3{margin:0;font-size:19px;letter-spacing:-.02em}
+.packs-head .small{margin:6px 0 0;color:var(--ink-2)}
+.packs-when{margin:10px 0 0;font-size:14px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.packs-when strong{color:#b42318}
+.packs-when .small{font-size:12px;line-height:1.5;max-width:70ch}
+.packs-expired{margin:10px 0 0;padding:10px 12px;border:1px solid #fecdca;background:#fffdfa;
+  border-radius:12px;font-size:13px}
+.pick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 4px}
+.pick-card{padding:14px 15px;border:1px solid var(--line);border-radius:14px;background:#fcfcfa}
+.pick-card:first-child{background:#f5fbfa;border-color:#cfe8e3}
+.pick-kicker{margin:0;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted)}
+.pick-value{margin:4px 0 2px;font-size:23px;font-weight:800;letter-spacing:-.03em;color:var(--accent-2);line-height:1.15}
+.pick-value em{font-style:normal;font-size:12px;font-weight:700;color:var(--muted);margin-left:3px}
+.pick-card h4{margin:6px 0 6px;font-size:14px;line-height:1.4;letter-spacing:-.01em}
+.pick-body{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink-2)}
+.packs-scroll{margin-top:14px}
+table.packs{min-width:940px}
+.packs th,.packs td{padding:10px 12px;vertical-align:top}
+.packs thead th{font-size:12.5px;line-height:1.35;background:#f7f8f7}
+.packs .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.packs tr.pack-group-row th{background:#f1f5f3;border-top:1px solid var(--line);
+  font-size:13px;font-weight:800;letter-spacing:-.01em;color:var(--ink);text-align:left}
+.packs tr.pack-group-row .pk-glead{display:block;margin-top:2px;font-size:11.5px;font-weight:500;color:var(--muted)}
+.packs .pack-name{font-weight:800;white-space:nowrap}
+.packs .pk-max{display:block;font-size:11px;font-weight:600;color:var(--muted)}
+.packs .pk-cond{display:block;font-size:12px;color:var(--ink-2);line-height:1.45}
+.packs .pk-off2{display:inline-block;margin-top:4px;font-size:11px;font-weight:800;color:#b42318;
+  background:#fef3f2;border:1px solid #fecdca;border-radius:999px;padding:0 7px}
+.packs .pk-list{display:block;margin-top:3px;font-size:11px;color:#9ca3af;font-weight:500}
+.packs .pk-rate{font-size:15px;font-weight:800;color:var(--accent-2)}
+.packs .pk-rate.muted{color:var(--muted);font-weight:600;font-size:13.5px}
+.packs tr.pack-pick{background:#fbfefd}
+.packs tr.pack-pick .pack-name{color:var(--accent-2)}
+.packs tr.pack-summary td{background:#fcfcfa;color:var(--ink-2)}
+.packs tr.pack-summary .pk-rate{color:var(--ink-2)}
+.pack-notes{margin:14px 0 6px;padding-left:18px;font-size:12.5px;line-height:1.6;color:var(--ink-2)}
+.pack-notes li{margin:4px 0}
+
+@media (max-width:860px){
+  .pick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:700px){
+  .packs-block{padding:14px 12px 10px;border-radius:16px}
+  .packs-head h3{font-size:17px}
+  .pick-grid{grid-template-columns:1fr;gap:8px}
+  .pick-card{padding:12px 14px}
+  .pick-value{font-size:21px}
+  .packs-scroll{overflow:visible;border:0;box-shadow:none;background:transparent}
+  table.packs{min-width:0;display:block;width:100%}
+  .packs thead{display:none}
+  .packs tbody{display:block}
+  .packs tr{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:12px 14px;margin:0 0 10px}
+  .packs tr.pack-group-row{background:#f1f5f3;border-color:#e2ebe7;padding:8px 12px;margin-bottom:8px}
+  .packs tr.pack-group-row th{display:block;background:transparent;border:0;padding:0}
+  .packs tr.pack-summary td{background:transparent}
+  .packs td{display:block;border:0;padding:0;text-align:left;white-space:normal;margin-top:8px}
+  .packs td:first-child{margin-top:0}
+  .packs td[data-l]::before{content:attr(data-l);display:block;font-size:10.5px;font-weight:700;
+    letter-spacing:.05em;color:var(--muted);margin-bottom:1px}
+  .packs .pack-name{font-size:15px;margin-bottom:4px}
+  .packs .pack-name::before{display:none}
+  .packs .num{text-align:left}
+  .packs .pk-rate{font-size:16px}
+  .packs .pk-max{display:inline;margin-left:6px}
+  .packs .pk-list{display:inline;margin-left:6px}
+}
+.pn-more{display:inline-block;margin-top:7px;font-size:12px;font-weight:700;color:var(--accent-2);
+  border-bottom:1px solid #cfe8e3}
+.pn-more:hover{text-decoration:none;border-bottom-color:var(--accent)}
+.pn-packcell{white-space:normal;line-height:1.45}

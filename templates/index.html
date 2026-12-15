@@ -32,6 +32,7 @@
         {% if per_second and per_second[0].cheapest %}
         <strong>{{ money(per_second[0].cheapest.cost) }}<em>/초</em></strong>
         <a href="/tools/{{ per_second[0].slug }}/">{{ per_second[0].name }} · {{ per_second[0].cheapest.plan }} →</a>
+        <em class="ha-note">정기 구독 기준 · 크레딧 팩 단가는 아래 특가 표</em>
         {% endif %}
       </li>
       <li class="hero-answer">
@@ -98,10 +99,12 @@
               <strong>{{ p.headline }}</strong>
               {% if p.detail %}<span class="pn-detail">{{ p.detail }}</span>{% endif %}
               {% if p.price_basis %}<span class="pn-basis">단가 계산: {{ p.price_basis }}</span>{% endif %}
+              {% if p.link %}<a class="pn-more" href="{{ p.link }}">{{ p.link_text or '자세히 보기' }} →</a>{% endif %}
             </td>
             <td data-l="마감·상태" class="pn-when">
-              <span class="tag {{ 'tag-ending' if p.badge_code == 'ending' else ('tag-live' if p.badge_code == 'live' else ('tag-plain' if p.badge_code == 'always' else 'tag-mid')) }}">{{ p.badge_text }}</span>
+              <span class="tag {{ 'tag-ending' if p.badge_code == 'ending' else ('tag-live' if p.badge_code == 'live' else ('tag-plain' if p.badge_code in ('always','ended') else 'tag-mid')) }}">{{ p.badge_text }}</span>
               {% if p.ends %}<span class="pn-ends">{{ p.ends }}</span>{% endif %}
+              {% if p.expired %}<span class="pn-ends">지금 결제되는 가격이 아닙니다</span>{% endif %}
             </td>
             <td data-l="핵심 조건" class="pn-cond">{{ p.conditions }}</td>
           </tr>
@@ -110,6 +113,10 @@
       </table>
     </div>
     <p class="note">특가 단가는 각 사가 표기한 금액과 크레딧 차감량으로만 계산했습니다(추정 없음). ‘정가 대비’는 같은 단위의 정가 단가와 비교한 값입니다. 종료 시각은 각 사 표기·카운트다운 기준이라 몇 분 차이가 날 수 있고, 상시·기간 미표기 특가는 다음 확인 때 바뀔 수 있습니다.</p>
+
+    {% for s in sales %}
+    {% with sale = s %}{% include "_packs.html" %}{% endwith %}
+    {% endfor %}
   </div>
 </section>
 {% endif %}
@@ -127,6 +134,7 @@
           <th class="num">1초당<br><small class="only-krw">부가세 포함</small><small class="only-fx">부가세 별도</small></th>
           <th class="num only-krw">1초당<br><small>부가세 별도</small></th>
           <th class="num">입문 플랜<br><small>/초</small></th>
+          <th class="num">팩 쓰면<br><small>/초</small></th>
         </tr>
       </thead>
       <tbody>
@@ -141,12 +149,13 @@
           <td class="num strong" data-v="{{ c.cost if c else '' }}">{{ money(c.cost) if c else '—' }}</td>
           <td class="num muted only-krw" data-v="{{ (c.cost / (1 + vat)) if c else '' }}">{{ money(c.cost / (1 + vat)) if c else '—' }}</td>
           <td class="num small" data-v="{{ t.entry.cost if t.entry else '' }}">{% if t.entry %}{{ money(t.entry.cost) }}<br><small class="muted">{{ t.entry.plan }}·{{ t.entry.basis }}</small>{% endif %}</td>
+          <td class="num small pn-packcell" data-v="{{ t.pack.lo if t.pack else '' }}">{% if t.pack %}{{ money(t.pack.lo, 1) }}~{{ money(t.pack.hi, 1) }}<br><small class="muted">{% if t.pack.build %}빌드 {{ money(t.pack.build, 1) }}{% endif %}{% endif %}</td>
         </tr>
       {% endfor %}
       </tbody>
     </table>
   </div>
-  <p class="note">※ 드리미나는 원화 결제라 환율을 곱하지 않고, 원화 결제액을 그대로 씁니다. Kling·드리미나·Higgsfield의 초당 크레딧은 <strong>실제 계정에서 생성해 확인한 차감량</strong>입니다(추정 아님). Luma·Runway·Hailuo는 각 사가 공식 페이지에 공개한 크레딧/초 또는 초당 달러를 그대로 환산했습니다. 이 순위는 <strong>정기 구독</strong>만 비교합니다 — 드리미나처럼 대량 크레딧 충전이 훨씬 싼 툴은 툴 페이지에 충전 단가를 따로 적었습니다(720p 58원/초).</p>
+  <p class="note">※ 드리미나는 원화 결제라 환율을 곱하지 않고, 원화 결제액을 그대로 씁니다. Kling·드리미나·Higgsfield의 초당 크레딧은 <strong>실제 계정에서 생성해 확인한 차감량</strong>입니다(추정 아님). Luma·Runway·Hailuo는 각 사가 공식 페이지에 공개한 크레딧/초 또는 초당 달러를 그대로 환산했습니다. 이 순위는 <strong>정기 구독</strong>만 비교합니다 — 드리미나처럼 크레딧 팩이 훨씬 싼 툴은 <strong>‘팩 쓰면’</strong> 칸에 팩 단가를 따로 적었습니다(팩 45.8~118원/초, 빌드 301,500크레딧 58원/초).</p>
 </section>
 
 {% if audio %}

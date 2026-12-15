@@ -26,6 +26,12 @@
     <p class="small">{{ tool.cheapest.plan }} · {{ tool.cheapest.label }} ({{ tool.cheapest.basis }} billing)</p>
     <p class="small muted">List price, VAT excluded · KRW figure on the pricing table includes 10% VAT</p>
     {% endif %}
+    {% if tool.sale %}
+    <p class="small" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)">
+      With credit packs: <strong>{{ tool.sale.min_sub|money_usd }}~{{ tool.sale.max_sub|money_usd }}</strong>/sec
+      <br><span class="muted">lowest with {{ tool.sale.min_plan }} · see the pack table below</span>
+    </p>
+    {% endif %}
   </aside>
 </section>
 
@@ -77,9 +83,15 @@
   </div>
 </section>
 
+{% if tool.sale %}
+<section class="wrap section">
+  {% with sale = tool.sale %}{% include "en/_packs.html" %}{% endwith %}
+</section>
+{% endif %}
+
 <section class="wrap section">
   <h2>Cost per {{ tool.primary.unit|u if tool.primary else 'unit' }} — {{ tool.display_primary_label }}</h2>
-  <p class="small">List price, VAT excluded. Grey cells are settings a plan cannot run or where no public rate exists.</p>
+  <p class="small">List price, VAT excluded. Grey cells are settings a plan cannot run or where no public rate exists.{% if tool.sale %} Credit-pack rates (29 and 37 credits per second) are in the pack table above.{% endif %}</p>
   <div class="table-scroll">
     <table class="units" data-sortable>
       <thead><tr><th>Setting</th>{% for p in tool.plans_computed %}<th class="num">{{ p.display_name }}</th>{% endfor %}</tr></thead>

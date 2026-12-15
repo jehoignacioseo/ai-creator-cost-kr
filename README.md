@@ -25,6 +25,16 @@
 | 음악 | ElevenLabs Music | 3분 곡 1곡 |
 | 음악 | LANDR | WAV 마스터 1곡 |
 
+## 크레딧 팩 비교 (`credit_sale`)
+
+구독 요금과 별도로 팩 단가가 훨씬 싼 툴은 `data/tools/*.json` 의 `credit_sale` 블록으로 비교표를 만듭니다.
+
+- `groups[]` — 트랙(단기·장기·비교용). `compare_only: true` 인 트랙은 최저~최고 한 줄로 요약합니다.
+- `rate_sub` / `rate_std` — 초당 크레딧(고급 구독 유지 / 해지 후). 팩마다 두 기준의 원/초와
+  총 생성 시간, ‘하루 페이스’(유효기간 안에 다 쓰려면 하루 몇 분)를 함께 계산합니다.
+- `ends_at` 이 지나면 표시가 자동으로 ‘종료된 특가 · 참고’로 바뀌고, 영상 순위표의 팩 칸도 비워집니다.
+- 렌더는 `templates/_packs.html` · `templates/en/_packs.html` (홈 특가 섹션과 툴 페이지에서 같이 씁니다).
+
 ## 페이지 구성
 
 | 경로 | 내용 |
