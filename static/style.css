@@ -410,9 +410,11 @@ table.packs{min-width:840px;table-layout:fixed;width:100%}
 .packs th:nth-child(9){width:11%}  /* 하루 페이스 */
 .packs th,.packs td{padding:9px 10px;vertical-align:top}
 .packs td{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.packs td.num{overflow-wrap:anywhere}
+.packs tr.pack-summary td{overflow-wrap:anywhere}
 .packs tr.pack-summary td{line-height:1.5}
 .packs thead th{font-size:12.5px;line-height:1.35;background:#f7f8f7}
-.packs .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.packs .num{text-align:right;font-variant-numeric:tabular-nums;white-space:normal}
 .packs tr.pack-group-row th{background:#f1f5f3;border-top:1px solid var(--line);
   font-size:13px;font-weight:800;letter-spacing:-.01em;color:var(--ink);text-align:left}
 .packs tr.pack-group-row .pk-glead{display:block;margin-top:2px;font-size:11.5px;font-weight:500;color:var(--muted)}
