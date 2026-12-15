@@ -399,19 +399,18 @@ table.promos{min-width:900px}
 .pick-body{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink-2)}
 .packs-scroll{margin-top:14px}
 table.packs{min-width:840px;table-layout:fixed;width:100%}
-.packs th:nth-child(1){width:11%}  /* 상품 */
-.packs th:nth-child(2){width:8%}   /* 유효기간 */
-.packs th:nth-child(3){width:14%}  /* 조건 */
-.packs th:nth-child(4){width:18%}  /* 결제액 */
-.packs th:nth-child(5){width:11%}  /* 크레딧 */
-.packs th:nth-child(6){width:9%}   /* 고급 유지 */
-.packs th:nth-child(7){width:8%}   /* 해지 후 */
-.packs th:nth-child(8){width:10%}  /* 총 생성 */
-.packs th:nth-child(9){width:11%}  /* 하루 페이스 */
+.packs th:nth-child(1){width:10%}  /* 상품 */
+.packs th:nth-child(2){width:7%}   /* 유효기간 */
+.packs th:nth-child(3){width:13%}  /* 조건 */
+.packs th:nth-child(4){width:17%}  /* 결제액 */
+.packs th:nth-child(5){width:13%}  /* 크레딧 */
+.packs th:nth-child(6){width:10%}  /* 고급 유지 */
+.packs th:nth-child(7){width:9%}   /* 해지 후 */
+.packs th:nth-child(8){width:11%}  /* 총 생성 */
+.packs th:nth-child(9){width:10%}  /* 하루 페이스 */
 .packs th,.packs td{padding:9px 10px;vertical-align:top}
-.packs td{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
-.packs td.num{overflow-wrap:anywhere}
-.packs tr.pack-summary td{overflow-wrap:anywhere}
+.packs td{white-space:normal;word-break:keep-all}
+.packs tr.pack-summary td{padding:9px 8px}
 .packs tr.pack-summary td{line-height:1.5}
 .packs thead th{font-size:12.5px;line-height:1.35;background:#f7f8f7}
 .packs .num{text-align:right;font-variant-numeric:tabular-nums;white-space:normal}

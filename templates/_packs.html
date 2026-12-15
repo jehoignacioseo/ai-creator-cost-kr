@@ -53,12 +53,12 @@
           <td class="pack-name" data-l="상품">{{ g.label.split(' — ')[0] }} {{ g.summary.count }}종</td>
           <td data-l="유효기간">{{ g.validity_label or '—' }}</td>
           <td data-l="구매 조건 · 할인"><span class="pk-cond">{{ g.cond_label or '—' }}</span>{% if g.summary.off_lo is not none %}<span class="pk-off2">−{{ g.summary.off_lo }}~{{ g.summary.off_hi }}%</span>{% endif %}</td>
-          <td class="num" data-l="결제액">{{ money(g.summary.krw_lo) }}~{{ money(g.summary.krw_hi) }}</td>
-          <td class="num" data-l="크레딧">{{ '{:,}'.format(g.summary.cr_lo) }}~{{ '{:,}'.format(g.summary.cr_hi) }}</td>
-          <td class="num pk-rate" data-l="고급 유지 원/초">{{ money(g.summary.sub_lo, 1) }}~{{ money(g.summary.sub_hi, 1) }}</td>
-          <td class="num pk-rate muted" data-l="해지 후 원/초">{{ money(g.summary.std_lo, 1) }}~{{ money(g.summary.std_hi, 1) }}</td>
-          <td class="num" data-l="총 생성(고급)">{{ g.summary.min_lo|dur_ko }}~{{ g.summary.min_hi|dur_ko }}</td>
-          <td class="num small" data-l="하루 페이스">{% if g.no_pace %}—{% else %}{{ g.summary.pace_lo|pace_ko }}~{{ g.summary.pace_hi|pace_ko }}{% endif %}</td>
+          <td class="num" data-l="결제액">{{ money(g.summary.krw_lo) }}~<wbr>{{ money(g.summary.krw_hi) }}</td>
+          <td class="num" data-l="크레딧">{{ '{:,}'.format(g.summary.cr_lo) }}~<wbr>{{ '{:,}'.format(g.summary.cr_hi) }}</td>
+          <td class="num pk-rate" data-l="고급 유지 원/초">{{ money(g.summary.sub_lo, 1) }}~<wbr>{{ money(g.summary.sub_hi, 1) }}</td>
+          <td class="num pk-rate muted" data-l="해지 후 원/초">{{ money(g.summary.std_lo, 1) }}~<wbr>{{ money(g.summary.std_hi, 1) }}</td>
+          <td class="num" data-l="총 생성(고급)">{{ g.summary.min_lo|dur_ko }}~<wbr>{{ g.summary.min_hi|dur_ko }}</td>
+          <td class="num small" data-l="하루 페이스">{% if g.no_pace %}—{% else %}{{ g.summary.pace_lo|pace_ko }}~<wbr>{{ g.summary.pace_hi|pace_ko }}{% endif %}</td>
         </tr>
         {% else %}
         {% for it in g['items'] %}

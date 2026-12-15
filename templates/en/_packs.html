@@ -53,12 +53,12 @@
           <td class="pack-name" data-l="Pack">{{ g.label.split(' — ')[0] }} ×{{ g.summary.count }}</td>
           <td data-l="Validity">{{ g.validity_label or '—' }}</td>
           <td data-l="Eligibility · discount"><span class="pk-cond">{{ g.cond_label or '—' }}</span>{% if g.summary.off_lo is not none %}<span class="pk-off2">−{{ g.summary.off_lo }}~{{ g.summary.off_hi }}%</span>{% endif %}</td>
-          <td class="num" data-l="Price">{{ g.summary.krw_lo|money_usd }}~{{ g.summary.krw_hi|money_usd }}</td>
-          <td class="num" data-l="Credits">{{ '{:,}'.format(g.summary.cr_lo) }}~{{ '{:,}'.format(g.summary.cr_hi) }}</td>
-          <td class="num pk-rate" data-l="High plan /sec">{{ g.summary.sub_lo|money_usd }}~{{ g.summary.sub_hi|money_usd }}</td>
-          <td class="num pk-rate muted" data-l="After cancelling /sec">{{ g.summary.std_lo|money_usd }}~{{ g.summary.std_hi|money_usd }}</td>
-          <td class="num" data-l="Video you can make">{{ g.summary.min_lo|dur_en }}~{{ g.summary.min_hi|dur_en }}</td>
-          <td class="num small" data-l="Daily pace">{% if g.no_pace %}—{% else %}{{ g.summary.pace_lo|pace_en }}~{{ g.summary.pace_hi|pace_en }}{% endif %}</td>
+          <td class="num" data-l="Price">{{ g.summary.krw_lo|money_usd }}~<wbr>{{ g.summary.krw_hi|money_usd }}</td>
+          <td class="num" data-l="Credits">{{ '{:,}'.format(g.summary.cr_lo) }}~<wbr>{{ '{:,}'.format(g.summary.cr_hi) }}</td>
+          <td class="num pk-rate" data-l="High plan /sec">{{ g.summary.sub_lo|money_usd }}~<wbr>{{ g.summary.sub_hi|money_usd }}</td>
+          <td class="num pk-rate muted" data-l="After cancelling /sec">{{ g.summary.std_lo|money_usd }}~<wbr>{{ g.summary.std_hi|money_usd }}</td>
+          <td class="num" data-l="Video you can make">{{ g.summary.min_lo|dur_en }}~<wbr>{{ g.summary.min_hi|dur_en }}</td>
+          <td class="num small" data-l="Daily pace">{% if g.no_pace %}—{% else %}{{ g.summary.pace_lo|pace_en }}~<wbr>{{ g.summary.pace_hi|pace_en }}{% endif %}</td>
         </tr>
         {% else %}
         {% for it in g['items'] %}
