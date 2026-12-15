@@ -398,8 +398,8 @@ table.promos{min-width:900px}
 .pick-card h4{margin:6px 0 6px;font-size:14px;line-height:1.4;letter-spacing:-.01em}
 .pick-body{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink-2)}
 .packs-scroll{margin-top:14px}
-table.packs{min-width:940px}
-.packs th,.packs td{padding:10px 12px;vertical-align:top}
+table.packs{min-width:880px}
+.packs th,.packs td{padding:9px 10px;vertical-align:top}
 .packs thead th{font-size:12.5px;line-height:1.35;background:#f7f8f7}
 .packs .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .packs tr.pack-group-row th{background:#f1f5f3;border-top:1px solid var(--line);
@@ -410,8 +410,8 @@ table.packs{min-width:940px}
 .packs .pk-cond{display:block;font-size:12px;color:var(--ink-2);line-height:1.45}
 .packs .pk-off2{display:inline-block;margin-top:4px;font-size:11px;font-weight:800;color:#b42318;
   background:#fef3f2;border:1px solid #fecdca;border-radius:999px;padding:0 7px}
-.packs .pk-list{display:block;margin-top:3px;font-size:11px;color:#9ca3af;font-weight:500}
-.packs .pk-rate{font-size:15px;font-weight:800;color:var(--accent-2)}
+.packs .pk-list{display:block;margin-top:2px;font-size:10.5px;color:#9ca3af;font-weight:500;letter-spacing:-.02em}
+.packs .pk-rate{font-size:15px;font-weight:800;color:var(--accent-2);padding-left:6px}
 .packs .pk-rate.muted{color:var(--muted);font-weight:600;font-size:13.5px}
 .packs tr.pack-pick{background:#fbfefd}
 .packs tr.pack-pick .pack-name{color:var(--accent-2)}
