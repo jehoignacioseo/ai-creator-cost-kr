@@ -245,12 +245,15 @@
     <a class="card" href="/en/tools/{{ t.slug }}/">
       <div class="card-top">
         <span class="tag {{ 'tag-video' if t.category == 'video' else 'tag-music' }}">{{ t.category_label }}</span>
-        <span class="small muted">{{ t.plans_computed|length }} plans</span>
+        <span class="small muted">{% if t.sale %}1 plan · {{ t.sale.pack_count }} credit packs{% else %}{{ t.plans_computed|length }} plans{% endif %}</span>
       </div>
       <h3>{{ t.display_name }}</h3>
       <p class="card-desc">{{ t.display_tagline }}</p>
       <div class="card-foot">
-        {% if t.cheapest %}
+        {% if t.sale and not t.sale.expired %}
+        <span class="price">{{ t.sale.min_sub|money_usd }}<small>/sec+</small></span>
+        <span class="small muted">with credit packs · up to {{ t.sale.max_sub|money_usd }}</span>
+        {% elif t.cheapest %}
         <span class="price">{{ t.cheapest.cost|money_usd }}<small>/{{ t.cheapest.unit|u }}</small></span>
         <span class="small muted">{{ t.cheapest.plan }}</span>
         {% endif %}

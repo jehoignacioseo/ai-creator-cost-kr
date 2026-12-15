@@ -254,12 +254,15 @@
     <a class="card" href="/tools/{{ t.slug }}/">
       <div class="card-top">
         <span class="tag {{ 'tag-video' if t.category == 'video' else 'tag-music' }}">{{ t.category_label }}</span>
-        <span class="small muted">{{ t.plans_computed|length }}개 플랜</span>
+        <span class="small muted">{% if t.sale %}플랜 {{ t.plans_computed|length }} · 크레딧 팩 {{ t.sale.pack_count }}종{% else %}{{ t.plans_computed|length }}개 플랜{% endif %}</span>
       </div>
       <h3>{{ t.name }}</h3>
       <p class="card-desc">{{ t.tagline }}</p>
       <div class="card-foot">
-        {% if t.cheapest %}
+        {% if t.sale and not t.sale.expired %}
+        <span class="price">{{ money(t.sale.min_sub, 1) }}<small>/초~</small></span>
+        <span class="small muted">크레딧 팩 기준 · 최대 {{ money(t.sale.max_sub, 1) }}</span>
+        {% elif t.cheapest %}
         <span class="price">{{ money(t.cheapest.cost) }}<small>/{{ t.cheapest.unit }}</small></span>
         <span class="small muted">{{ t.cheapest.plan }}</span>
         {% endif %}

@@ -219,6 +219,7 @@ def build_credit_sale(tool):
         "min_sub": min(subs) if subs else None, "max_sub": max(subs) if subs else None,
         "min_plan": cheapest["name"] if cheapest else "",
         "build": by_key.get("build90"),
+        "pack_count": len(weekly),
     }
 
 
