@@ -8,7 +8,7 @@
         "Creators who switch between models (Seedance for motion, Kling for character consistency, Veo for realism) without buying three subscriptions.",
         "Teams that will use more than $100 of credits a month — the annual Ultra tiers drop the monthly price sharply ($129 → $45 for Ultra 3K)."
       ],
-      "free_use": "No free plan. Cheapest paid plan is Starter at $19/month. The pricing doc mentions free generations but does not state how many.",
+      "free_use": "A Free plan exists but comes with 0 credits per month, so credit-based generations are not available. Model free generations (Kling 4.5 ×3, Nano Banana 3 ×5 and so on) start with Starter at $19/month.",
       "watermark": "Not confirmed — no watermark statement in the pricing document.",
       "commercial": "Not confirmed — the plan document has no separate commercial-use clause; check the Terms of Use.",
       "refund_summary": "Cancel any time in account settings; access continues to the end of the paid period. Unused subscription credits expire at month end and the 365-day unlimited image models stop when the subscription ends. No refund policy is published (not confirmed).",
@@ -25,7 +25,7 @@
         },
         {
           "q": "How much cheaper is annual billing?",
-          "a": "Ultra 3K goes from $129 to $45 per month and Ultra 9K from $375 to $115 per month on annual billing. It is a 12-month commitment and no refund policy for early cancellation is published."
+          "a": "Ultra 3K goes from $129 to $45 per month and Ultra 9K from $375 to $119 per month on annual billing (as of 16 Dec 2026; it was $115 before). It is a 12-month commitment and no refund policy for early cancellation is published."
         },
         {
           "q": "Can I run several models on one subscription?",

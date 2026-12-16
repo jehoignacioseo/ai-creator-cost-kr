@@ -7,9 +7,9 @@
   "provider": "Higgsfield, Inc.",
   "official_url": "https://higgsfield.ai",
   "pricing_url": "https://higgsfield.ai/pricing",
-  "verified_at": "2026-12-14",
+  "verified_at": "2026-12-17",
   "currency_native": "USD",
-  "billing_notes": "공식 가격 페이지가 기계판독용 Markdown(pricing.md, Last updated 2026-12-14)을 함께 제공합니다. 이 페이지의 값은 그 문서를 그대로 옮겼습니다. 구독 크레딧은 이월되지 않습니다.",
+  "billing_notes": "공식 가격 페이지가 기계판독용 Markdown(pricing.md, Last updated 2026-12-16)을 함께 제공합니다. 이 페이지의 값은 그 문서를 그대로 옮겼습니다. Ultra 9K 연간 결제는 2026-12-16 문서에서 월 $115 → $119(연 $1,428)로 올랐습니다. 구독 크레딧은 이월되지 않습니다.",
   "plans": [
     {
       "name": "Starter",
@@ -50,10 +50,10 @@
       "name": "Ultra 9K",
       "billing": "월간",
       "usd_month": 375.0,
-      "usd_year_total": 1380.0,
+      "usd_year_total": 1428.0,
       "credits_month": 9000,
       "first_month_usd": 225.0,
-      "notes": "연간 결제 시 월 $115"
+      "notes": "연간 결제 시 월 $119(2026-12-16 기준, 이전 $115)"
     }
   ],
   "metrics": [
@@ -136,8 +136,8 @@
   ],
   "facts": {
     "free": {
-      "v": "무료 플랜 없음. 최저 유료 플랜이 Starter($19/월)이고, 공식 요금 문서에 ‘무료 생성’ 제공은 적혀 있으나 수량은 표기되지 않았습니다.",
-      "s": "higgsfield.ai/pricing.md (2026-12-14)"
+      "v": "무료 플랜은 있지만 월 크레딧이 0개라 크레딧을 쓰는 생성은 불가합니다. 모델별 무료 생성(Kling 4.5 3회, Nano Banana 3 5회 등)은 Starter($19/월)부터 제공됩니다.",
+      "s": "higgsfield.ai/pricing.md (2026-12-16)"
     },
     "watermark": {
       "v": "미확인 — 공식 요금 문서에 워터마크 문구가 없습니다.",
@@ -159,7 +159,7 @@
     },
     {
       "q": "연간 결제가 월 결제보다 얼마나 싼가요?",
-      "a": "Ultra 3K는 월 $129지만 연간 결제 시 월 $45, Ultra 9K는 월 $375에서 $115로 내려갑니다. 대신 1년 약정이라 중간에 해지해도 남은 기간에 대한 환불 규정은 공개돼 있지 않습니다(미확인)."
+      "a": "Ultra 3K는 월 $129지만 연간 결제 시 월 $45, Ultra 9K는 월 $375에서 $119로 내려갑니다(2026-12-16 기준, 12-15까지는 $115). 대신 1년 약정이라 중간에 해지해도 남은 기간에 대한 환불 규정은 공개돼 있지 않습니다(미확인)."
     },
     {
       "q": "한 구독으로 여러 모델을 쓸 수 있나요?",
