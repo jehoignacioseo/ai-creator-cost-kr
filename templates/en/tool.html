@@ -26,7 +26,7 @@
     <p class="small">{{ tool.cheapest.plan }} · {{ tool.cheapest.label }} ({{ tool.cheapest.basis }} billing)</p>
     <p class="small muted">List price, VAT excluded · KRW figure on the pricing table includes 10% VAT</p>
     {% endif %}
-    {% if tool.sale %}
+    {% if tool.sale and not tool.sale.expired %}
     <p class="small" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)">
       With credit packs: <strong>{{ tool.sale.min_sub|money_usd }}~{{ tool.sale.max_sub|money_usd }}</strong>/sec
       <br><span class="muted">lowest with {{ tool.sale.min_plan }} · see the pack table below</span>

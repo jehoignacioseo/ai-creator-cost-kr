@@ -26,7 +26,7 @@
     <p class="small">{{ tool.cheapest.plan }} · {{ tool.cheapest.label }} ({{ tool.cheapest.basis }} 결제)</p>
     <p class="small muted">부가세 {{ vat_pct }}% 포함 · 1 USD = {{ fx|won(2) }}원</p>
     {% endif %}
-    {% if tool.sale %}
+    {% if tool.sale and not tool.sale.expired %}
     <p class="small" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)">
       크레딧 팩으로 쓰면 <strong>{{ money(tool.sale.min_sub, 1) }}~{{ money(tool.sale.max_sub, 1) }}</strong>/초
       <br><span class="muted">{{ tool.sale.min_plan }} 기준 최저 · 아래 ‘크레딧 팩’ 표</span>

@@ -721,7 +721,8 @@ def main():
     promo_top = best_promo(promos)
     for t in tools:
         t["pack"] = pack_info(t)
-    sales = [t["sale"] for t in tools if t.get("sale")]
+    # 홈의 특가 섹션은 ‘오늘 열린’ 특가만 — 끝난 팩 표는 툴 페이지에 참고로 남긴다.
+    sales = [t["sale"] for t in tools if t.get("sale") and not t["sale"].get("expired")]
 
     # 비교 페이지
     pairs = (load(os.path.join(DATA, "compare.json"), {}) or {}).get("pairs", [])
@@ -834,7 +835,7 @@ def main():
         "per_song": [en_by_slug[t["slug"]] for t in per_song],
         "audio": [en_by_slug[t["slug"]] for t in audio],
         "promos": promos_en, "promo_top": best_promo(promos_en),
-        "sales": [t["sale"] for t in en_tools if t.get("sale")],
+        "sales": [t["sale"] for t in en_tools if t.get("sale") and not t["sale"].get("expired")],
         "compares": compares_en, "compare_groups": groups_en,
     }
     base_ctx.update(en_ctx)
