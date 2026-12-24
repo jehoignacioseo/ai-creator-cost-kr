@@ -125,9 +125,9 @@
         "unit": "곡"
       },
       "conditions": "1계정 1회, 첫 결제만. 첫 달 크레딧을 그 달에 써야 이 단가입니다(이월 없음).",
-      "ends": "2026-12-29까지 · 1계정 1회",
-      "source": "elevenlabs.io/pricing (2026-12-15 확인 — 배너 ‘First month for $1 … Ends December 29’)",
-      "ends_at": "2026-12-29T23:59:00+09:00"
+      "ends": "2027-01-12까지 · 1계정 1회",
+      "source": "elevenlabs.io/pricing (2026-12-25 확인 — 배너 ‘First month for $1 … Ends January 12’)",
+      "ends_at": "2027-01-12T23:59:00+09:00"
     }
   ],
   "refund": {
