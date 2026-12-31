@@ -66,11 +66,12 @@
   "promos": [
     {
       "key": "runway-enterprise",
-      "status": "stated",
+      "status": "ended",
       "urgency": 2,
       "ends_at": "2026-12-31T23:59:00+09:00",
+      "ended_checked_at": "2027-01-01T06:22:00+09:00",
       "badge": "live",
-      "badge_text": "12-31까지",
+      "badge_text": "종료",
       "headline": "기업(Enterprise) 2개월분 무료 — 12/31까지 체결",
       "detail": "개인 플랜에는 해당 없음, 금액 표기 없음",
       "text": "기업(Enterprise) 계약 시 최대 2개월 사용분 무료 — 12/31까지 체결 조건",
