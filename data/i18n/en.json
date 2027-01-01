@@ -6,7 +6,7 @@
       "summary": "Higgsfield resells several video models behind a single credit balance, so one plan can cover a whole project's model mix. Credits do not roll over.",
       "best_for": [
         "Creators who switch between models (Seedance for motion, Kling for character consistency, Veo for realism) without buying three subscriptions.",
-        "Teams that will use more than $100 of credits a month — the annual Ultra tiers drop the monthly price sharply ($129 → $45 for Ultra 3K)."
+        "Teams that will use more than $100 of credits a month — the annual Ultra tiers lower the monthly price (about 30% off: $129 → $90 for Ultra 3K, $375 → $220 for Ultra 9K)."
       ],
       "free_use": "A Free plan exists but comes with 0 credits per month, so credit-based generations are not available. Model free generations (e.g. Kling 4.5 — 2 with Starter, 4 with Plus or Ultra) start with Starter at $19/month.",
       "watermark": "Not confirmed — no watermark statement in the pricing document.",
@@ -25,7 +25,7 @@
         },
         {
           "q": "How much cheaper is annual billing?",
-          "a": "Ultra 3K goes from $129 to $45 per month and Ultra 9K from $375 to $115 per month on annual billing (as of the 31 Dec 2026 doc; the 30 Dec doc listed $115, the 28 Dec doc $119, the 25 Dec doc $115, the 23 Dec doc $119, the 18 Dec doc $115). It is a 12-month commitment and no refund policy for early cancellation is published."
+          "a": "Ultra 3K goes from $129 to $90 per month, Ultra 6K from $250 to $162, and Ultra 9K from $375 to $220 per month on annual billing (as of the 1 Jan 2027 doc, ‘Save up to 43%’). The 31 Dec 2026 doc still listed $115 for Ultra 9K annual; the 1 Jan 2027 doc raised annual pricing sharply. It is a 12-month commitment and no refund policy for early cancellation is published."
         },
         {
           "q": "Can I run several models on one subscription?",
@@ -637,11 +637,11 @@
       "badge": "No end date"
     },
     "higgsfield-sale": {
-      "headline": "‘Sale Up to −70%’ plus a first-month discount",
-      "detail": "First month Plus $47 · Ultra 3K $79 · 6K $150 · 9K $225 (list $59 · $129 · $250 · $375)",
-      "price_basis": "Ultra 9K first month $225 ÷ 9,000 credits · Seedance 2.5 720p at 7 credits/sec",
-      "regular_basis": "based on the Ultra 9K list price",
-      "conditions": "First month only, list price from month two. Subscription credits do not roll over (Ultra 6K lands at the same rate).",
+      "headline": "First-month Ultra discounts ($220 on 6K, $310 on 9K) + model-level generation sale",
+      "detail": "First month Ultra 6K $220 · Ultra 9K $310 (list $250 · $375). Top banner: up to 50% off Seedance 2.6 Flash, up to 64% off Muse, up to 68% off Kling 4.5, up to 70% off Happy Wan generation price (labelled ‘until Jan 3’). Annual Ultra 9K is $220/mo",
+      "price_basis": "Ultra 9K first month $310 ÷ 9,000 credits · Seedance 2.5 720p at 7 credits/sec",
+      "regular_basis": "Ultra 9K monthly list price",
+      "conditions": "First month only, then $375. Plus and Ultra 3K no longer have a first-month discount (annual $45 / $90). Subscription credits do not roll over. Annual Ultra 9K is $220/mo ($2,640/yr), cheaper than the first-month monthly price.",
       "ends": "",
       "badge": "No end date",
       "unit": "sec"
